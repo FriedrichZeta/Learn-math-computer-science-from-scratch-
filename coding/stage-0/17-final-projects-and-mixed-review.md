@@ -1,14 +1,59 @@
 # Chapter 17. Final projects and mixed review
 
-In this chapter you build three complete programs from scratch: a number guessing game, a terminal calculator, and a to-do list manager that saves its data to a file. You work on each project the way real programmers do: write a specification, make a plan, build a simple version, improve it, test it with pytest, and save its history with Git. The chapter ends with a mixed review of the whole module.
+[← Chapter 16](16-branches-merging-and-github.md) · [All chapters](README.md)
 
-**Prerequisites:** Chapter 1 through Chapter 16.
+> [!NOTE]
+> In this chapter you build three complete programs from scratch: a number guessing game, a terminal calculator, and a to-do list manager that saves its data to a file.
+>
+> You work on each project the way real programmers do: write a specification, make a plan, build a simple version, improve it, test it with pytest, and save its history with Git. The chapter ends with a mixed review of the whole module.
+>
+> **Prerequisites:** Chapter 1 through Chapter 16.
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Setup](#setup)
+- [Project 1: Guess the number](#project-1-guess-the-number)
+  - [Specification](#specification)
+  - [Plan](#plan)
+  - [Step 1: folder, repository, and .gitignore](#step-1-folder-repository-and-gitignore)
+  - [Step 2: the first version](#step-2-the-first-version)
+  - [Step 3: separating the rules and rejecting bad input](#step-3-separating-the-rules-and-rejecting-bad-input)
+  - [Step 4: testing with pytest](#step-4-testing-with-pytest)
+  - [Step 5: README and history](#step-5-readme-and-history)
+  - [Uploading to GitHub](#uploading-to-github)
+  - [Ideas for going further](#ideas-for-going-further)
+- [Project 2: Terminal calculator](#project-2-terminal-calculator)
+  - [Specification](#specification-1)
+  - [Plan](#plan-1)
+  - [Step 1: folder and first version](#step-1-folder-and-first-version)
+  - [Step 2: write the tests first](#step-2-write-the-tests-first)
+  - [Step 3: fixing format_result](#step-3-fixing-format_result)
+  - [Step 4: committing and looking at the changes](#step-4-committing-and-looking-at-the-changes)
+  - [Uploading to GitHub](#uploading-to-github-1)
+  - [Ideas for going further](#ideas-for-going-further-1)
+- [Project 3: To-do list manager](#project-3-to-do-list-manager)
+  - [Specification](#specification-2)
+  - [Plan](#plan-2)
+  - [Step 1: a first version that does not save yet](#step-1-a-first-version-that-does-not-save-yet)
+  - [Step 2: saving to a CSV file](#step-2-saving-to-a-csv-file)
+  - [Step 3: testing](#step-3-testing)
+  - [Uploading to GitHub](#uploading-to-github-2)
+  - [Ideas for going further](#ideas-for-going-further-2)
+- [Mixed review](#mixed-review)
+- [Next steps](#next-steps)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
 By now you have learned many separate pieces: terminal commands, variables, conditionals, functions, files, testing, and Git. A programmer's real job is to put those pieces together into a useful program. The hardest part is usually not the syntax. It is deciding what to build, and in what order.
 
-These three projects are small on purpose, so you can finish each one in an afternoon or two. They also share one pattern: the program's logic goes into functions that do not use `input()` or `print()`, which makes it easy to test. Large projects use this pattern too, including machine learning projects, because code that can be tested is code that can be trusted.
+These three projects are small on purpose, so you can finish each one in an afternoon or two. They also share one pattern: the program's logic goes into functions that do not use `input()` or `print()`, which makes it easy to test.
+
+Large projects use this pattern too, including machine learning projects, because code that can be tested is code that can be trusted.
 
 The best way to use this chapter: type every file yourself, and do not copy and paste. Run the program after every step. If your result differs from the book, read the error message first, before you read the next explanation.
 
@@ -16,7 +61,7 @@ The best way to use this chapter: type every file yourself, and do not copy and 
 
 All the projects will live in one parent folder named `projects` in your home folder. Each project has its own folder and its own Git repository.
 
-![The folder structure of the three projects at the end of the chapter, including the Git files and the test files.](images/ch17-project-structure.png)
+![Figure 17.1](images/ch17-project-structure.png)
 
 *Figure 17.1. The folder structure of the three projects at the end of the chapter, including the Git files and the test files.*
 
@@ -138,7 +183,9 @@ Traceback (most recent call last):
 ValueError: invalid literal for int() with base 10: 'five'
 ```
 
-Read the traceback from the bottom (Chapter 5). The last line names the type of error, `ValueError`: `int()` cannot turn the text `'five'` into a number. The two lines above it point to line 8 of `guess.py` and show the code on that line. (Here, `...` replaces the parts that differ from computer to computer, such as the full path of the file.) A program that crashes over one typo is no fun, so this is what we will fix next.
+Read the traceback from the bottom (Chapter 5). The last line names the type of error, `ValueError`: `int()` cannot turn the text `'five'` into a number. The two lines above it point to line 8 of `guess.py` and show the code on that line.
+
+(Here, `...` replaces the parts that differ from computer to computer, such as the full path of the file.) A program that crashes over one typo is no fun, so this is what we will fix next.
 
 Even though it is not perfect yet, this version runs. Save it to Git first. A good habit: commit every time the program reaches a working state.
 
@@ -181,7 +228,9 @@ def parse_guess(text, low=1, high=100):
     return number
 ```
 
-The function `check_guess` does not use `elif`, because every `return` ends the function immediately. As soon as one `return` runs, the lines after it are skipped. The function `parse_guess` uses `isdigit()` (Chapter 7) to check that the text contains only digits, then a chained comparison (Chapter 8) to check the range. If something is wrong, the function refuses with `raise ValueError(...)` (Chapter 13).
+The function `check_guess` does not use `elif`, because every `return` ends the function immediately. As soon as one `return` runs, the lines after it are skipped.
+
+The function `parse_guess` uses `isdigit()` (Chapter 7) to check that the text contains only digits, then a chained comparison (Chapter 8) to check the range. If something is wrong, the function refuses with `raise ValueError(...)` (Chapter 13).
 
 Now rewrite `guess.py` so that it uses those two functions:
 
@@ -311,7 +360,9 @@ def test_reject_out_of_range():
             parse_guess(text)
 ```
 
-Look at the edge cases: `"1"` and `"100"` (the limits that are still valid), `"0"` and `"101"` (just outside the limits), empty text, and a decimal number. Bugs hide most often at edges like these, for example a `<` that should have been `<=`. Inside `test_reject_non_numbers`, the `for` loop tries the four texts one by one, and each of them must raise a `ValueError`.
+Look at the edge cases: `"1"` and `"100"` (the limits that are still valid), `"0"` and `"101"` (just outside the limits), empty text, and a decimal number.
+
+Bugs hide most often at edges like these, for example a `<` that should have been `<=`. Inside `test_reject_non_numbers`, the `for` loop tries the four texts one by one, and each of them must raise a `ValueError`.
 
 Run pytest from the project folder:
 
@@ -328,7 +379,9 @@ test_rules.py ....                                                       [100%]
 ============================== 4 passed in ...s ===============================
 ```
 
-Four dots mean that four test functions passed. The `platform` line shows the operating system and the versions of Python and pytest, and the last line shows how long the tests took. The parts that differ from computer to computer are written as `...` here. A `...` on a line of its own marks extra lines that may appear on your computer, such as a list of pytest *plugins*.
+Four dots mean that four test functions passed. The `platform` line shows the operating system and the versions of Python and pytest, and the last line shows how long the tests took.
+
+The parts that differ from computer to computer are written as `...` here. A `...` on a line of its own marks extra lines that may appear on your computer, such as a list of pytest *plugins*.
 
 ### Step 5: README and history
 
@@ -412,7 +465,7 @@ Having learned from Project 1, we separate things from the start: the file `calc
 3. `format_result(x)`: turn the result into neat text.
 4. `main()` in `main.py`: keep asking for a line and stop at `quit`. Call `parse_line` and `calculate` inside `try`, catch each type of error with its own message, then print the result with `format_result`.
 
-![The pattern used by all three projects: the logic sits in its own file, tested by pytest and used by the program file.](images/ch17-project-pattern.png)
+![Figure 17.2](images/ch17-project-pattern.png)
 
 *Figure 17.2. The pattern used by all three projects: the logic sits in its own file, tested by pytest and used by the program file.*
 
@@ -463,7 +516,9 @@ def calculate(a, operator, b):
     raise ValueError(f"Unknown operator {operator}. Use + - * /.")
 ```
 
-In `parse_line`, the built-in `float()` raises a `ValueError` with a technical message. We catch it with `except`, then raise a new `ValueError` with a message that is clearer for the user. In `calculate`, the `raise` line at the bottom is reached only if no `return` has run, which means that the operator is unknown.
+In `parse_line`, the built-in `float()` raises a `ValueError` with a technical message. We catch it with `except`, then raise a new `ValueError` with a message that is clearer for the user.
+
+In `calculate`, the `raise` line at the bottom is reached only if no `return` has run, which means that the operator is unknown.
 
 Then write `main.py`:
 
@@ -588,7 +643,9 @@ FAILED test_calculator.py::test_format_result - AssertionError: assert '36.0'...
 ========================= 1 failed, 4 passed in ...s ==========================
 ```
 
-The letter `F` marks a test that failed. In the FAILURES section, the `>` sign points to the line that failed, and the `E` lines explain why: the function returned `'36.0'`, but the test expected `'36'`. The two `E` lines below that compare the two: `-` for what was expected, `+` for what we got. The line `test_calculator.py:31` gives the line number in the test file. The other four tests passed, so we know exactly which part to fix.
+The letter `F` marks a test that failed. In the FAILURES section, the `>` sign points to the line that failed, and the `E` lines explain why: the function returned `'36.0'`, but the test expected `'36'`.
+
+The two `E` lines below that compare the two: `-` for what was expected, `+` for what we got. The line `test_calculator.py:31` gives the line number in the test file. The other four tests passed, so we know exactly which part to fix.
 
 ### Step 3: fixing format_result
 
@@ -711,7 +768,9 @@ e33276f (HEAD -> main) Tidy the result format and add pytest tests
 18d7f1e First version of the terminal calculator
 ```
 
-Lines that start with `+` were added, and lines without a sign are unchanged context. Deleted lines would start with `-`, but there are none here: the old line `return str(x)` is still used as the last line of the function. Reading the diff before a commit is a good habit: you make sure that what goes into the history really is the change you intended.
+Lines that start with `+` were added, and lines without a sign are unchanged context. Deleted lines would start with `-`, but there are none here: the old line `return str(x)` is still used as the last line of the function.
+
+Reading the diff before a commit is a good habit: you make sure that what goes into the history really is the change you intended.
 
 ### Uploading to GitHub
 
@@ -808,7 +867,9 @@ $ python3 tasks.py list
 No tasks yet.
 ```
 
-The task is gone. This is not a typo. It is an important lesson from Chapter 1. The list `tasks` lives in working memory (RAM). Every `python3 tasks.py` command starts a new program with an empty list, then the program ends and its memory is thrown away. For data to last, it must be written to storage, that is, to a file.
+The task is gone. This is not a typo. It is an important lesson from Chapter 1. The list `tasks` lives in working memory (RAM).
+
+Every `python3 tasks.py` command starts a new program with an empty list, then the program ends and its memory is thrown away. For data to last, it must be written to storage, that is, to a file.
 
 This version is still worth committing, because we will compare it with the next one:
 
@@ -823,7 +884,9 @@ $ git commit -m "First version of the to-do list (does not save yet)"
 
 ### Step 2: saving to a CSV file
 
-Why CSV with the `csv` module (Chapter 14), and not a text file that we split at the commas ourselves? Because a task title can contain a comma, like `Buy rice, eggs`. The `csv` module knows how to wrap a title like that in quotation marks and how to read it back correctly. Write `storage.py`:
+Why CSV with the `csv` module (Chapter 14), and not a text file that we split at the commas ourselves? Because a task title can contain a comma, like `Buy rice, eggs`.
+
+The `csv` module knows how to wrap a title like that in quotation marks and how to read it back correctly. Write `storage.py`:
 
 ```python
 import csv
@@ -956,9 +1019,11 @@ if __name__ == "__main__":
 
 The function `run` takes the list of arguments and the file name as parameters. Like the secret number in Project 1, this means it can be tested with a temporary file, without touching your real `tasks.csv`. The `list` command returns right away without saving, because the list has not changed.
 
-At the bottom, `print(..., file=sys.stderr)` sends the message to standard error, not to standard output (Chapter 4). On the screen the two look the same, but you notice the difference when the output is redirected to a file. Then `sys.exit(1)` ends the program with exit code 1, a sign to the terminal that something failed.
+At the bottom, `print(..., file=sys.stderr)` sends the message to standard error, not to standard output (Chapter 4).
 
-![What happens during a single run of python3 tasks.py done 2.](images/ch17-todo-flow.png)
+On the screen the two look the same, but you notice the difference when the output is redirected to a file. Then `sys.exit(1)` ends the program with exit code 1, a sign to the terminal that something failed.
+
+![Figure 17.3](images/ch17-todo-flow.png)
 
 *Figure 17.3. What happens during a single run of python3 tasks.py done 2.*
 
@@ -984,7 +1049,11 @@ Pay rent,yes
 Deposit savings,no
 ```
 
-The tasks survive from one command to the next. Look at the second line of `tasks.csv` too: the `csv` module wraps a title that contains a comma in quotation marks. Now try some wrong commands, then check the exit code with `echo $?` (Chapter 4). Remember from Chapter 4: a semicolon (`;`) separates two commands on one line, so `echo $?` immediately shows the exit code of the command before it:
+The tasks survive from one command to the next. Look at the second line of `tasks.csv` too: the `csv` module wraps a title that contains a comma in quotation marks.
+
+Now try some wrong commands, then check the exit code with `echo $?` (Chapter 4).
+
+Remember from Chapter 4: a semicolon (`;`) separates two commands on one line, so `echo $?` immediately shows the exit code of the command before it:
 
 ```console
 $ python3 tasks.py delete 1
@@ -1000,7 +1069,9 @@ $ python3 tasks.py
 Commands: list, add TITLE, done NUMBER, delete NUMBER
 ```
 
-One warning about the terminal: a title that contains characters with a special meaning in the shell, such as `&`, `'`, or `(`, must be wrapped in quotation marks, for example `python3 tasks.py add "Wash & iron"`. Without the quotes, the shell interprets those characters before your program ever receives them.
+One warning about the terminal: a title that contains characters with a special meaning in the shell, such as `&`, `'`, or `(`, must be wrapped in quotation marks, for example `python3 tasks.py add "Wash & iron"`.
+
+Without the quotes, the shell interprets those characters before your program ever receives them.
 
 Save this version. Notice that `tasks.csv` does not appear in `git status`, because `.gitignore` already tells Git to ignore it:
 
@@ -1028,7 +1099,9 @@ $ git commit -m "Save tasks to CSV, add done and delete commands"
 
 ### Step 3: testing
 
-There are two groups of things to test: the functions in `todo.py`, and saving to a file. For saving, we do not want a test to overwrite your own `tasks.csv`. Pytest provides **`tmp_path`**: if a test function has a parameter named `tmp_path`, pytest gives it a new, empty temporary folder. The expression `tmp_path / "try_it.csv"` means the path of the file `try_it.csv` inside that folder.
+There are two groups of things to test: the functions in `todo.py`, and saving to a file. For saving, we do not want a test to overwrite your own `tasks.csv`.
+
+Pytest provides **`tmp_path`**: if a test function has a parameter named `tmp_path`, pytest gives it a new, empty temporary folder. The expression `tmp_path / "try_it.csv"` means the path of the file `try_it.csv` inside that folder.
 
 Write `test_todo.py`:
 
@@ -1117,7 +1190,9 @@ ba73579 (HEAD -> main) Add tests for the to-do list and storage
 
 ### Uploading to GitHub
 
-This works the same as in the previous two projects: create an empty repository `todo-list`, then run `git remote add origin` and `git push -u origin main`. Because `tasks.csv` is in `.gitignore`, your personal to-do list is not uploaded. Always check with `git status` before you push: only files that you really mean to share should go into the history.
+This works the same as in the previous two projects: create an empty repository `todo-list`, then run `git remote add origin` and `git push -u origin main`.
+
+Because `tasks.csv` is in `.gitignore`, your personal to-do list is not uploaded. Always check with `git status` before you push: only files that you really mean to share should go into the history.
 
 ### Ideas for going further
 
@@ -1127,163 +1202,23 @@ This works the same as in the previous two projects: create an empty repository 
 
 ## Mixed review
 
-Do these problems without opening the other chapters. The chapter each problem comes from is given in parentheses, so you know what to review if you get it wrong. For problems where you predict the output, write your prediction on paper first, and only then run the code. Some problems use the folders from the three projects above, so do the projects first.
+Do these problems without opening the other chapters. The chapter each problem comes from is given in parentheses, so you know what to review if you get it wrong.
 
-**1.** (Chapter 1 and Chapter 2) (a) Which of these four names is best for a Python program file, and why: `Final Project.py`, `final_project.py`, `FINAL_PROJECT.PY`, `final project.txt`? (b) In the folder `~/projects/calculator`, the command `ls` does not show `.gitignore`. Why not, and which command does show it?
+For problems where you predict the output, write your prediction on paper first, and only then run the code. Some problems use the folders from the three projects above, so do the projects first.
 
-**2.** (Chapter 1 and Chapter 2) You are in `/home/alex/projects/calculator`. (a) Write the relative path to the file `guess.py` from Project 1. (b) You then run `cd ..`, `cd guess-number`, `cd -`, and `pwd`, in that order. What does `cd -` print, and what does `pwd` print?
+**1.** (Chapter 1 and Chapter 2)
 
-**3.** (Chapter 5 and Chapter 6) Predict the output before you run it:
+(a) Which of these four names is best for a Python program file, and why: `Final Project.py`, `final_project.py`, `FINAL_PROJECT.PY`, `final project.txt`?  
+(b) In the folder `~/projects/calculator`, the command `ls` does not show `.gitignore`. Why not, and which command does show it?
 
-```python
-print(7 / 2, 7 // 2, 7 % 2)
-print("7" + "2", "7" * 2, int("7") * 2)
-print(1 + 2 * 3 ** 2)
-```
+<details>
+<summary>Answer 1</summary>
 
-**4.** (Chapter 3) The folder `~/downloads` contains `photo1.jpg`, `photo2.jpg`, `notes.txt`, and `recipe.txt`. Write the commands that go into that folder, create a folder `text`, move all the `.txt` files into `text` with one command, and then check the contents of both folders.
+(a) `final_project.py`. The name is lowercase, has no spaces, uses an underscore, and has the extension `.py`. Names with spaces are a nuisance in the terminal (they must be quoted).
 
-**5.** (Chapter 6) The following program stops with an error when the user types `20`. Which error, why, and how do you fix it?
+Names with capital letters are easy to mistype, because Linux distinguishes between uppercase and lowercase. The extension `.txt` does not mark a Python program.
 
-```python
-age = input("Your age: ")
-print("Next year you will be", age + 1)
-```
-
-**6.** (Chapter 7) Predict the output:
-
-```python
-word = "Programming"
-print(word[0], word[-1], word[3:7])
-print(word.lower().count("m"), len(word))
-print(word[::-1][:4])
-```
-
-**7.** (Chapter 15) In the folder `~/projects/guess-number`, you add a line to `README.md`, then immediately run `git commit -m "Update README"` without `git add`. What happens? Write the correct commands.
-
-**8.** (Chapter 8 and Chapter 10) Predict the output, then explain the mistake. Fix it in the form of a function `letter_grade(score)` with the rules from Chapter 8: `"A"` for a score of 85 or more, `"B"` for 70 or more, `"C"` for 55 or more, `"D"` for 40 or more, and `"E"` for anything else.
-
-```python
-score = 90
-if score >= 40:
-    print("D")
-elif score >= 55:
-    print("C")
-elif score >= 70:
-    print("B")
-elif score >= 85:
-    print("A")
-else:
-    print("E")
-```
-
-**9.** (Chapter 9) Predict the output. Make a trace table of the values of `i` and `total` if you need one.
-
-```python
-total = 0
-for i in range(1, 10):
-    if i % 3 == 0:
-        continue
-    if i > 7:
-        break
-    total += i
-print(total)
-```
-
-**10.** (Chapter 4) The file `~/practice/sales.csv` contains the data below. (a) Write a command that counts how many lines contain `coffee`. (b) Write a one-line pipeline that shows how many times each item appears, starting with the most frequent one. The header line must not be counted.
-
-```text
-date,item,quantity,price
-2026-12-01,coffee,3,5000
-2026-12-01,tea,2,4000
-2026-12-02,coffee,1,5000
-2026-12-02,bread,4,3500
-2026-12-03,coffee,2,5000
-2026-12-03,tea,1,4000
-```
-
-**11.** (Chapter 10 and Chapter 13) Write a function `ride_fare(distance_km)`. The fare is Rp10,000 for the first 2 km (a distance of 1 or 2 km still costs Rp10,000), plus Rp2,500 for every km after that (Rp is the Indonesian rupiah). The distance is a whole number. If the distance is 0 or negative, the function raises a `ValueError`. Example: `ride_fare(5)` returns `17500`.
-
-**12.** (Chapter 10) Predict what happens when this program runs, then fix it:
-
-```python
-def square(x):
-    print(x * x)
-
-
-result = square(4) + 1
-print(result)
-```
-
-**13.** (Chapter 11) Predict the output:
-
-```python
-a = [3, 1, 2]
-b = a
-b.append(5)
-c = sorted(a)
-a.sort(reverse=True)
-print(a)
-print(b)
-print(c)
-```
-
-**14.** (Chapter 4 and Project 3) In the folder `~/projects/todo-list`, you run `python3 tasks.py list > summary.txt`, then `python3 tasks.py delete 9 > result.txt`. (a) What appears on the screen for each command? (b) What do `summary.txt` and `result.txt` contain? (c) What does `echo $?` print right after the second command?
-
-**15.** (Chapter 11 and Chapter 12) Write a function `sales_summary(records)` that takes a list of tuples `(item, quantity)` and returns a dictionary with the total quantity per item. Example: `sales_summary([("coffee", 2), ("tea", 1), ("coffee", 3)])` returns `{"coffee": 5, "tea": 1}`. An empty list gives an empty dictionary.
-
-**16.** (Chapter 12) Predict the output:
-
-```python
-monday = {"Ani", "Budi", "Citra", "Dodi"}
-tuesday = {"Citra", "Eka", "Ani"}
-print(sorted(monday & tuesday))
-print(sorted(monday - tuesday))
-print(len(monday | tuesday))
-```
-
-**17.** (Chapter 13) Predict the output:
-
-```python
-def divide(a, b):
-    try:
-        return a / b
-    except ZeroDivisionError:
-        return "undefined"
-
-
-for x, y in [(6, 3), (1, 0), ("6", 2)]:
-    try:
-        print(divide(x, y))
-    except TypeError:
-        print("wrong type")
-```
-
-**18.** (Chapter 3 and Chapter 15) You want to add a line to the `README.md` of Project 1, but by mistake you type `echo "Made for learning." > README.md` with a single `>`. What happens to the file? How do you get its contents back with Git, and then add the line correctly?
-
-**19.** (Chapter 13) In the folder `~/practice` from problem 10, save the function `letter_grade` from problem 8 in the file `grades.py`. Write a file `test_grades.py` with at least three test functions for pytest. Test ordinary scores, scores exactly at the boundaries (85, 70, 55, 40) together with the numbers just below them, and scores outside 0 to 100. A score out of range must raise a `ValueError`. Change `letter_grade` as needed so that the last test passes, then run pytest.
-
-**20.** (Chapter 14) Write a function `average_from_file(filename)` that reads a text file with one number per line, ignores blank lines, and returns the average. If there are no numbers at all, the function raises a `ValueError`. For a file that contains `80`, `90`, a blank line, and `70`, the result is `80.0`.
-
-**21.** (Chapter 15) Turn the folder `~/practice` from problem 19 into a Git repository. Ignore `__pycache__/` and `.pytest_cache/`. Commit only `.gitignore`, `grades.py`, and `test_grades.py` (without `sales.csv`), then show the history with one line per commit.
-
-**22.** (Chapter 16) Still in `~/practice`, create a branch `add-readme`, create a `README.md` with a single title line, and commit it on that branch. Then go back to `main` and merge the branch. What kind of merge happens, and why? Delete the branch afterwards.
-
-**23.** (Chapter 16) When you merge the branch `raise-price` into `main`, Git reports a conflict and the file `menu.txt` looks like the one below. Explain what each marker means. If the price from the branch `raise-price` is the correct one, write the final contents of the file and the commands that complete the merge.
-
-```text
-<<<<<<< HEAD
-Coffee price: Rp5,500
-=======
-Coffee price: Rp6,000
->>>>>>> raise-price
-```
-
-**24.** (Chapter 4, Chapter 11, Chapter 12, and Chapter 14) Write a program `recap.py` in the folder `~/practice` that reads `sales.csv` from problem 10. The program prints the revenue (quantity times price) per item, from largest to smallest, in the format `coffee: Rp30,000`. Then write a terminal command that shows only the item with the largest revenue.
-
-## Answer key
-
-**1.** (a) `final_project.py`. The name is lowercase, has no spaces, uses an underscore, and has the extension `.py`. Names with spaces are a nuisance in the terminal (they must be quoted). Names with capital letters are easy to mistype, because Linux distinguishes between uppercase and lowercase. The extension `.txt` does not mark a Python program. (b) A name that starts with a dot is a hidden file (Chapter 1). The option `-a` (*all*) shows it. Notice also `.git` (the repository), `.pytest_cache` (made by pytest), and `__pycache__` (made by Python when `main.py` imports `calculator.py`):
+(b) A name that starts with a dot is a hidden file (Chapter 1). The option `-a` (*all*) shows it. Notice also `.git` (the repository), `.pytest_cache` (made by pytest), and `__pycache__` (made by Python when `main.py` imports `calculator.py`):
 
 ```console
 $ cd ~/projects/calculator
@@ -1294,7 +1229,20 @@ $ ls -a
 ..  .gitignore  __pycache__    main.py
 ```
 
-**2.** (a) `../guess-number/guess.py`. (b) `cd -` goes back to the previous folder, which is `/home/alex/projects`, and prints the name of that folder. That is why `pwd` also prints `/home/alex/projects`.
+</details>
+
+**2.** (Chapter 1 and Chapter 2) You are in `/home/alex/projects/calculator`.
+
+(a) Write the relative path to the file `guess.py` from Project 1.
+
+(b) You then run `cd ..`, `cd guess-number`, `cd -`, and `pwd`, in that order. What does `cd -` print, and what does `pwd` print?
+
+<details>
+<summary>Answer 2</summary>
+
+(a) `../guess-number/guess.py`.
+
+(b) `cd -` goes back to the previous folder, which is `/home/alex/projects`, and prints the name of that folder. That is why `pwd` also prints `/home/alex/projects`.
 
 ```console
 $ cd ~/projects/calculator
@@ -1308,7 +1256,20 @@ $ pwd
 /home/alex/projects
 ```
 
-**3.** `/` always produces a float, `//` throws away the remainder, and `%` gives the remainder. On strings, `+` and `*` join and repeat text. The power is calculated first: 1 + 2 × 9 = 19.
+</details>
+
+**3.** (Chapter 5 and Chapter 6) Predict the output before you run it:
+
+```python
+print(7 / 2, 7 // 2, 7 % 2)
+print("7" + "2", "7" * 2, int("7") * 2)
+print(1 + 2 * 3 ** 2)
+```
+
+<details>
+<summary>Answer 3</summary>
+
+`/` always produces a float, `//` throws away the remainder, and `%` gives the remainder. On strings, `+` and `*` join and repeat text. The power is calculated first: 1 + 2 × 9 = 19.
 
 ```text
 3.5 3 1
@@ -1316,7 +1277,14 @@ $ pwd
 19
 ```
 
-**4.** If you are not sure, try the wildcard pattern with `echo *.txt` first, so that you know which files will be affected.
+</details>
+
+**4.** (Chapter 3) The folder `~/downloads` contains `photo1.jpg`, `photo2.jpg`, `notes.txt`, and `recipe.txt`. Write the commands that go into that folder, create a folder `text`, move all the `.txt` files into `text` with one command, and then check the contents of both folders.
+
+<details>
+<summary>Answer 4</summary>
+
+If you are not sure, try the wildcard pattern with `echo *.txt` first, so that you know which files will be affected.
 
 ```console
 $ cd ~/downloads
@@ -1328,7 +1296,19 @@ $ ls text
 notes.txt  recipe.txt
 ```
 
-**5.** `TypeError: can only concatenate str (not "int") to str`. `input()` always returns a str, so `age` holds the text `"20"`, and text cannot be added to a number. Convert it with `int()` first:
+</details>
+
+**5.** (Chapter 6) The following program stops with an error when the user types `20`. Which error, why, and how do you fix it?
+
+```python
+age = input("Your age: ")
+print("Next year you will be", age + 1)
+```
+
+<details>
+<summary>Answer 5</summary>
+
+`TypeError: can only concatenate str (not "int") to str`. `input()` always returns a str, so `age` holds the text `"20"`, and text cannot be added to a number. Convert it with `int()` first:
 
 ```python
 age = int(input("Your age: "))
@@ -1342,7 +1322,21 @@ Your age: 20
 Next year you will be 21
 ```
 
-**6.** Indexes start at 0, and `[3:7]` takes indexes 3 through 6. `count("m")` counts in `"programming"`. The reversed word is `"gnimmargorP"`, and its first four letters are `"gnim"`.
+</details>
+
+**6.** (Chapter 7) Predict the output:
+
+```python
+word = "Programming"
+print(word[0], word[-1], word[3:7])
+print(word.lower().count("m"), len(word))
+print(word[::-1][:4])
+```
+
+<details>
+<summary>Answer 6</summary>
+
+Indexes start at 0, and `[3:7]` takes indexes 3 through 6. `count("m")` counts in `"programming"`. The reversed word is `"gnimmargorP"`, and its first four letters are `"gnim"`.
 
 ```text
 P g gram
@@ -1350,7 +1344,14 @@ P g gram
 gnim
 ```
 
-**7.** Git refuses to make a commit, because there is nothing in the staging area. A change goes into a commit only after `git add`.
+</details>
+
+**7.** (Chapter 15) In the folder `~/projects/guess-number`, you add a line to `README.md`, then immediately run `git commit -m "Update README"` without `git add`. What happens? Write the correct commands.
+
+<details>
+<summary>Answer 7</summary>
+
+Git refuses to make a commit, because there is nothing in the staging area. A change goes into a commit only after `git add`.
 
 ```console
 $ cd ~/projects/guess-number
@@ -1369,7 +1370,30 @@ $ git commit -m "Update README"
  1 file changed, 1 insertion(+)
 ```
 
-**8.** The output is `D`, although a score of 90 should give `A`. The condition `score >= 40` is already true for 90, so the first branch is chosen and the other branches are never checked. Check the highest limit first:
+</details>
+
+**8.** (Chapter 8 and Chapter 10) Predict the output, then explain the mistake.
+
+Fix it in the form of a function `letter_grade(score)` with the rules from Chapter 8: `"A"` for a score of 85 or more, `"B"` for 70 or more, `"C"` for 55 or more, `"D"` for 40 or more, and `"E"` for anything else.
+
+```python
+score = 90
+if score >= 40:
+    print("D")
+elif score >= 55:
+    print("C")
+elif score >= 70:
+    print("B")
+elif score >= 85:
+    print("A")
+else:
+    print("E")
+```
+
+<details>
+<summary>Answer 8</summary>
+
+The output is `D`, although a score of 90 should give `A`. The condition `score >= 40` is already true for 90, so the first branch is chosen and the other branches are never checked. Check the highest limit first:
 
 ```text
 D
@@ -1389,13 +1413,54 @@ def letter_grade(score):
         return "E"
 ```
 
-**9.** `19`. The numbers 3 and 6 are skipped by `continue`. The total grows by 1, 2, 4, 5, and 7. When `i` is 8, `break` stops the loop before 8 is added.
+</details>
+
+**9.** (Chapter 9) Predict the output. Make a trace table of the values of `i` and `total` if you need one.
+
+```python
+total = 0
+for i in range(1, 10):
+    if i % 3 == 0:
+        continue
+    if i > 7:
+        break
+    total += i
+print(total)
+```
+
+<details>
+<summary>Answer 9</summary>
+
+`19`. The numbers 3 and 6 are skipped by `continue`. The total grows by 1, 2, 4, 5, and 7. When `i` is 8, `break` stops the loop before 8 is added.
 
 ```text
 19
 ```
 
-**10.** (a) `grep -c coffee sales.csv`. (b) `grep -v` drops the header line, `cut` takes the second column, `sort` groups equal names together, `uniq -c` counts them, and `sort -nr` sorts the numbers from largest to smallest.
+</details>
+
+**10.** (Chapter 4) The file `~/practice/sales.csv` contains the data below.
+
+(a) Write a command that counts how many lines contain `coffee`.
+
+(b) Write a one-line pipeline that shows how many times each item appears, starting with the most frequent one. The header line must not be counted.
+
+```text
+date,item,quantity,price
+2026-12-01,coffee,3,5000
+2026-12-01,tea,2,4000
+2026-12-02,coffee,1,5000
+2026-12-02,bread,4,3500
+2026-12-03,coffee,2,5000
+2026-12-03,tea,1,4000
+```
+
+<details>
+<summary>Answer 10</summary>
+
+(a) `grep -c coffee sales.csv`.
+
+(b) `grep -v` drops the header line, `cut` takes the second column, `sort` groups equal names together, `uniq -c` counts them, and `sort -nr` sorts the numbers from largest to smallest.
 
 ```console
 $ cd ~/practice
@@ -1407,7 +1472,16 @@ $ grep -v date sales.csv | cut -d, -f2 | sort | uniq -c | sort -nr
       1 bread
 ```
 
-**11.** Work out the extra distance first. Another correct way: `10000 + max(0, distance_km - 2) * 2500`.
+</details>
+
+**11.** (Chapter 10 and Chapter 13) Write a function `ride_fare(distance_km)`. The fare is Rp10,000 for the first 2 km (a distance of 1 or 2 km still costs Rp10,000), plus Rp2,500 for every km after that (Rp is the Indonesian rupiah). The distance is a whole number.
+
+If the distance is 0 or negative, the function raises a `ValueError`. Example: `ride_fare(5)` returns `17500`.
+
+<details>
+<summary>Answer 11</summary>
+
+Work out the extra distance first. Another correct way: `10000 + max(0, distance_km - 2) * 2500`.
 
 ```python
 def ride_fare(distance_km):
@@ -1418,7 +1492,23 @@ def ride_fare(distance_km):
     return 10000 + (distance_km - 2) * 2500
 ```
 
-**12.** The program prints `16`, then stops with a `TypeError`. The function `square` only prints and has no `return`, so its result is `None`, and `None + 1` cannot be calculated. The last line of the error message:
+</details>
+
+**12.** (Chapter 10) Predict what happens when this program runs, then fix it:
+
+```python
+def square(x):
+    print(x * x)
+
+
+result = square(4) + 1
+print(result)
+```
+
+<details>
+<summary>Answer 12</summary>
+
+The program prints `16`, then stops with a `TypeError`. The function `square` only prints and has no `return`, so its result is `None`, and `None + 1` cannot be calculated. The last line of the error message:
 
 ```text
 16
@@ -1427,7 +1517,25 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
 
 The fix: replace `print(x * x)` with `return x * x`. The program then prints `17`.
 
-**13.** `b = a` does not make a copy. Both names point to the same list, so `append` through `b` and `sort` through `a` change the same list. In contrast, `sorted` makes a new list, and that list was made before `a.sort` ran.
+</details>
+
+**13.** (Chapter 11) Predict the output:
+
+```python
+a = [3, 1, 2]
+b = a
+b.append(5)
+c = sorted(a)
+a.sort(reverse=True)
+print(a)
+print(b)
+print(c)
+```
+
+<details>
+<summary>Answer 13</summary>
+
+`b = a` does not make a copy. Both names point to the same list, so `append` through `b` and `sort` through `a` change the same list. In contrast, `sorted` makes a new list, and that list was made before `a.sort` ran.
 
 ```text
 [5, 3, 2, 1]
@@ -1435,7 +1543,22 @@ The fix: replace `print(x * x)` with `return x * x`. The program then prints `17
 [1, 2, 3, 5]
 ```
 
-**14.** (a) The first command shows nothing, because its output is redirected to a file. The second command still shows the error message, because that message is sent to standard error and `>` redirects only standard output. (b) `summary.txt` contains the to-do list, while `result.txt` is empty (0 bytes). (c) `1`.
+</details>
+
+**14.** (Chapter 4 and Project 3) In the folder `~/projects/todo-list`, you run `python3 tasks.py list > summary.txt`, then `python3 tasks.py delete 9 > result.txt`.
+
+(a) What appears on the screen for each command?  
+(b) What do `summary.txt` and `result.txt` contain?  
+(c) What does `echo $?` print right after the second command?
+
+<details>
+<summary>Answer 14</summary>
+
+(a) The first command shows nothing, because its output is redirected to a file. The second command still shows the error message, because that message is sent to standard error and `>` redirects only standard output.
+
+(b) `summary.txt` contains the to-do list, while `result.txt` is empty (0 bytes).
+
+(c) `1`.
 
 ```console
 $ cd ~/projects/todo-list
@@ -1450,7 +1573,14 @@ $ wc -c result.txt
 0 result.txt
 ```
 
-**15.** This is the counting pattern with `get` and a default value of 0 (Chapter 12). Another way: check `if item in result` first.
+</details>
+
+**15.** (Chapter 11 and Chapter 12) Write a function `sales_summary(records)` that takes a list of tuples `(item, quantity)` and returns a dictionary with the total quantity per item. Example: `sales_summary([("coffee", 2), ("tea", 1), ("coffee", 3)])` returns `{"coffee": 5, "tea": 1}`. An empty list gives an empty dictionary.
+
+<details>
+<summary>Answer 15</summary>
+
+This is the counting pattern with `get` and a default value of 0 (Chapter 12). Another way: check `if item in result` first.
 
 ```python
 def sales_summary(records):
@@ -1460,7 +1590,22 @@ def sales_summary(records):
     return result
 ```
 
-**16.** `&` takes what is in both sets, `-` takes what is only in the first set, and `|` combines them without duplicates. We use `sorted` because a set has no fixed order.
+</details>
+
+**16.** (Chapter 12) Predict the output:
+
+```python
+monday = {"Ani", "Budi", "Citra", "Dodi"}
+tuesday = {"Citra", "Eka", "Ani"}
+print(sorted(monday & tuesday))
+print(sorted(monday - tuesday))
+print(len(monday | tuesday))
+```
+
+<details>
+<summary>Answer 16</summary>
+
+`&` takes what is in both sets, `-` takes what is only in the first set, and `|` combines them without duplicates. We use `sorted` because a set has no fixed order.
 
 ```text
 ['Ani', 'Citra']
@@ -1468,7 +1613,29 @@ def sales_summary(records):
 5
 ```
 
-**17.** The error in the second division is caught inside `divide`. The third division raises a `TypeError` (text divided by a number), which is not caught inside `divide`, so it travels up to the caller and is caught there.
+</details>
+
+**17.** (Chapter 13) Predict the output:
+
+```python
+def divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "undefined"
+
+
+for x, y in [(6, 3), (1, 0), ("6", 2)]:
+    try:
+        print(divide(x, y))
+    except TypeError:
+        print("wrong type")
+```
+
+<details>
+<summary>Answer 17</summary>
+
+The error in the second division is caught inside `divide`. The third division raises a `TypeError` (text divided by a number), which is not caught inside `divide`, so it travels up to the caller and is caught there.
 
 ```text
 2.0
@@ -1476,7 +1643,18 @@ undefined
 wrong type
 ```
 
-**18.** A single `>` overwrites the whole file, so `README.md` contains only that one new line. Because the old contents were already committed, `git restore` brings them back from the last commit. Then add the line with `>>`. Your `README.md` may look slightly different, depending on what you added in problem 7.
+</details>
+
+**18.** (Chapter 3 and Chapter 15) You want to add a line to the `README.md` of Project 1, but by mistake you type `echo "Made for learning." > README.md` with a single `>`.
+
+What happens to the file? How do you get its contents back with Git, and then add the line correctly?
+
+<details>
+<summary>Answer 18</summary>
+
+A single `>` overwrites the whole file, so `README.md` contains only that one new line.
+
+Because the old contents were already committed, `git restore` brings them back from the last commit. Then add the line with `>>`. Your `README.md` may look slightly different, depending on what you added in problem 7.
 
 ```console
 $ cd ~/projects/guess-number
@@ -1502,7 +1680,18 @@ index 915a499..dfba0d0 100644
 +Made for learning.
 ```
 
-**19.** Go to the practice folder first:
+</details>
+
+**19.** (Chapter 13) In the folder `~/practice` from problem 10, save the function `letter_grade` from problem 8 in the file `grades.py`. Write a file `test_grades.py` with at least three test functions for pytest.
+
+Test ordinary scores, scores exactly at the boundaries (85, 70, 55, 40) together with the numbers just below them, and scores outside 0 to 100.
+
+A score out of range must raise a `ValueError`. Change `letter_grade` as needed so that the last test passes, then run pytest.
+
+<details>
+<summary>Answer 19</summary>
+
+Go to the practice folder first:
 
 ```console
 $ cd ~/practice
@@ -1570,7 +1759,16 @@ test_grades.py ...                                                       [100%]
 ============================== 3 passed in ...s ===============================
 ```
 
-**20.** Collect the numbers in a list, then calculate `sum` divided by `len`. Another way: add up and count directly inside the loop.
+</details>
+
+**20.** (Chapter 14) Write a function `average_from_file(filename)` that reads a text file with one number per line, ignores blank lines, and returns the average.
+
+If there are no numbers at all, the function raises a `ValueError`. For a file that contains `80`, `90`, a blank line, and `70`, the result is `80.0`.
+
+<details>
+<summary>Answer 20</summary>
+
+Collect the numbers in a list, then calculate `sum` divided by `len`. Another way: add up and count directly inside the loop.
 
 ```python
 def average_from_file(filename):
@@ -1585,7 +1783,14 @@ def average_from_file(filename):
     return sum(numbers) / len(numbers)
 ```
 
-**21.** Name the files one by one in `git add`, so that `sales.csv` is not included.
+</details>
+
+**21.** (Chapter 15) Turn the folder `~/practice` from problem 19 into a Git repository. Ignore `__pycache__/` and `.pytest_cache/`. Commit only `.gitignore`, `grades.py`, and `test_grades.py` (without `sales.csv`), then show the history with one line per commit.
+
+<details>
+<summary>Answer 21</summary>
+
+Name the files one by one in `git add`, so that `sales.csv` is not included.
 
 ```console
 $ git init
@@ -1603,7 +1808,14 @@ $ git log --oneline
 e28effd (HEAD -> main) Add the letter grade function and its tests
 ```
 
-**22.** It is a *fast-forward*. Since the branch was created, `main` has had no new commits, so Git only needs to move `main` forward to the last commit of the branch, without making a merge commit.
+</details>
+
+**22.** (Chapter 16) Still in `~/practice`, create a branch `add-readme`, create a `README.md` with a single title line, and commit it on that branch. Then go back to `main` and merge the branch. What kind of merge happens, and why? Delete the branch afterwards.
+
+<details>
+<summary>Answer 22</summary>
+
+It is a *fast-forward*. Since the branch was created, `main` has had no new commits, so Git only needs to move `main` forward to the last commit of the branch, without making a merge commit.
 
 ```console
 $ git switch -c add-readme
@@ -1626,7 +1838,26 @@ $ git branch -d add-readme
 Deleted branch add-readme (was 157bec3).
 ```
 
-**23.** The part between `<<<<<<< HEAD` and `=======` is the content from the branch you are on (`main`). The part between `=======` and `>>>>>>> raise-price` is the content from the branch being merged. Open the file in your editor and delete the three marker lines together with the version you do not want, so that only this is left:
+</details>
+
+**23.** (Chapter 16) When you merge the branch `raise-price` into `main`, Git reports a conflict and the file `menu.txt` looks like the one below. Explain what each marker means.
+
+If the price from the branch `raise-price` is the correct one, write the final contents of the file and the commands that complete the merge.
+
+```text
+<<<<<<< HEAD
+Coffee price: Rp5,500
+=======
+Coffee price: Rp6,000
+>>>>>>> raise-price
+```
+
+<details>
+<summary>Answer 23</summary>
+
+The part between `<<<<<<< HEAD` and `=======` is the content from the branch you are on (`main`). The part between `=======` and `>>>>>>> raise-price` is the content from the branch being merged.
+
+Open the file in your editor and delete the three marker lines together with the version you do not want, so that only this is left:
 
 ```text
 Coffee price: Rp6,000
@@ -1634,7 +1865,16 @@ Coffee price: Rp6,000
 
 Then mark the conflict as resolved with `git add menu.txt`. Finally, make the merge commit with `git commit -m "Merge raise-price"`. You can also run just `git commit`, which opens an editor with a ready-made message.
 
-**24.** Collect the revenue per item in a dictionary, then sort it. The sorting trick: tuples are compared starting with their first element, so a list of `(revenue, item)` tuples sorted in reverse ends up ordered from the largest revenue.
+</details>
+
+**24.** (Chapter 4, Chapter 11, Chapter 12, and Chapter 14) Write a program `recap.py` in the folder `~/practice` that reads `sales.csv` from problem 10.
+
+The program prints the revenue (quantity times price) per item, from largest to smallest, in the format `coffee: Rp30,000`. Then write a terminal command that shows only the item with the largest revenue.
+
+<details>
+<summary>Answer 24</summary>
+
+Collect the revenue per item in a dictionary, then sort it. The sorting trick: tuples are compared starting with their first element, so a list of `(revenue, item)` tuples sorted in reverse ends up ordered from the largest revenue.
 
 ```python
 import csv
@@ -1660,6 +1900,8 @@ $ python3 recap.py | head -n 1
 coffee: Rp30,000
 ```
 
+</details>
+
 ## Next steps
 
 Congratulations. You have written three programs that run, are tested, and are stored in Git. That is no small thing: many people stop before they get this far.
@@ -1670,7 +1912,9 @@ The next steps on the roadmap:
 - Finish The Missing Semester lectures on the shell, editors, and Git. You will find many terminal tricks that speed up your work.
 - After that, move on to Stage 1 of the roadmap, which is CS50x. There you learn C, data structures, algorithms, and how memory works in more depth.
 
-Most important of all: make projects of your own. Pick a small problem from your own life, for example tracking your boarding house expenses, working out the schedule of a savings club, or summarizing exam scores from a CSV file. Write the specification, build a simple version, test it, commit it, then improve it little by little. The pattern from this chapter works for a project of any size.
+Most important of all: make projects of your own. Pick a small problem from your own life, for example tracking your boarding house expenses, working out the schedule of a savings club, or summarizing exam scores from a CSV file.
+
+Write the specification, build a simple version, test it, commit it, then improve it little by little. The pattern from this chapter works for a project of any size.
 
 ## Further reading
 
@@ -1681,4 +1925,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 16](16-branches-merging-and-github.md) | [All chapters](README.md)
+[← Chapter 16](16-branches-merging-and-github.md) · [All chapters](README.md)

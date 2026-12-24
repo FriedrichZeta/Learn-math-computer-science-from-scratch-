@@ -1,14 +1,56 @@
 # Chapter 3. Percentages and ratios
 
-After this chapter, you can move smoothly between percentages, fractions, and decimals. You can also calculate discounts, price increases, and savings interest without falling into the common traps. Finally, you can use ratios and proportions for shopping prices, working time, and map scales.
+[← Chapter 2](02-fractions-and-decimals.md) · [All chapters](README.md) · [Chapter 4 →](04-exponents-roots-and-scientific-notation.md)
 
-**Prerequisites:** Chapter 1 (GCD, LCM, order of operations) and Chapter 2 (fractions and decimals).
+> [!NOTE]
+> After this chapter, you can move smoothly between percentages, fractions, and decimals. You can also calculate discounts, price increases, and savings interest without falling into the common traps. Finally, you can use ratios and proportions for shopping prices, working time, and map scales.
+>
+> **Prerequisites:** Chapter 1 (GCD, LCM, order of operations) and Chapter 2 (fractions and decimals).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Percent means per hundred](#percent-means-per-hundred)
+  - [Three basic questions about percentages](#three-basic-questions-about-percentages)
+  - [Discounts and multipliers](#discounts-and-multipliers)
+  - [Percent change](#percent-change)
+  - [Successive percentages](#successive-percentages)
+  - [Percent and percentage points](#percent-and-percentage-points)
+  - [Simple interest](#simple-interest)
+  - [Ratios](#ratios)
+  - [Direct proportion](#direct-proportion)
+  - [Inverse proportion](#inverse-proportion)
+  - [Map scale](#map-scale)
+- [Worked examples](#worked-examples)
+  - [Example 1: A 20% discount on Rp50,000](#example-1-a-20-discount-on-rp50000)
+  - [Example 2: Finding the original price](#example-2-finding-the-original-price)
+  - [Example 3: Successive discounts](#example-3-successive-discounts)
+  - [Example 4: Inverse proportion](#example-4-inverse-proportion)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A: Simple interest](#example-a-simple-interest)
+  - [Example B: Map scale](#example-b-map-scale)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
 Percentages are everywhere: store discounts, loan interest, rising fuel prices, and economic news. Many people miscalculate stacked discounts or misread a sentence like "up 2%". Small mistakes like these can make you pay more than you think.
 
-In machine learning, percentages and ratios appear in reports all the time. Examples are "the model's accuracy is 92%", "the data is split 80 : 20 for training and testing", or "examples labeled yes and labeled no are in the ratio 1 : 9". The ideas themselves are simple, so do not expect complicated new formulas. What you need is the habit of reading these numbers correctly. Direct proportion also prepares you for linear functions in Chapter 10.
+In machine learning, percentages and ratios appear in reports all the time. Examples are "the model's accuracy is 92%", "the data is split 80 : 20 for training and testing", or "examples labeled yes and labeled no are in the ratio 1 : 9".
+
+The ideas themselves are simple, so do not expect complicated new formulas. What you need is the habit of reading these numbers correctly. Direct proportion also prepares you for linear functions in Chapter 10.
 
 ## Core concepts
 
@@ -16,7 +58,7 @@ In machine learning, percentages and ratios appear in reports all the time. Exam
 
 The word **percent** means "per hundred", and its symbol is %. So 20% means 20 parts out of 100 parts. Imagine a box with 100 marbles: 20% is 20 of those marbles.
 
-![20% means 20 out of every 100 parts.](images/ch03-percent.png)
+![Figure 3.1](images/ch03-percent.png)
 
 *Figure 3.1. 20% means 20 out of every 100 parts.*
 
@@ -60,15 +102,18 @@ There is a shortcut for quick calculation. You get 10% by moving the decimal poi
 
 **Question 2: what percentage of the whole is this part?** Divide the part by the whole, then multiply by 100%. For example, 12 out of 48 students ride a bicycle to school. Then 12/48 = 1/4 = 0.25, which is 25%.
 
-**Question 3: what is the whole, if you know the part?** For example, 30% of a number is 45. The safest way is to find the value of 1% first. If 30% is worth 45, then 1% is worth 45 ÷ 30 = 1.5. So 100% is worth 1.5 × 100 = 150.
+**Question 3: what is the whole, if you know the part?** For example, 30% of a number is 45. The safest way is to find the value of 1% first.
+
+If 30% is worth 45, then 1% is worth 45 ÷ 30 = 1.5. So 100% is worth 1.5 × 100 = 150.
 
 A shorter way: divide the part by the percentage in decimal form. Here 45 ÷ 0.3 = 150. Check: 30% of 150 = 0.3 × 150 = 45, which matches.
 
-Summary:
-
-- Part = percent × whole.
-- Percent = part ÷ whole × 100%.
-- Whole = part ÷ percent (with the percent written as a decimal).
+> [!TIP]
+> Summary:
+>
+> - Part = percent × whole.
+> - Percent = part ÷ whole × 100%.
+> - Whole = part ÷ percent (with the percent written as a decimal).
 
 ### Discounts and multipliers
 
@@ -142,7 +187,9 @@ A few things to watch:
 
 The ratio 2 : 3 also tells you the fraction of the whole. There are 2 + 3 = 5 parts, so girls are 2/5 of the class, which is 40%.
 
-You use this to share something according to a ratio. For example, Rp120,000 is shared between two people in the ratio 3 : 5. The number of parts is 3 + 5 = 8, so one part is worth 120,000 ÷ 8 = Rp15,000. The first person gets 3 × 15,000 = Rp45,000, and the second 5 × 15,000 = Rp75,000.
+You use this to share something according to a ratio. For example, Rp120,000 is shared between two people in the ratio 3 : 5.
+
+The number of parts is 3 + 5 = 8, so one part is worth 120,000 ÷ 8 = Rp15,000. The first person gets 3 × 15,000 = Rp45,000, and the second 5 × 15,000 = Rp75,000.
 
 ### Direct proportion
 
@@ -156,7 +203,9 @@ Two quantities are in **inverse proportion** if, when one goes up, the other goe
 
 In an inverse proportion, the product of the two quantities always stays the same. For example, 6 workers finish a fence in 10 days. The total work is 6 × 10 = 60 "worker days". If there are only 4 workers, the time is 60 ÷ 4 = 15 days.
 
-To tell the two apart, ask: "If the first quantity increases, does the second increase or decrease?" An increase means it may be a direct proportion. A decrease means it may be an inverse proportion. Make sure with one check: in a direct proportion, the quotient of the two quantities always stays the same (like the price per kg), while in an inverse proportion, it is the product that stays the same.
+To tell the two apart, ask: "If the first quantity increases, does the second increase or decrease?" An increase means it may be a direct proportion. A decrease means it may be an inverse proportion.
+
+Make sure with one check: in a direct proportion, the quotient of the two quantities always stays the same (like the price per kg), while in an inverse proportion, it is the product that stays the same.
 
 ### Map scale
 
@@ -179,7 +228,7 @@ A T-shirt costs Rp50,000 and has a 20% discount. What are the reduction and the 
 
 With a multiplier, you pay 80%, so 0.8 × 50,000 = 40,000. The result is the same. Check: 40,000 ÷ 50,000 = 0.8 = 80%, which matches 100% - 20%.
 
-![A 20% discount on Rp50,000: the reduction is Rp10,000, and you pay 80%, which is Rp40,000.](images/ch03-discount.png)
+![Figure 3.2](images/ch03-discount.png)
 
 *Figure 3.2. A 20% discount on Rp50,000: the reduction is Rp10,000, and you pay 80%, which is Rp40,000.*
 
@@ -224,6 +273,13 @@ Mr. Darto puts Rp5,000,000 in a savings cooperative at 4% simple interest per ye
 3. Interest = 5,000,000 × \_\_\_ × \_\_\_ = Rp\_\_\_.
 4. Final balance = 5,000,000 + interest = Rp\_\_\_.
 
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+Step 1: 2.5. Step 2: 0.04. Step 3: 0.04, then 2.5, then 500,000. Step 4: 5,500,000. So the interest is 5,000,000 × 0.04 × 2.5 = Rp500,000 and the final balance is Rp5,500,000.
+
+</details>
+
 ### Example B: Map scale
 
 On a map with a scale of 1 : 500,000, the distance from city A to city B is 7 cm. What is the real distance in km?
@@ -232,14 +288,50 @@ On a map with a scale of 1 : 500,000, the distance from city A to city B is 7 cm
 2. Convert to km by dividing by 100,000: \_\_\_ km.
 3. Check backward: convert that distance to cm, then divide by 500,000. The result must be \_\_\_ cm.
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+Step 1: 3,500,000. Step 2: 35. Step 3: 7. Check: 35 km = 3,500,000 cm, and 3,500,000 ÷ 500,000 = 7 cm.
+
+</details>
+
 ## Common mistakes
 
-- **Adding stacked discounts.** Wrong: treating a 20% discount followed by 10% as a 30% discount. The second discount is calculated from the price that has already come down. Correct: 0.8 × 0.9 = 0.72, so the total discount is 28%.
-- **Thinking that going up and then down by the same percentage returns to the start.** Wrong: Rp100,000 raised by 10% and then lowered by 10% is Rp100,000 again. The decrease is calculated from Rp110,000. Correct: 110,000 × 0.9 = Rp99,000.
-- **Finding the original price by adding the percentage to the final price.** Wrong: the price after a 20% discount is Rp40,000, so the original price is 40,000 × 1.2 = Rp48,000. The discount is calculated from the original price, not from the final price. Correct: 40,000 ÷ 0.8 = Rp50,000.
-- **Dividing by the new value when calculating percent change.** Wrong: the increase from 40 to 50 is 10/50 = 20%. You must divide by the original value. Correct: 10/40 = 25%.
-- **Mixing up percent and percentage points.** Wrong: saying that interest going from 5% to 6% is "up 1%" with no explanation. It is up 1 percentage point, while the relative increase is 20%. Correct: state clearly which one you mean.
-- **Forgetting to use the same units in a ratio.** Wrong: 50 cm : 2 m = 25 : 1. The 2 is in meters, not cm. Correct: 50 cm : 200 cm = 1 : 4.
+**Adding stacked discounts.**
+
+❌ **Wrong:** treating a 20% discount followed by 10% as a 30% discount. The second discount is calculated from the price that has already come down.
+
+✅ **Correct:** 0.8 × 0.9 = 0.72, so the total discount is 28%.
+
+**Thinking that going up and then down by the same percentage returns to the start.**
+
+❌ **Wrong:** Rp100,000 raised by 10% and then lowered by 10% is Rp100,000 again. The decrease is calculated from Rp110,000.
+
+✅ **Correct:** 110,000 × 0.9 = Rp99,000.
+
+**Finding the original price by adding the percentage to the final price.**
+
+❌ **Wrong:** the price after a 20% discount is Rp40,000, so the original price is 40,000 × 1.2 = Rp48,000. The discount is calculated from the original price, not from the final price.
+
+✅ **Correct:** 40,000 ÷ 0.8 = Rp50,000.
+
+**Dividing by the new value when calculating percent change.**
+
+❌ **Wrong:** the increase from 40 to 50 is 10/50 = 20%. You must divide by the original value.
+
+✅ **Correct:** 10/40 = 25%.
+
+**Mixing up percent and percentage points.**
+
+❌ **Wrong:** saying that interest going from 5% to 6% is "up 1%" with no explanation. It is up 1 percentage point, while the relative increase is 20%.
+
+✅ **Correct:** state clearly which one you mean.
+
+**Forgetting to use the same units in a ratio.**
+
+❌ **Wrong:** 50 cm : 2 m = 25 : 1. The 2 is in meters, not cm.
+
+✅ **Correct:** 50 cm : 200 cm = 1 : 4.
 
 ## Recall check
 
@@ -254,75 +346,146 @@ Write your answers without looking at the sections above. When you are done, go 
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Convert 35% to a fraction in simplest form and to a decimal.
 
+<details>
+<summary>Answer 1</summary>
+
+7/20 and 0.35. Write 35/100, then divide by gcd(35, 100) = 5 to get 7/20. For the decimal, move the decimal point two places to the left: 0.35.
+
+</details>
+
 **2.** Convert 3/8 to a percentage.
+
+<details>
+<summary>Answer 2</summary>
+
+37.5%. 3 ÷ 8 = 0.375, then multiply by 100 to get 37.5%.
+
+</details>
 
 **3.** Calculate 15% of Rp80,000.
 
+<details>
+<summary>Answer 3</summary>
+
+Rp12,000. 0.15 × 80,000 = 12,000. The quick way: 10% = 8,000 and 5% = 4,000, which add up to 12,000.
+
+</details>
+
 **4.** Simplify the ratio 45 minutes : 2 hours.
+
+<details>
+<summary>Answer 4</summary>
+
+3 : 8. Use the same units: 2 hours = 120 minutes. The ratio 45 : 120, divided by the GCD, 15, becomes 3 : 8.
+
+</details>
 
 ### Medium
 
 **5.** On a test with 40 questions, Dika answers 34 correctly. What percentage of the answers are correct?
 
+<details>
+<summary>Answer 5</summary>
+
+85%. 34 ÷ 40 = 0.85 = 85%.
+
+</details>
+
 **6.** 35% of a number is 84. What is the number?
+
+<details>
+<summary>Answer 6</summary>
+
+240\. 84 ÷ 0.35 = 240. Check: 0.35 × 240 = 84.
+
+</details>
 
 **7.** The price of sugar rises from Rp16,000 to Rp18,000 per kg. What is the percent increase?
 
+<details>
+<summary>Answer 7</summary>
+
+12.5%. The difference is 2,000, and 2,000 ÷ 16,000 = 0.125 = 12.5%.
+
+</details>
+
 **8.** The price of 4 kg of rice is Rp58,000. What is the price of 7 kg of the same rice?
+
+<details>
+<summary>Answer 8</summary>
+
+Rp101,500. The price of 1 kg = 58,000 ÷ 4 = 14,500. The price of 7 kg = 7 × 14,500 = 101,500.
+
+</details>
 
 ### Challenging
 
 **9.** A shirt that costs Rp240,000 has a 25% discount, then gets an extra 20% discount. What is the final price, and what is the total discount as a percentage?
 
+<details>
+<summary>Answer 9</summary>
+
+Rp144,000, with a total discount of 40%. 0.75 × 240,000 = 180,000, then 0.8 × 180,000 = 144,000. The total multiplier is 0.75 × 0.8 = 0.6, so the discount is 40% (not 45%).
+
+</details>
+
 **10.** At a speed of 45 km/h, a motorcycle taxi driver finishes a trip in 40 minutes. How many minutes does the trip take at 60 km/h?
+
+<details>
+<summary>Answer 10</summary>
+
+30 minutes. This is an inverse proportion: 45 × 40 = 1,800, then 1,800 ÷ 60 = 30.
+
+</details>
 
 **11.** Mrs. Wati borrows Rp3,000,000 from a cooperative at 9% simple interest per year for 8 months. How much is the interest, and how much money must she pay back in total?
 
-**12.** The unemployment rate in a region falls from 8% to 6%. (a) By how many percentage points does it fall? (b) By what percentage does it fall relative to the original number?
+<details>
+<summary>Answer 11</summary>
+
+Interest Rp180,000, total repayment Rp3,180,000. The time is 8/12 year, so interest = 3,000,000 × 0.09 × 8/12 = 180,000. Total = 3,000,000 + 180,000.
+
+</details>
+
+**12.** The unemployment rate in a region falls from 8% to 6%.
+
+(a) By how many percentage points does it fall?  
+(b) By what percentage does it fall relative to the original number?
+
+<details>
+<summary>Answer 12</summary>
+
+(a) 2 percentage points.
+
+(b) 25%. The direct difference is 8% - 6% = 2 percentage points. The relative change is 2 ÷ 8 = 0.25 = 25%.
+
+</details>
 
 ### Mixed review
 
 **13.** (Chapter 1) Compute 18 - 4 × (7 - 9) ÷ 2.
 
+<details>
+<summary>Answer 13</summary>
+
+22\. Parentheses first: 7 - 9 = -2. Multiply and divide from the left: 4 × (-2) = -8, then -8 ÷ 2 = -4. Finally, 18 - (-4) = 18 + 4 = 22.
+
+</details>
+
 **14.** (Chapter 2) Compute 2 1/3 ÷ 7/9. Write the result in simplest form.
 
-## Answer key
+<details>
+<summary>Answer 14</summary>
 
-**1.** 7/20 and 0.35. Write 35/100, then divide by gcd(35, 100) = 5 to get 7/20. For the decimal, move the decimal point two places to the left: 0.35.
+3\. Convert 2 1/3 to 7/3. Multiply by the reciprocal: 7/3 × 9/7 = 63/21 = 3.
 
-**2.** 37.5%. 3 ÷ 8 = 0.375, then multiply by 100 to get 37.5%.
-
-**3.** Rp12,000. 0.15 × 80,000 = 12,000. The quick way: 10% = 8,000 and 5% = 4,000, which add up to 12,000.
-
-**4.** 3 : 8. Use the same units: 2 hours = 120 minutes. The ratio 45 : 120, divided by the GCD, 15, becomes 3 : 8.
-
-**5.** 85%. 34 ÷ 40 = 0.85 = 85%.
-
-**6.** 240. 84 ÷ 0.35 = 240. Check: 0.35 × 240 = 84.
-
-**7.** 12.5%. The difference is 2,000, and 2,000 ÷ 16,000 = 0.125 = 12.5%.
-
-**8.** Rp101,500. The price of 1 kg = 58,000 ÷ 4 = 14,500. The price of 7 kg = 7 × 14,500 = 101,500.
-
-**9.** Rp144,000, with a total discount of 40%. 0.75 × 240,000 = 180,000, then 0.8 × 180,000 = 144,000. The total multiplier is 0.75 × 0.8 = 0.6, so the discount is 40% (not 45%).
-
-**10.** 30 minutes. This is an inverse proportion: 45 × 40 = 1,800, then 1,800 ÷ 60 = 30.
-
-**11.** Interest Rp180,000, total repayment Rp3,180,000. The time is 8/12 year, so interest = 3,000,000 × 0.09 × 8/12 = 180,000. Total = 3,000,000 + 180,000.
-
-**12.** (a) 2 percentage points. (b) 25%. The direct difference is 8% - 6% = 2 percentage points. The relative change is 2 ÷ 8 = 0.25 = 25%.
-
-**13.** 22. Parentheses first: 7 - 9 = -2. Multiply and divide from the left: 4 × (-2) = -8, then -8 ÷ 2 = -4. Finally, 18 - (-4) = 18 + 4 = 22.
-
-**14.** 3. Convert 2 1/3 to 7/3. Multiply by the reciprocal: 7/3 × 9/7 = 63/21 = 3.
-
-**Blanks in Example A.** Step 1: 2.5. Step 2: 0.04. Step 3: 0.04, then 2.5, then 500,000. Step 4: 5,500,000. So the interest is 5,000,000 × 0.04 × 2.5 = Rp500,000 and the final balance is Rp5,500,000.
-
-**Blanks in Example B.** Step 1: 3,500,000. Step 2: 35. Step 3: 7. Check: 35 km = 3,500,000 cm, and 3,500,000 ÷ 500,000 = 7 cm.
+</details>
 
 ## Further reading
 
@@ -336,4 +499,4 @@ For extra practice, look up the same topic on [Khan Academy](https://www.khanaca
 
 ---
 
-[← Chapter 2](02-fractions-and-decimals.md) | [All chapters](README.md) | [Chapter 4 →](04-exponents-roots-and-scientific-notation.md)
+[← Chapter 2](02-fractions-and-decimals.md) · [All chapters](README.md) · [Chapter 4 →](04-exponents-roots-and-scientific-notation.md)

@@ -1,14 +1,62 @@
 # Chapter 6. Variables, data types, and input
 
-After this chapter, you will be able to store values in variables, recognize Python's four basic data types, and use all of the arithmetic operators. You will also be able to ask the user for input, turn it into numbers, and calculate something useful, such as a motorcycle taxi fare or how to split a restaurant bill.
+[← Chapter 5](05-your-first-python-program.md) · [All chapters](README.md) · [Chapter 7 →](07-text-strings.md)
 
-**Prerequisites:** Chapter 5 (running Python, `print()`, reading error messages).
+> [!NOTE]
+> After this chapter, you will be able to store values in variables, recognize Python's four basic data types, and use all of the arithmetic operators.
+>
+> You will also be able to ask the user for input, turn it into numbers, and calculate something useful, such as a motorcycle taxi fare or how to split a restaurant bill.
+>
+> **Prerequisites:** Chapter 5 (running Python, `print()`, reading error messages).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Variables: names for values](#variables-names-for-values)
+  - [The = sign does not mean "equals"](#the--sign-does-not-mean-equals)
+  - [Rules for names](#rules-for-names)
+  - [The four basic data types](#the-four-basic-data-types)
+  - [Numbers in text and numbers in code](#numbers-in-text-and-numbers-in-code)
+  - [All the arithmetic operators](#all-the-arithmetic-operators)
+  - [Order of operations](#order-of-operations)
+  - [Decimal numbers that are not exact](#decimal-numbers-that-are-not-exact)
+  - [Operations on strings](#operations-on-strings)
+  - [Input from the user: input()](#input-from-the-user-input)
+  - [Changing types: int(), float(), str()](#changing-types-int-float-str)
+  - [Augmented assignment](#augmented-assignment)
+  - [Swapping the contents of two variables](#swapping-the-contents-of-two-variables)
+- [Worked examples](#worked-examples)
+  - [Example 1: A motorcycle taxi fare calculator](#example-1-a-motorcycle-taxi-fare-calculator)
+  - [Example 2: Converting temperatures](#example-2-converting-temperatures)
+  - [Example 3: Splitting a restaurant bill](#example-3-splitting-a-restaurant-bill)
+  - [Example 4: Turning seconds into hours, minutes, and seconds](#example-4-turning-seconds-into-hours-minutes-and-seconds)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-The programs in Chapter 5 always print the same thing. The grocery receipt there even writes every price twice. A useful program has to be able to remember values, give them names, and work with different data each time it runs. Those three things are what this chapter is about: variables, data types, and input.
+The programs in Chapter 5 always print the same thing. The grocery receipt there even writes every price twice.
 
-Almost every line of a real program uses variables. Later, in machine learning, you will store data, results of calculations, and model settings in variables too. You will also often meet the problem of decimal numbers that are not exact, which this chapter covers. Knowing about it from the start prevents a lot of confusion.
+A useful program has to be able to remember values, give them names, and work with different data each time it runs. Those three things are what this chapter is about: variables, data types, and input.
+
+Almost every line of a real program uses variables. Later, in machine learning, you will store data, results of calculations, and model settings in variables too.
+
+You will also often meet the problem of decimal numbers that are not exact, which this chapter covers. Knowing about it from the start prevents a lot of confusion.
 
 ## Core concepts
 
@@ -45,9 +93,11 @@ Now change the price, then look at `total` again.
 60000
 ```
 
-`total` is still `60000`. When `total = price * quantity` was carried out, Python calculated `15000 * 4` and stuck the label `total` onto the result, without remembering any connection to `price`. So when the label `price` moves to `17000`, `total` does not change with it. To get the new total, calculate `total = price * quantity` again.
+`total` is still `60000`. When `total = price * quantity` was carried out, Python calculated `15000 * 4` and stuck the label `total` onto the result, without remembering any connection to `price`. So when the label `price` moves to `17000`, `total` does not change with it.
 
-![Variables as labels: after price = 17000, the label price moves to the new value, while total still refers to 60000.](images/ch06-variable-labels.png)
+To get the new total, calculate `total = price * quantity` again.
+
+![Figure 6.1](images/ch06-variable-labels.png)
 
 *Figure 6.1. Variables as labels: after price = 17000, the label price moves to the new value, while total still refers to 60000.*
 
@@ -145,7 +195,9 @@ In ordinary text, we write Rp50,000 with a comma as the thousands separator (Rp 
 1000000
 ```
 
-The second example is a real trap. To Python, `50,000` is not fifty thousand. Python reads it as two values, 50 and 000 (which is just 0), grouped in parentheses. A group like that is called a tuple and is covered in Chapter 11. In some countries people write a point as the thousands separator instead, but that does not work either: `50.000` is simply the decimal number `50.0`.
+The second example is a real trap. To Python, `50,000` is not fifty thousand. Python reads it as two values, 50 and 000 (which is just 0), grouped in parentheses.
+
+A group like that is called a tuple and is covered in Chapter 11. In some countries people write a point as the thousands separator instead, but that does not work either: `50.000` is simply the decimal number `50.0`.
 
 So in code, write fifty thousand as `50000` and three and a half as `3.5`. For large numbers, Python allows underscores as separators to make them easy to read: `1_000_000` is the same as `1000000`.
 
@@ -163,7 +215,9 @@ In Chapter 5 you used `+`, `-`, `*`, and `/`. Python has three more operators.
 | `%` | remainder (modulo) | `7 % 2` | `1` |
 | `**` | power | `7 ** 2` | `49` |
 
-**Floor division** `//` divides and then rounds the result down. For positive numbers, this means that the part after the decimal point is thrown away. The **remainder** operator `%` gives what is left over. The two are often used as a pair. For example, suppose 17 cookies are put into boxes that hold 5: there are `17 // 5` full boxes and `17 % 5` cookies left over.
+**Floor division** `//` divides and then rounds the result down. For positive numbers, this means that the part after the decimal point is thrown away. The **remainder** operator `%` gives what is left over. The two are often used as a pair.
+
+For example, suppose 17 cookies are put into boxes that hold 5: there are `17 // 5` full boxes and `17 % 5` cookies left over.
 
 ```python
 >>> 17 // 5
@@ -178,7 +232,7 @@ In Chapter 5 you used `+`, `-`, `*`, and `/`. Python has three more operators.
 
 The second pair turns 135 minutes into 2 hours 15 minutes. Another use of `%`: an even number always has remainder 0 when divided by 2.
 
-![Seventeen cookies are put into boxes that hold five: 17 // 5 = 3 full boxes, and 17 % 5 = 2 cookies left over.](images/ch06-division-remainder.png)
+![Figure 6.2](images/ch06-division-remainder.png)
 
 *Figure 6.2. Seventeen cookies are put into boxes that hold five: 17 // 5 = 3 full boxes, and 17 % 5 = 2 cookies left over.*
 
@@ -213,7 +267,9 @@ The order in which operators are carried out is the same as what you learned in 
 9
 ```
 
-The first line: 4² = 16, then 3 × 16 = 48, then 2 + 48 = 50. Look at `-3 ** 2` as well. The power is done before the minus sign, so the result is -(3²) = -9, the same as -3² in Chapter 4 of the math module.
+The first line: 4² = 16, then 3 × 16 = 48, then 2 + 48 = 50. Look at `-3 ** 2` as well.
+
+The power is done before the minus sign, so the result is -(3²) = -9, the same as -3² in Chapter 4 of the math module.
 
 When in doubt, use parentheses. Extra parentheses never hurt, and they make your intention clear.
 
@@ -359,7 +415,9 @@ The pattern `x = x + something` appears so often that there is a short form for 
 
 ### Swapping the contents of two variables
 
-Suppose `a` holds `"coffee"` and `b` holds `"tea"`, and you want to swap them. Writing `a = b` and then `b = a` does not work, because after the first line the value `"coffee"` no longer has a label. The solution is like swapping the contents of two glasses: use a third glass.
+Suppose `a` holds `"coffee"` and `b` holds `"tea"`, and you want to swap them.
+
+Writing `a = b` and then `b = a` does not work, because after the first line the value `"coffee"` no longer has a label. The solution is like swapping the contents of two glasses: use a third glass.
 
 ```python
 >>> a = "coffee"
@@ -385,7 +443,9 @@ coffee tea
 
 **Problem.** A motorcycle taxi service charges Rp5,000 plus Rp2,500 per kilometer. Write a program that asks for the distance and prints the fare in whole rupiah.
 
-**Plan.** Store both rates in variables so that they are easy to change. Read the distance with `input()` and convert it with `float()`, because the distance can be a decimal number. Calculate the fare, round it with `round()`, and print it with `str()` so that it can be joined to `"Rp"`.
+**Plan.** Store both rates in variables so that they are easy to change. Read the distance with `input()` and convert it with `float()`, because the distance can be a decimal number.
+
+Calculate the fare, round it with `round()`, and print it with `str()` so that it can be joined to `"Rp"`.
 
 ```python
 base_fare = 5000
@@ -403,7 +463,9 @@ Trip distance (km)? 6.4
 Fare: Rp21000
 ```
 
-**Explanation.** The calculation is 5,000 + 2,500 × 6.4 = 5,000 + 16,000 = 21,000. Because `distance` is a `float`, `fare` is a `float` too (`21000.0`). The function `round()` turns it into `21000`, and then `str()` turns it into text. The empty line in the middle of the program has no effect, but it separates the settings from the calculation.
+**Explanation.** The calculation is 5,000 + 2,500 × 6.4 = 5,000 + 16,000 = 21,000. Because `distance` is a `float`, `fare` is a `float` too (`21000.0`).
+
+The function `round()` turns it into `21000`, and then `str()` turns it into text. The empty line in the middle of the program has no effect, but it separates the settings from the calculation.
 
 **Check.** Try the distance `0`: the result must be Rp5000, just the base fare. Try `10`: 5,000 + 25,000 = Rp30000. Then try typing `6,4` with a comma. The program stops with `ValueError: could not convert string to float: '6,4'`, because Python only knows the decimal point.
 
@@ -466,7 +528,9 @@ Covered by the host: 2000
 
 **Explanation.** 287,000 divided by 3 is 95,666 with remainder 2, because 95,666 × 3 = 286,998. Then `95666 // 1000` gives `95`, and multiplying by 1000 makes `95000`. This "floor divide, then multiply again" technique throws away the part below the thousands. Three people pay 285,000, so 2,000 is missing.
 
-**Check.** Try a bill of `100000` for `4` people. The share is exactly 25,000, the remainder is 0, and the host covers nothing. If the number of people is `0`, the program stops with a `ZeroDivisionError`, because division by zero has no result. Chapter 8 and Chapter 13 teach you how to prevent that.
+**Check.** Try a bill of `100000` for `4` people. The share is exactly 25,000, the remainder is 0, and the host covers nothing.
+
+If the number of people is `0`, the program stops with a `ZeroDivisionError`, because division by zero has no result. Chapter 8 and Chapter 13 teach you how to prevent that.
 
 ### Example 4: Turning seconds into hours, minutes, and seconds
 
@@ -498,7 +562,7 @@ Length (seconds)? 7384
 
 ## Partially worked examples
 
-Fill in each `___`, run the program, then compare with the Answer key.
+Fill in each `___`, run the program, then open the answer below the example.
 
 ### Example A
 
@@ -520,6 +584,31 @@ Area: 96 square meters
 Perimeter: 40 meters
 ```
 
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `int`, `int`, `length * width`, `2 * (length + width)`.
+
+```python
+length = int(input("Length (m)? "))
+width = int(input("Width (m)? "))
+area = length * width
+perimeter = 2 * (length + width)
+print("Area:", area, "square meters")
+print("Perimeter:", perimeter, "meters")
+```
+
+The output:
+
+```text
+Length (m)? 12
+Width (m)? 8
+Area: 96 square meters
+Perimeter: 40 meters
+```
+
+</details>
+
 ### Example B
 
 This program calculates a price after a discount. The user types the price and the discount percentage, and the final result is in whole rupiah.
@@ -540,9 +629,36 @@ Discount: Rp12750
 Final price: Rp72250
 ```
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `percent`, `-=`, `str(round(price))`. The line `price -= discount` subtracts the discount from the price. Because the discount is a float, the price becomes a float too, so it needs `round()` before it is printed.
+
+```python
+price = int(input("Original price (Rp)? "))
+percent = int(input("Discount (%)? "))
+discount = price * percent / 100
+price -= discount
+print("Discount: Rp" + str(round(discount)))
+print("Final price: Rp" + str(round(price)))
+```
+
+The output:
+
+```text
+Original price (Rp)? 85000
+Discount (%)? 15
+Discount: Rp12750
+Final price: Rp72250
+```
+
+</details>
+
 ## Common mistakes
 
-- **Forgetting to turn input into a number.** The result of `input()` is a string. Adding a number to it causes a `TypeError`. The program below is saved as `shipping.py`, and the user types `15000`.
+**Forgetting to turn input into a number.**
+
+The result of `input()` is a string. Adding a number to it causes a `TypeError`. The program below is saved as `shipping.py`, and the user types `15000`.
 
 ```python
 price = input("Unit price? ")
@@ -563,7 +679,11 @@ TypeError: can only concatenate str (not "int") to str
 
 The fix: `price = int(input("Unit price? "))`. It is even more dangerous when there is no error. With `price * 2`, the string `"15000"` is repeated twice and becomes `1500015000`, and the program keeps running with a wrong result.
 
-- **Writing numbers with commas.** A user who types a price with a thousands separator, such as `50,000` for `int()`, gets a `ValueError`. So does a user who types a decimal comma, as is common in many countries, such as `6,4` for `float()`. In code, `50,000` even means the two values 50 and 0, not fifty thousand.
+**Writing numbers with commas.**
+
+A user who types a price with a thousands separator, such as `50,000` for `int()`, gets a `ValueError`. So does a user who types a decimal comma, as is common in many countries, such as `6,4` for `float()`.
+
+In code, `50,000` even means the two values 50 and 0, not fifty thousand.
 
 ```python
 >>> float("6,4")
@@ -582,7 +702,9 @@ ValueError: invalid literal for int() with base 10: '50,000'
 
 When a program asks for a number, tell the user in the prompt, for example `"Price (without commas)? "`. Chapter 7 teaches you how to remove those commas with `replace()`.
 
-- **Misspelling a variable name.** Python does not guess what you mean. A name that differs by one letter is a completely different name. Suppose `shopping.py` contains:
+**Misspelling a variable name.**
+
+Python does not guess what you mean. A name that differs by one letter is a completely different name. Suppose `shopping.py` contains:
 
 ```python
 unit_price = 12000
@@ -603,7 +725,9 @@ NameError: name 'quantty' is not defined. Did you mean: 'quantity'?
 
 A `NameError` also appears if you use a variable before you give it a value. Remember the order of execution: the assignment must happen on an earlier line.
 
-- **Using a built-in name as a variable.** After `print = "Hello"`, the name `print` refers to a string, no longer to the print function. The next call to `print()` fails. The message *object is not callable* means that the value cannot be called like a function.
+**Using a built-in name as a variable.**
+
+After `print = "Hello"`, the name `print` refers to a string, no longer to the print function. The next call to `print()` fails. The message *object is not callable* means that the value cannot be called like a function.
 
 ```python
 >>> print = "Hello"
@@ -615,9 +739,15 @@ TypeError: 'str' object is not callable
 
 In interactive mode, fix it with `del print` (delete the label you made) or leave and start again. In a file, change the name of the variable, for example to `message`.
 
-- **Expecting a variable to change by itself.** After `total = price * quantity`, changing `price` does not change `total`. Calculate `total` again every time one of the values it was calculated from changes.
+**Expecting a variable to change by itself.**
 
-- **Forgetting parentheses in the order of operations.** The average of three values is not `a + b + c / 3`, because only `c` is divided by 3. The correct form is `(a + b + c) / 3`. This mistake does not cause an error message, so check your result with an example that is easy to calculate.
+After `total = price * quantity`, changing `price` does not change `total`. Calculate `total` again every time one of the values it was calculated from changes.
+
+**Forgetting parentheses in the order of operations.**
+
+The average of three values is not `a + b + c / 3`, because only `c` is divided by 3.
+
+The correct form is `(a + b + c) / 3`. This mistake does not cause an error message, so check your result with an example that is easy to calculate.
 
 ## Recall check
 
@@ -632,6 +762,8 @@ Write your answers without looking, and only then check them against the section
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Predict the output of the program below before you run it.
@@ -644,11 +776,77 @@ x *= 2
 print(x, y)
 ```
 
+<details>
+<summary>Answer 1</summary>
+
+The output:
+
+```text
+16 5
+```
+
+`y = x` sticks the label `y` onto the value 5. After that, `x` moves to 8 and then to 16, while `y` still refers to 5.
+
+</details>
+
 **2.** Decide the data type of each of these values without a computer, then check with `type()` in interactive mode: `7`, `7.0`, `"7"`, `False`, `10 / 2`.
+
+<details>
+<summary>Answer 2</summary>
+
+The results:
+
+```python
+>>> type(7)
+<class 'int'>
+>>> type(7.0)
+<class 'float'>
+>>> type("7")
+<class 'str'>
+>>> type(False)
+<class 'bool'>
+>>> type(10 / 2)
+<class 'float'>
+```
+
+`7.0` is a float because it has a decimal point. `10 / 2` gives `5.0`, because `/` always gives a float.
+
+</details>
 
 **3.** Calculate in your head, then check in interactive mode: `23 // 4`, `23 % 4`, `3 ** 4`, `-2 ** 2`, and `2 + 10 / 5`.
 
+<details>
+<summary>Answer 3</summary>
+
+The results:
+
+```python
+>>> 23 // 4
+5
+>>> 23 % 4
+3
+>>> 3 ** 4
+81
+>>> -2 ** 2
+-4
+>>> 2 + 10 / 5
+4.0
+```
+
+23 = 5 × 4 + 3. In `-2 ** 2`, the power is done first, so -(2²) = -4. In the last line, the division is done first (2.0), and the result is a float.
+
+</details>
+
 **4.** Which of these are valid variable names, and which are valid but better avoided? Explain briefly: `total_price`, `2years`, `first-name`, `_secret`, `Total`, `print`, `student count`.
+
+<details>
+<summary>Answer 4</summary>
+
+Valid and good: `total_price`. Valid but better avoided: `_secret` (by convention, an underscore at the front marks a name for internal use), `Total` (the convention is lowercase), and `print` (it hides the built-in function).
+
+Not valid: `2years` (starts with a digit), `first-name` (the `-` sign is read as minus), and `student count` (contains a space).
+
+</details>
 
 ### Medium
 
@@ -660,7 +858,53 @@ How many items? 4
 Total to pay: 50000
 ```
 
+<details>
+<summary>Answer 5</summary>
+
+One possible answer:
+
+```python
+unit_price = int(input("Unit price? "))
+quantity = int(input("How many items? "))
+total = unit_price * quantity
+print("Total to pay:", total)
+```
+
+The output:
+
+```text
+Unit price? 12500
+How many items? 4
+Total to pay: 50000
+```
+
+Both inputs must be converted with `int()` before they are multiplied.
+
+</details>
+
 **6.** Predict the result of each expression, then check: `"3" + "4"`, `"3" * 4`, `int("3") + 4`, `str(3) + str(4)`, and `3 * 4.0`.
+
+<details>
+<summary>Answer 6</summary>
+
+The results:
+
+```python
+>>> "3" + "4"
+'34'
+>>> "3" * 4
+'3333'
+>>> int("3") + 4
+7
+>>> str(3) + str(4)
+'34'
+>>> 3 * 4.0
+12.0
+```
+
+With strings, `+` joins and `*` repeats. The last result is a float because one of the numbers is a float.
+
+</details>
 
 **7.** The program below should print the user's age next year, but it stops with an error. Read the message, explain the cause, then fix it.
 
@@ -681,150 +925,10 @@ Traceback (most recent call last):
 TypeError: can only concatenate str (not "int") to str
 ```
 
-**8.** Write a program that turns minutes into hours and minutes. For the sample input `135`:
+<details>
+<summary>Answer 7</summary>
 
-```text
-How many minutes? 135
-2 hours 15 minutes
-```
-
-### Challenging
-
-**9.** A cashier wants to know how to make up the change from banknotes of Rp50,000, Rp20,000, Rp10,000, Rp5,000, Rp2,000, and Rp1,000, using as few notes as possible. Assume that all prices are multiples of Rp1,000. Write a program that asks for the price and the amount paid, then prints how many notes of each value to give. Hint: use `//` for the number of notes and `%` for the change that still has to be given. For the sample input `63000` and `150000`:
-
-```text
-Price? 63000
-Paid? 150000
-Change: 87000
-50000: 1
-20000: 1
-10000: 1
-5000: 1
-2000: 1
-1000: 0
-```
-
-**10.** A room in a boarding house costs Rp850,000 per month, paid in full each month. Write a program that asks for the amount of savings, then prints how many months of rent it can pay for and how much money is left. For the sample input `3000000`:
-
-```text
-Savings (Rp)? 3000000
-Enough for 3 months, leaving Rp450000
-```
-
-**11.** The program below runs without errors, but its result is wrong. For the scores 80, 90, and 70, the average should be 80. Find the mistake and fix it. Why does Python not give an error message?
-
-```python
-a = int(input("Score 1? "))
-b = int(input("Score 2? "))
-c = int(input("Score 3? "))
-average = a + b + c / 3
-print("Average:", average)
-```
-
-```text
-Score 1? 80
-Score 2? 90
-Score 3? 70
-Average: 193.33333333333334
-```
-
-**12.** A shop sells phones on credit: the down payment is 20% of the price, and the rest is paid in 6 equal installments without interest. Write a program that asks for the price of the phone, then prints the down payment and the monthly installment in whole rupiah (rounded down with `//`). For the sample input `2400000`:
-
-```text
-Phone price? 2400000
-Down payment: 480000
-Monthly installment: 320000
-```
-
-### Mixed review
-
-**13.** (Chapter 5) Python rejects the program `print("Total:" 5000)` with `SyntaxError: invalid syntax. Perhaps you forgot a comma?` Explain what the message means and write the correct version.
-
-**14.** (Chapter 4) The file `sold.csv` contains the sales data of a small shop without a header line, with the columns date, item, and quantity, for example `2026-12-01,coffee,12`. Write one command line that shows the list of item names without duplicates, in alphabetical order.
-
-## Answer key
-
-**1.** The output:
-
-```text
-16 5
-```
-
-`y = x` sticks the label `y` onto the value 5. After that, `x` moves to 8 and then to 16, while `y` still refers to 5.
-
-**2.** The results:
-
-```python
->>> type(7)
-<class 'int'>
->>> type(7.0)
-<class 'float'>
->>> type("7")
-<class 'str'>
->>> type(False)
-<class 'bool'>
->>> type(10 / 2)
-<class 'float'>
-```
-
-`7.0` is a float because it has a decimal point. `10 / 2` gives `5.0`, because `/` always gives a float.
-
-**3.** The results:
-
-```python
->>> 23 // 4
-5
->>> 23 % 4
-3
->>> 3 ** 4
-81
->>> -2 ** 2
--4
->>> 2 + 10 / 5
-4.0
-```
-
-23 = 5 × 4 + 3. In `-2 ** 2`, the power is done first, so -(2²) = -4. In the last line, the division is done first (2.0), and the result is a float.
-
-**4.** Valid and good: `total_price`. Valid but better avoided: `_secret` (by convention, an underscore at the front marks a name for internal use), `Total` (the convention is lowercase), and `print` (it hides the built-in function). Not valid: `2years` (starts with a digit), `first-name` (the `-` sign is read as minus), and `student count` (contains a space).
-
-**5.** One possible answer:
-
-```python
-unit_price = int(input("Unit price? "))
-quantity = int(input("How many items? "))
-total = unit_price * quantity
-print("Total to pay:", total)
-```
-
-The output:
-
-```text
-Unit price? 12500
-How many items? 4
-Total to pay: 50000
-```
-
-Both inputs must be converted with `int()` before they are multiplied.
-
-**6.** The results:
-
-```python
->>> "3" + "4"
-'34'
->>> "3" * 4
-'3333'
->>> int("3") + 4
-7
->>> str(3) + str(4)
-'34'
->>> 3 * 4.0
-12.0
-```
-
-With strings, `+` joins and `*` repeats. The last result is a float because one of the numbers is a float.
-
-**7.** `age` holds the string `"19"`, and a string cannot be added to the int 1. Convert the input with `int()`:
+`age` holds the string `"19"`, and a string cannot be added to the int 1. Convert the input with `int()`:
 
 ```python
 age = int(input("Your age? "))
@@ -841,7 +945,19 @@ Next year your age will be 20
 
 Another correct way: leave the first line as it is, and write `next_age = int(age) + 1`.
 
-**8.** One possible answer:
+</details>
+
+**8.** Write a program that turns minutes into hours and minutes. For the sample input `135`:
+
+```text
+How many minutes? 135
+2 hours 15 minutes
+```
+
+<details>
+<summary>Answer 8</summary>
+
+One possible answer:
 
 ```python
 total_minutes = int(input("How many minutes? "))
@@ -859,7 +975,32 @@ How many minutes? 135
 
 Check the edge cases: 59 minutes becomes 0 hours 59 minutes, and 60 minutes becomes exactly 1 hour 0 minutes.
 
-**9.** One possible answer:
+</details>
+
+### Challenging
+
+**9.** A cashier wants to know how to make up the change from banknotes of Rp50,000, Rp20,000, Rp10,000, Rp5,000, Rp2,000, and Rp1,000, using as few notes as possible.
+
+Assume that all prices are multiples of Rp1,000. Write a program that asks for the price and the amount paid, then prints how many notes of each value to give.
+
+Hint: use `//` for the number of notes and `%` for the change that still has to be given. For the sample input `63000` and `150000`:
+
+```text
+Price? 63000
+Paid? 150000
+Change: 87000
+50000: 1
+20000: 1
+10000: 1
+5000: 1
+2000: 1
+1000: 0
+```
+
+<details>
+<summary>Answer 9</summary>
+
+One possible answer:
 
 ```python
 price = int(input("Price? "))
@@ -896,7 +1037,19 @@ Change: 87000
 
 Each step takes as many of the largest note as possible with `//`, then keeps the remainder with `%`. For 87,000: one 50,000 note (37,000 left), one 20,000 (17,000 left), one 10,000 (7,000 left), one 5,000 (2,000 left), one 2,000 (0 left). The form `remaining %= 50000` is correct too.
 
-**10.** One possible answer:
+</details>
+
+**10.** A room in a boarding house costs Rp850,000 per month, paid in full each month. Write a program that asks for the amount of savings, then prints how many months of rent it can pay for and how much money is left. For the sample input `3000000`:
+
+```text
+Savings (Rp)? 3000000
+Enough for 3 months, leaving Rp450000
+```
+
+<details>
+<summary>Answer 10</summary>
+
+One possible answer:
 
 ```python
 rent = 850000
@@ -915,7 +1068,29 @@ Enough for 3 months, leaving Rp450000
 
 3 × 850,000 = 2,550,000, so 450,000 is left. To keep `Rp` right next to the number, the last part is joined with `+` and `str()`.
 
-**11.** Only `c` is divided by 3, because division is done before addition: 80 + 90 + 70/3 = 193.33. Add parentheses:
+</details>
+
+**11.** The program below runs without errors, but its result is wrong. For the scores 80, 90, and 70, the average should be 80. Find the mistake and fix it. Why does Python not give an error message?
+
+```python
+a = int(input("Score 1? "))
+b = int(input("Score 2? "))
+c = int(input("Score 3? "))
+average = a + b + c / 3
+print("Average:", average)
+```
+
+```text
+Score 1? 80
+Score 2? 90
+Score 3? 70
+Average: 193.33333333333334
+```
+
+<details>
+<summary>Answer 11</summary>
+
+Only `c` is divided by 3, because division is done before addition: 80 + 90 + 70/3 = 193.33. Add parentheses:
 
 ```python
 a = int(input("Score 1? "))
@@ -936,7 +1111,22 @@ Average: 80.0
 
 Python gives no error because the old code is valid according to the rules of the language. Python does not know what you intended. A mistake like this is called a logic error, and you only discover it if you check the result.
 
-**12.** One possible answer:
+</details>
+
+**12.** A shop sells phones on credit: the down payment is 20% of the price, and the rest is paid in 6 equal installments without interest.
+
+Write a program that asks for the price of the phone, then prints the down payment and the monthly installment in whole rupiah (rounded down with `//`). For the sample input `2400000`:
+
+```text
+Phone price? 2400000
+Down payment: 480000
+Monthly installment: 320000
+```
+
+<details>
+<summary>Answer 12</summary>
+
+One possible answer:
 
 ```python
 price = int(input("Phone price? "))
@@ -954,9 +1144,20 @@ Down payment: 480000
 Monthly installment: 320000
 ```
 
-20% of 2,400,000 is 480,000, and the remaining 1,920,000 divided by 6 is 320,000. Multiplying first and dividing afterward (`price * 20 // 100`) keeps the result a whole number. For a price of Rp1,000,000, the installment is 133,333 and Rp2 is left unpaid, something the shop owner has to decide about.
+20% of 2,400,000 is 480,000, and the remaining 1,920,000 divided by 6 is 320,000. Multiplying first and dividing afterward (`price * 20 // 100`) keeps the result a whole number.
 
-**13.** Python suspects that you forgot a comma between two arguments. Without the comma, the string `"Total:"` and the number `5000` stand side by side and do not form valid code. The correct version:
+For a price of Rp1,000,000, the installment is 133,333 and Rp2 is left unpaid, something the shop owner has to decide about.
+
+</details>
+
+### Mixed review
+
+**13.** (Chapter 5) Python rejects the program `print("Total:" 5000)` with `SyntaxError: invalid syntax. Perhaps you forgot a comma?` Explain what the message means and write the correct version.
+
+<details>
+<summary>Answer 13</summary>
+
+Python suspects that you forgot a comma between two arguments. Without the comma, the string `"Total:"` and the number `5000` stand side by side and do not form valid code. The correct version:
 
 ```python
 print("Total:", 5000)
@@ -968,7 +1169,14 @@ The output:
 Total: 5000
 ```
 
-**14.** The command:
+</details>
+
+**14.** (Chapter 4) The file `sold.csv` contains the sales data of a small shop without a header line, with the columns date, item, and quantity, for example `2026-12-01,coffee,12`. Write one command line that shows the list of item names without duplicates, in alphabetical order.
+
+<details>
+<summary>Answer 14</summary>
+
+The command:
 
 ```console
 $ cut -d , -f 2 sold.csv | sort | uniq
@@ -977,47 +1185,11 @@ sugar
 tea
 ```
 
-`cut -d , -f 2` takes the second column, with a comma as the separator. `sort` sorts the lines so that identical ones are next to each other, then `uniq` removes the duplicates. Another way: `cut -d , -f 2 sold.csv | sort -u`. The option `-u` (from *unique*) makes `sort` remove identical lines at the same time.
+`cut -d , -f 2` takes the second column, with a comma as the separator. `sort` sorts the lines so that identical ones are next to each other, then `uniq` removes the duplicates.
 
-**Blanks in Example A.** In order: `int`, `int`, `length * width`, `2 * (length + width)`.
+Another way: `cut -d , -f 2 sold.csv | sort -u`. The option `-u` (from *unique*) makes `sort` remove identical lines at the same time.
 
-```python
-length = int(input("Length (m)? "))
-width = int(input("Width (m)? "))
-area = length * width
-perimeter = 2 * (length + width)
-print("Area:", area, "square meters")
-print("Perimeter:", perimeter, "meters")
-```
-
-The output:
-
-```text
-Length (m)? 12
-Width (m)? 8
-Area: 96 square meters
-Perimeter: 40 meters
-```
-
-**Blanks in Example B.** In order: `percent`, `-=`, `str(round(price))`. The line `price -= discount` subtracts the discount from the price. Because the discount is a float, the price becomes a float too, so it needs `round()` before it is printed.
-
-```python
-price = int(input("Original price (Rp)? "))
-percent = int(input("Discount (%)? "))
-discount = price * percent / 100
-price -= discount
-print("Discount: Rp" + str(round(discount)))
-print("Final price: Rp" + str(round(price)))
-```
-
-The output:
-
-```text
-Original price (Rp)? 85000
-Discount (%)? 15
-Discount: Rp12750
-Final price: Rp72250
-```
+</details>
 
 ## Further reading
 
@@ -1027,4 +1199,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 5](05-your-first-python-program.md) | [All chapters](README.md) | [Chapter 7 →](07-text-strings.md)
+[← Chapter 5](05-your-first-python-program.md) · [All chapters](README.md) · [Chapter 7 →](07-text-strings.md)

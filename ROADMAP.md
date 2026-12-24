@@ -1,8 +1,68 @@
 # Roadmap: math and programming, from zero to early master's level
 
-This roadmap takes you from the very basics to the first year of a master's degree in **machine learning**, along two tracks that run side by side: mathematics and programming (computer science). Stages 0 to 2 are a common foundation. Stages 3 to 5 are shaped for machine learning. At 15 to 20 study hours per week and about 46 productive weeks per year, the whole path takes roughly 4 to 7.5 years. If your high school math is already strong, you can skip Stage 0 and save about half a year.
+[← Home](README.md)
 
-This repository already holds full written lessons for **Stage 0 math**, **Stage 1 math**, and **Stage 0 coding** (see the [README](README.md)). For every other stage, use the books and courses below.
+This roadmap takes you from the very basics to the first year of a master's degree in **machine learning**, along two tracks that run side by side: math and programming.
+
+- **Stages 0 to 2** are a common foundation. **Stages 3 to 5** are shaped for machine learning.
+- **Time:** roughly 4 to 7.5 years, at 15 to 20 study hours per week and about 46 productive weeks per year.
+- **A head start:** if your high school math is already strong, you can skip Stage 0 and save about half a year.
+
+This repository already holds full written lessons for [Math Stage 0](math/stage-0/README.md), [Math Stage 1](math/stage-1/README.md), and [Coding Stage 0](coding/stage-0/README.md). For every other stage, use the books and courses below.
+
+## On this page
+
+- [Overview and time estimates](#overview-and-time-estimates)
+- [How to use this roadmap](#how-to-use-this-roadmap)
+- [Study methods that work](#study-methods-that-work)
+- [Stage 0: Foundations](#stage-0-foundations)
+- [Stage 1: Entry to a bachelor's degree](#stage-1-entry-to-a-bachelors-degree)
+- [Stage 2: Early core](#stage-2-early-core)
+- [Stage 3: Middle core, ML track](#stage-3-middle-core-ml-track)
+- [Stage 4: Advanced core, ML track](#stage-4-advanced-core-ml-track)
+- [Stage 5: Late bachelor's and early master's, machine learning](#stage-5-late-bachelors-and-early-masters-machine-learning)
+- [Where math and programming meet](#where-math-and-programming-meet)
+- [Reading list on one page](#reading-list-on-one-page)
+
+## Overview and time estimates
+
+**Stage 0. Foundations** (middle and high school)
+
+- **Math:** Algebra, functions, trigonometry, precalculus
+- **Coding:** Basic Python, terminal, basic Git
+- **Time:** 250 to 450 hours, 3 to 8 months
+
+**Stage 1. Entry to a bachelor's degree** (semester 1)
+
+- **Math:** Logic and proofs, basic discrete math
+- **Coding:** CS50x, computational thinking (CS61A)
+- **Time:** 450 to 600 hours, 6 to 10 months
+
+**Stage 2. Early core** (semesters 2 to 3)
+
+- **Math:** Calculus 1 and 2, multivariable calculus, combinatorics and asymptotics, linear algebra
+- **Coding:** Data structures and algorithms, C
+- **Time:** 800 to 950 hours, 11 to 17 months
+
+**Stage 3. Middle core (ML track)** (semesters 4 to 5)
+
+- **Math:** Probability, statistics, numerical linear algebra, matrix calculus, introductory optimization and statistical learning
+- **Coding:** Scientific Python, computer systems, conceptual databases, software engineering, basic PyTorch
+- **Time:** 950 to 1,250 hours, 12 to 22 months
+
+**Stage 4. Advanced core (ML track)** (semesters 6 to 7)
+
+- **Math:** Real analysis, convex optimization
+- **Coding:** Operating systems and concurrency, networking, basic security, complexity theory, ML ethics
+- **Time:** 480 to 620 hours, 6 to 11 months
+
+**Stage 5. Late bachelor's, early master's: machine learning** (semester 8 and the start of a master's)
+
+- **Math:** Learning theory or probabilistic ML (choose one)
+- **Coding:** CS229, deep learning, computer vision or NLP, reproducing a paper
+- **Time:** 800 to 1,150 hours, 11 to 20 months
+
+The hours are estimates based on typical course loads (a one-semester course is about 120 to 170 hours of total work), not measured data. Treat them as a guide, not a target. The lower end needs 20 hours every week without long breaks. Falling behind it is normal.
 
 ## How to use this roadmap
 
@@ -18,29 +78,65 @@ The label **[free]** marks sources that are legally free, and **[paid]** marks b
 
 This section sums up findings from learning research that a self-learner can apply. The strength of the evidence differs, so each point comes with its limits.
 
-- **Retrieval practice.** At the end of each session, close the book and write down the definitions, theorem statements, and steps you just learned. A meta-analysis found a medium effect compared with rereading (g = 0.51, [Adesope et al., 2017](https://education.wsu.edu/documents/2018/01/rethinking-use-tests.pdf/)), and [Dunlosky et al. (2013)](https://www.unb.ca/fredericton/cetl/_assets/documents/teaching-tips/instructional-methods/effectivelearningtechniquescogedpsychology.pdf) rate rereading as a low-utility technique. The limit: almost all studies measure memory for facts and texts. For proving and programming the evidence is still weak ([Huang et al., 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9987560/)), so this technique supports solving new problems and does not replace it.
-- **Spaced repetition.** Review old material on a schedule, for example about one hour of cumulative review per week and a review of the previous stage every month. Cepeda et al. ([2006](https://pubmed.ncbi.nlm.nih.gov/16719566/), [2008](https://pubmed.ncbi.nlm.nih.gov/19076480/)) show that the best gap grows with how long you want to remember. Anki is optional: at most about 10 minutes a day, only for definitions and theorem statements, and only after you understand them.
-- **Interleaving.** Learn a new technique on its own first, then work through mixed problem sets from earlier chapters, so that you have to choose the right method yourself. A randomized trial by [Rohrer et al. (2020)](https://ies.ed.gov/ncee/wwc/Study/88770) recorded 61% versus 38% on a delayed test. Practice scores usually drop at first, and that is normal.
-- **Worked examples, then fade them out.** In Stages 0 and 1, study worked examples, then partially worked ones, then solve problems alone. From Stage 3 on, try the problem first and read the solution only after a serious attempt. The basis is the expertise reversal effect ([Kalyuga, 2007](https://www.uky.edu/~gmswan3/EDC608/Kalyuga2007_Article_ExpertiseReversalEffectAndItsI.pdf)): worked examples help beginners, but the benefit shrinks as you gain skill.
-- **Self-explanation when reading proofs.** For each line of a proof, write down why it follows from the lines before it. A short training of about 15 minutes improved students' proof comprehension, and the effect was still visible 20 days later ([Hodds, Alcock & Inglis, 2014](https://mjinglis.github.io/files/JRME_SelfExpl_Paper.pdf)).
-- **Feedback on the proofs you write.** A self-learner has no grader. Post your proofs on Math StackExchange or in a study group, and prefer books that include answers.
-- **Rules for using AI.** Try it yourself first, then use AI only for a hint or to check an answer. In a study by [Bastani et al. (2025)](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html), students who used GPT-4 without limits scored higher in practice, but 17% lower on an exam without help.
-- **Popular claims without support.** Learning styles (visual, auditory, kinesthetic) have no adequate evidence base ([Pashler et al., 2008](https://pubmed.ncbi.nlm.nih.gov/26162104/)). "10,000 hours" is an average, not a magic threshold, and deliberate practice explains only a small part of the differences in educational achievement ([Macnamara et al., 2014](https://pubmed.ncbi.nlm.nih.gov/24986855/)).
-
 A suggested study session: about 10 minutes recalling earlier material without notes, then new material, then problems (including a few mixed ones from earlier chapters), and about 5 minutes at the end writing down the main points with the book closed.
 
-## Overview and time estimates
+Open a method to see how to use it and what the research says.
 
-| Stage | Comparable to | Mathematics | Programming and computer science | Hours | Duration |
-|---|---|---|---|---|---|
-| 0. Foundations | Middle and high school | Algebra, functions, trigonometry, precalculus | Basic Python, terminal, basic Git | 250 to 450 | 3 to 8 months |
-| 1. Entry to a bachelor's degree | Semester 1 | Logic and proofs, basic discrete math | CS50x, computational thinking (CS61A) | 450 to 600 | 6 to 10 months |
-| 2. Early core | Semesters 2 to 3 | Calculus 1 and 2, multivariable calculus, combinatorics and asymptotics, linear algebra | Data structures and algorithms, C | 800 to 950 | 11 to 17 months |
-| 3. Middle core (ML track) | Semesters 4 to 5 | Probability, statistics, numerical linear algebra, matrix calculus, introductory optimization and statistical learning | Scientific Python, computer systems, conceptual databases, software engineering, basic PyTorch | 950 to 1,250 | 12 to 22 months |
-| 4. Advanced core (ML track) | Semesters 6 to 7 | Real analysis, convex optimization | Operating systems and concurrency, networking, basic security, complexity theory, ML ethics | 480 to 620 | 6 to 11 months |
-| 5. Late bachelor's, early master's: machine learning | Semester 8 and the start of a master's | Learning theory or probabilistic ML (choose one) | CS229, deep learning, computer vision or NLP, reproducing a paper | 800 to 1,150 | 11 to 20 months |
+<details>
+<summary><b>Retrieval practice</b></summary>
 
-The hours are estimates based on typical course loads (a one-semester course is about 120 to 170 hours of total work), not measured data. Treat them as a guide, not a target. The lower end needs 20 hours every week without long breaks. Falling behind it is normal.
+At the end of each session, close the book and write down the definitions, theorem statements, and steps you just learned. A meta-analysis found a medium effect compared with rereading (g = 0.51, [Adesope et al., 2017](https://education.wsu.edu/documents/2018/01/rethinking-use-tests.pdf/)), and [Dunlosky et al. (2013)](https://www.unb.ca/fredericton/cetl/_assets/documents/teaching-tips/instructional-methods/effectivelearningtechniquescogedpsychology.pdf) rate rereading as a low-utility technique. The limit: almost all studies measure memory for facts and texts. For proving and programming the evidence is still weak ([Huang et al., 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9987560/)), so this technique supports solving new problems and does not replace it.
+
+</details>
+
+<details>
+<summary><b>Spaced repetition</b></summary>
+
+Review old material on a schedule, for example about one hour of cumulative review per week and a review of the previous stage every month. Cepeda et al. ([2006](https://pubmed.ncbi.nlm.nih.gov/16719566/), [2008](https://pubmed.ncbi.nlm.nih.gov/19076480/)) show that the best gap grows with how long you want to remember. Anki is optional: at most about 10 minutes a day, only for definitions and theorem statements, and only after you understand them.
+
+</details>
+
+<details>
+<summary><b>Interleaving</b></summary>
+
+Learn a new technique on its own first, then work through mixed problem sets from earlier chapters, so that you have to choose the right method yourself. A randomized trial by [Rohrer et al. (2020)](https://ies.ed.gov/ncee/wwc/Study/88770) recorded 61% versus 38% on a delayed test. Practice scores usually drop at first, and that is normal.
+
+</details>
+
+<details>
+<summary><b>Worked examples, then fade them out</b></summary>
+
+In Stages 0 and 1, study worked examples, then partially worked ones, then solve problems alone. From Stage 3 on, try the problem first and read the solution only after a serious attempt. The basis is the expertise reversal effect ([Kalyuga, 2007](https://www.uky.edu/~gmswan3/EDC608/Kalyuga2007_Article_ExpertiseReversalEffectAndItsI.pdf)): worked examples help beginners, but the benefit shrinks as you gain skill.
+
+</details>
+
+<details>
+<summary><b>Self-explanation when reading proofs</b></summary>
+
+For each line of a proof, write down why it follows from the lines before it. A short training of about 15 minutes improved students' proof comprehension, and the effect was still visible 20 days later ([Hodds, Alcock & Inglis, 2014](https://mjinglis.github.io/files/JRME_SelfExpl_Paper.pdf)).
+
+</details>
+
+<details>
+<summary><b>Feedback on the proofs you write</b></summary>
+
+A self-learner has no grader. Post your proofs on Math StackExchange or in a study group, and prefer books that include answers.
+
+</details>
+
+<details>
+<summary><b>Rules for using AI</b></summary>
+
+Try it yourself first, then use AI only for a hint or to check an answer. In a study by [Bastani et al. (2025)](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html), students who used GPT-4 without limits scored higher in practice, but 17% lower on an exam without help.
+
+</details>
+
+<details>
+<summary><b>Popular claims without support</b></summary>
+
+Learning styles (visual, auditory, kinesthetic) have no adequate evidence base ([Pashler et al., 2008](https://pubmed.ncbi.nlm.nih.gov/26162104/)). "10,000 hours" is an average, not a magic threshold, and deliberate practice explains only a small part of the differences in educational achievement ([Macnamara et al., 2014](https://pubmed.ncbi.nlm.nih.gov/24986855/)).
+
+</details>
 
 ## Stage 0: Foundations
 
@@ -80,7 +176,9 @@ The goal is fluency in algebra and a solid idea of what a function is, because e
 - The first problems of [Project Euler](https://projecteuler.net/) (a mix of math and programming)
 - A simple calculator, a number guessing game, and a to-do list manager in the terminal, all stored on GitHub
 
-## Stage 1: Entry to a bachelor's degree (proofs, basic discrete math, first real programming)
+## Stage 1: Entry to a bachelor's degree
+
+*Proofs, basic discrete math, first real programming*
 
 Your way of thinking changes here: from calculating to proving, and from writing code to designing programs. This is the most important stage, so give it care.
 
@@ -119,7 +217,9 @@ Your way of thinking changes here: from calculating to proving, and from writing
 - Written proofs for the problems in Book of Proof, checked against the available answers
 - Small programs that use discrete math: a prime number generator, a checker for properties of relations, and path finding in a simple graph
 
-## Stage 2: Early core (calculus, linear algebra, data structures and algorithms, C)
+## Stage 2: Early core
+
+*Calculus, linear algebra, data structures and algorithms, C*
 
 These subjects are used in almost every field of science and engineering. After this stage you are on a level with a strong second-year student.
 
@@ -165,7 +265,9 @@ These subjects are used in almost every field of science and engineering. After 
 - Your own data structures in C (hash table, heap, graph)
 - The MIT 18.06 problems also in NumPy with Jupyter, and matrix transformations drawn with Matplotlib, using the first chapters of the [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) by VanderPlas **[free]**
 
-## Stage 3: Middle core, ML track (probability, statistics, math for ML, scientific Python, systems)
+## Stage 3: Middle core, ML track
+
+*Probability, statistics, math for ML, scientific Python, systems*
 
 You learn to reason under uncertainty, master the math that machine learning uses directly, and start building software professionally. This is the densest stage.
 
@@ -218,7 +320,9 @@ You learn to reason under uncertainty, master the math that machine learning use
 - A complete machine learning application: data pipeline, a model behind an API, automated tests, continuous integration, and deployment; record seeds and library versions as described in the [PyTorch notes on reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html)
 - The short [Kaggle Learn](https://www.kaggle.com/learn) courses **[free]** and one beginner Kaggle competition
 
-## Stage 4: Advanced core, ML track (real analysis, convex optimization, operating systems, networking, complexity)
+## Stage 4: Advanced core, ML track
+
+*Real analysis, convex optimization, operating systems, networking, complexity*
 
 You build the mathematical maturity needed to read machine learning theory, and you round out the systems knowledge expected of a computer science graduate. The official prerequisites of Stanford CS229 are only multivariable calculus, linear algebra, probability, and Python, so you can start CS229 (Stage 5a) during this stage. Finish real analysis and convex optimization before the theory in Stage 5b, though.
 
@@ -301,33 +405,52 @@ Work through package 5a (late bachelor's level), then 5b (early master's level),
 
 ## Where math and programming meet
 
-Every math topic in this roadmap has a direct counterpart in computer science and machine learning. Use the table to decide the order: learn the left column before, or at the latest together with, the middle column.
+Every math topic in this roadmap has a direct counterpart in computer science and machine learning. Learn the math in bold before, or at the latest together with, what it is used in.
 
-| Mathematics | Used in | Example |
-|---|---|---|
-| Logic and proofs (Stage 1) | Correctness of algorithms, loop invariants, learning theory | Proving that binary search always stops with the right answer |
-| Discrete math (Stages 1 and 2) | Algorithms, data structures, complexity analysis | Graphs for road maps, recurrences for the running time of merge sort |
-| Linear algebra (Stage 2) | Almost every machine learning model, graphics, search engines | Data as matrices, PageRank |
-| Numerical linear algebra (Stage 3) | Numerically stable training, dimensionality reduction | Least squares with QR, PCA with SVD |
-| Multivariable and matrix calculus (Stages 2 and 3) | Backpropagation, automatic differentiation | Deriving the gradient of a neural network layer, building micrograd |
-| Probability and statistics (Stage 3) | Probabilistic models, model evaluation, A/B testing | Naive Bayes, logistic regression as MLE |
-| Information theory (Stage 3) | Loss functions, generative models | Cross-entropy in classification, KL divergence in VAEs |
-| Optimization (Stages 3 and 4) | Training models | SGD, momentum, Adam, the dual form of the SVM |
-| Real analysis (Stage 4) | Learning theory, convergence proofs | Convergence analysis of gradient descent |
-| Complexity theory (Stage 4) | The limits of computation | Recognizing an NP-complete problem |
-| Number theory and abstract algebra (optional) | Cryptography, error-correcting codes | RSA, Reed-Solomon codes |
+- **Logic and proofs (Stage 1):** correctness of algorithms, loop invariants, learning theory. *Example: proving that binary search always stops with the right answer.*
+- **Discrete math (Stages 1 and 2):** algorithms, data structures, complexity analysis. *Example: graphs for road maps, recurrences for the running time of merge sort.*
+- **Linear algebra (Stage 2):** almost every machine learning model, graphics, search engines. *Example: data as matrices, PageRank.*
+- **Numerical linear algebra (Stage 3):** numerically stable training, dimensionality reduction. *Example: least squares with QR, PCA with SVD.*
+- **Multivariable and matrix calculus (Stages 2 and 3):** backpropagation, automatic differentiation. *Example: deriving the gradient of a neural network layer, building micrograd.*
+- **Probability and statistics (Stage 3):** probabilistic models, model evaluation, A/B testing. *Example: Naive Bayes, logistic regression as MLE.*
+- **Information theory (Stage 3):** loss functions, generative models. *Example: cross-entropy in classification, KL divergence in VAEs.*
+- **Optimization (Stages 3 and 4):** training models. *Example: SGD, momentum, Adam, the dual form of the SVM.*
+- **Real analysis (Stage 4):** learning theory, convergence proofs. *Example: convergence analysis of gradient descent.*
+- **Complexity theory (Stage 4):** the limits of computation. *Example: recognizing an NP-complete problem.*
+- **Number theory and abstract algebra (optional):** cryptography, error-correcting codes. *Example: RSA, Reed-Solomon codes.*
 
 The minimum order toward a serious machine learning course is linear algebra, multivariable and matrix calculus, probability and statistics, then introductory optimization. Chapters 5 to 7 of *Mathematics for Machine Learning* in Stage 3 form the bridge between that material and CS229.
 
 ## Reading list on one page
 
-| Stage | Mathematics | Programming, computer science, and ML |
-|---|---|---|
-| 0 | OpenStax, *Precalculus 2e* | Harvard CS50P; The Missing Semester (shell and Git) |
-| 1 | Hammack, *Book of Proof*; Lehman, Leighton & Meyer, *Mathematics for Computer Science* Parts I and II | CS50x; DeNero, *Composing Programs* |
-| 2 | MIT 18.01 and 18.02 with OpenStax *Calculus* Vol. 1 to 3; MCS Parts III to V; Strang, *Introduction to Linear Algebra*; Axler, *Linear Algebra Done Right* | MIT 6.006 with Skiena (or CLRS); Gustedt, *Modern C* |
-| 3 | Blitzstein & Hwang, *Introduction to Probability*; MIT 18.650 with Wasserman; Driscoll & Braun, *Fundamentals of Numerical Computation* ch. 1 to 4; MIT 18.S096 Matrix Calculus; *Mathematics for Machine Learning* ch. 5 to 7; *ISL* | VanderPlas, *Python Data Science Handbook*; McKinney, *Python for Data Analysis*; selected chapters of *CS:APP*; CS50 SQL; MIT 6.031 with Ousterhout; Karpathy, *Zero to Hero* |
-| 4 | MIT 18.100A with Abbott; Boyd & Vandenberghe, *Convex Optimization* with EE364A | *OSTEP*; Kurose & Ross ch. 1 to 4; Erickson, *Algorithms* (NP-hardness); Barocas, Hardt & Narayanan, *Fairness and Machine Learning* |
-| 5 | Shalev-Shwartz & Ben-David, *Understanding Machine Learning* (theory track) | Stanford CS229; Murphy, *Probabilistic Machine Learning*; Prince, *Understanding Deep Learning*; *Dive into Deep Learning*; CS231n or CS224n; Sutton & Barto (optional) |
+**Stage 0**
+
+- **Math:** OpenStax, *Precalculus 2e*
+- **Coding and ML:** Harvard CS50P; The Missing Semester (shell and Git)
+
+**Stage 1**
+
+- **Math:** Hammack, *Book of Proof*; Lehman, Leighton & Meyer, *Mathematics for Computer Science* Parts I and II
+- **Coding and ML:** CS50x; DeNero, *Composing Programs*
+
+**Stage 2**
+
+- **Math:** MIT 18.01 and 18.02 with OpenStax *Calculus* Vol. 1 to 3; MCS Parts III to V; Strang, *Introduction to Linear Algebra*; Axler, *Linear Algebra Done Right*
+- **Coding and ML:** MIT 6.006 with Skiena (or CLRS); Gustedt, *Modern C*
+
+**Stage 3**
+
+- **Math:** Blitzstein & Hwang, *Introduction to Probability*; MIT 18.650 with Wasserman; Driscoll & Braun, *Fundamentals of Numerical Computation* ch. 1 to 4; MIT 18.S096 Matrix Calculus; *Mathematics for Machine Learning* ch. 5 to 7; *ISL*
+- **Coding and ML:** VanderPlas, *Python Data Science Handbook*; McKinney, *Python for Data Analysis*; selected chapters of *CS:APP*; CS50 SQL; MIT 6.031 with Ousterhout; Karpathy, *Zero to Hero*
+
+**Stage 4**
+
+- **Math:** MIT 18.100A with Abbott; Boyd & Vandenberghe, *Convex Optimization* with EE364A
+- **Coding and ML:** *OSTEP*; Kurose & Ross ch. 1 to 4; Erickson, *Algorithms* (NP-hardness); Barocas, Hardt & Narayanan, *Fairness and Machine Learning*
+
+**Stage 5**
+
+- **Math:** Shalev-Shwartz & Ben-David, *Understanding Machine Learning* (theory track)
+- **Coding and ML:** Stanford CS229; Murphy, *Probabilistic Machine Learning*; Prince, *Understanding Deep Learning*; *Dive into Deep Learning*; CS231n or CS224n; Sutton & Barto (optional)
 
 For comparison, [Teach Yourself Computer Science](https://teachyourselfcs.com/) lists nine core subjects with one book and one video course each, and the Open Source Society University (OSSU) keeps a more detailed computer science curriculum on GitHub. For more resources per coding topic, see the [resource lists](resources/README.md) in this repository.

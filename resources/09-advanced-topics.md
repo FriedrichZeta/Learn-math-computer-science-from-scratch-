@@ -1,5 +1,9 @@
 # 09. Advanced topics: compilers, distributed systems, security
 
+[← All lists](README.md) · [Home](../README.md)
+
+**Jump to:** [Suggested order](#suggested-order) · [Intermediate](#intermediate) · [Advanced](#advanced)
+
 High-level material. In the learning roadmap, basic security is in Stage 4, while compilers and distributed systems are optional for the ML track (useful if ML compilers or distributed training interest you).
 
 ## Suggested order

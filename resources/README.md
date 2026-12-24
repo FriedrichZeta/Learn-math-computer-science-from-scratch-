@@ -1,5 +1,9 @@
 # Start here: learning to code
 
+[← Home](../README.md) · [Roadmap](../ROADMAP.md)
+
+**Jump to:** [The lists](#the-lists) · [Learning order by stage](#learning-order-by-stage) · [Habits that help](#habits-that-help)
+
 This folder holds lists of the best coding resources, from zero to an advanced level, split by topic. The order follows the learning roadmap for programming and math, so the stages are the same (Stages 0 to 5). Math is not included in these lists.
 
 How to use them: follow the order for each stage below, open the topic list it names, and work first through the resource marked as the main path in that list's "Suggested order" section. The other resources are alternatives or go deeper. Almost everything is free; paid resources are marked.

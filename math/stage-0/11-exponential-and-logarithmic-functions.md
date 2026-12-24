@@ -1,14 +1,60 @@
 # Chapter 11. Exponential and logarithmic functions
 
-After this chapter, you can tell growth by a fixed amount from growth by a fixed factor, and compute compound interest and half-life with exponential functions. You will also understand logarithms as the reverse of powers, use their properties, and solve simple exponential and logarithmic equations.
+[← Chapter 10](10-functions-and-graphs.md) · [All chapters](README.md) · [Chapter 12 →](12-trigonometry.md)
 
-**Prerequisites:** Chapter 3 (percentages, simple interest), Chapter 4 (negative and fractional exponents), Chapters 5 and 7 (equations), and Chapter 10 (inverse functions).
+> [!NOTE]
+> After this chapter, you can tell growth by a fixed amount from growth by a fixed factor, and compute compound interest and half-life with exponential functions. You will also understand logarithms as the reverse of powers, use their properties, and solve simple exponential and logarithmic equations.
+>
+> **Prerequisites:** Chapter 3 (percentages, simple interest), Chapter 4 (negative and fractional exponents), Chapters 5 and 7 (equations), and Chapter 10 (inverse functions).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Growing by a fixed amount or by a fixed factor](#growing-by-a-fixed-amount-or-by-a-fixed-factor)
+  - [Exponential functions](#exponential-functions)
+  - [Percentages as multipliers](#percentages-as-multipliers)
+  - [Compound interest](#compound-interest)
+  - [The number e (a quick look)](#the-number-e-a-quick-look)
+  - [Half-life](#half-life)
+  - [Logarithms: the reverse of powers](#logarithms-the-reverse-of-powers)
+  - [Logarithms as inverse functions](#logarithms-as-inverse-functions)
+  - [Log base 10 and ln](#log-base-10-and-ln)
+  - [Properties of logarithms](#properties-of-logarithms)
+  - [Exponential equations](#exponential-equations)
+  - [Logarithmic equations](#logarithmic-equations)
+  - [Logarithmic scales and log-loss](#logarithmic-scales-and-log-loss)
+- [Worked examples](#worked-examples)
+  - [Example 1: Computing logarithms](#example-1-computing-logarithms)
+  - [Example 2: Compound interest](#example-2-compound-interest)
+  - [Example 3: An exponential equation solved by matching bases](#example-3-an-exponential-equation-solved-by-matching-bases)
+  - [Example 4: A logarithmic equation and the argument condition](#example-4-a-logarithmic-equation-and-the-argument-condition)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A: Simplifying with the properties of logarithms](#example-a-simplifying-with-the-properties-of-logarithms)
+  - [Example B: Half-life](#example-b-half-life)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-Many things around us grow by multiplying, not by adding. Savings with compound interest, prices that rise a few percent every year, and news that spreads from person to person are examples. In the other direction, the amount of medicine in your blood and the resale value of a used motorcycle shrink by multiplying. Exponential functions are the tool for calculating all of this, and logarithms are the tool for asking "how long does it take?".
+Many things around us grow by multiplying, not by adding. Savings with compound interest, prices that rise a few percent every year, and news that spreads from person to person are examples.
 
-In machine learning, logarithms appear very often. The **log-loss** function (a measure of the error of a model that predicts probabilities) is built from logarithms. The **learning rate** (a number that sets how big the model's steps are while it learns) is often tried on a logarithmic scale, for example 0.1, 0.01, and 0.001. This chapter does not yet cover the full log-loss formula, but it prepares you so that the formula will feel natural later.
+In the other direction, the amount of medicine in your blood and the resale value of a used motorcycle shrink by multiplying. Exponential functions are the tool for calculating all of this, and logarithms are the tool for asking "how long does it take?".
+
+In machine learning, logarithms appear very often. The **log-loss** function (a measure of the error of a model that predicts probabilities) is built from logarithms.
+
+The **learning rate** (a number that sets how big the model's steps are while it learns) is often tried on a logarithmic scale, for example 0.1, 0.01, and 0.001. This chapter does not yet cover the full log-loss formula, but it prepares you so that the formula will feel natural later.
 
 ## Core concepts
 
@@ -30,7 +76,7 @@ At step 10, the second way is already almost 50 times larger. Change by adding a
 
 Here is how to recognize them: in linear growth, the difference between two consecutive values is always the same. In exponential growth, the ratio of two consecutive values is always the same.
 
-![Adding 2 at every step compared with multiplying by 2 at every step.](images/ch11-linear-exponential.png)
+![Figure 11.1](images/ch11-linear-exponential.png)
 
 *Figure 11.1. Adding 2 at every step compared with multiplying by 2 at every step.*
 
@@ -58,7 +104,9 @@ Picture these points in the coordinate plane. The graph passes through (0, 1) an
 
 A line that a graph keeps approaching but never touches is called an **asymptote**. For 2ˣ, the asymptote is the x-axis (the line y = 0). The domain of the function bˣ is all real numbers, and its range is y > 0.
 
-If 0 < b < 1, the function decreases. An example is g(x) = (1/2)ˣ, whose values for x = 0, 1, 2, 3 are 1, 1/2, 1/4, and 1/8. This is called **decay** (shrinking by a fixed factor). If b > 1, the function increases, and this is called **growth**.
+If 0 < b < 1, the function decreases. An example is g(x) = (1/2)ˣ, whose values for x = 0, 1, 2, 3 are 1, 1/2, 1/4, and 1/8. This is called **decay** (shrinking by a fixed factor).
+
+If b > 1, the function increases, and this is called **growth**.
 
 ### Percentages as multipliers
 
@@ -108,7 +156,9 @@ The balance does not grow without limit. It approaches a fixed number named **e*
 
 ### Half-life
 
-The **half-life** is the time it takes for an amount to drop to half of what it was. Suppose there are 80 mg of a medicine in the blood, with a half-life of 6 hours. After 6 hours 40 mg are left, after 12 hours 20 mg are left, and after 18 hours 10 mg are left.
+The **half-life** is the time it takes for an amount to drop to half of what it was.
+
+Suppose there are 80 mg of a medicine in the blood, with a half-life of 6 hours. After 6 hours 40 mg are left, after 12 hours 20 mg are left, and after 18 hours 10 mg are left.
 
 The formula uses N₀ for the starting amount, T for the half-life, and t for the time that has passed.
 
@@ -163,7 +213,7 @@ You get the table for log₂ x by swapping the two rows of the table for 2ˣ.
 
 The graph passes through (1, 0) and rises to the right, but it gets flatter and flatter. To go up by 1 unit, x must be multiplied by 2. As x approaches 0, the graph keeps falling without limit, approaching the y-axis without touching it.
 
-![The graphs of 2ˣ and log₂ x are mirror images of each other across the line y = x.](images/ch11-exponential-log.png)
+![Figure 11.2](images/ch11-exponential-log.png)
 
 *Figure 11.2. The graphs of 2ˣ and log₂ x are mirror images of each other across the line y = x.*
 
@@ -182,11 +232,14 @@ Two bases are used so often that they have their own names.
 - The **common logarithm** uses base 10. On calculators and in school textbooks, log x without a base means log₁₀ x. Example: log 1,000 = 3 and log 0.01 = -2.
 - The **natural logarithm** uses base e and is written **ln**. Example: ln e = 1 and ln 1 = 0.
 
-Be careful with Python. The command `math.log(x)` with a single input computes ln, not the base 10 log. For base 10 use `math.log10(x)`, for base 2 use `math.log2(x)`, and for any other base use `math.log(x, b)`.
+> [!WARNING]
+> Be careful with Python. The command `math.log(x)` with a single input computes ln, not the base 10 log. For base 10 use `math.log10(x)`, for base 2 use `math.log2(x)`, and for any other base use `math.log(x, b)`.
 
 ### Properties of logarithms
 
-The properties of logarithms come straight from the exponent rules in Chapter 4. Look at this example: 4 × 8 = 2² × 2³ = 2⁵ = 32. The exponents are added. Because a logarithm is an exponent, log₂ 32 = log₂ 4 + log₂ 8 = 2 + 3 = 5.
+The properties of logarithms come straight from the exponent rules in Chapter 4. Look at this example: 4 × 8 = 2² × 2³ = 2⁵ = 32.
+
+The exponents are added. Because a logarithm is an exponent, log₂ 32 = log₂ 4 + log₂ 8 = 2 + 3 = 5.
 
 For M > 0, N > 0, and valid bases b and c, the following four properties hold.
 
@@ -239,7 +292,9 @@ Step 4 is important because step 1 can produce false answers, as in Example 4.
 
 The base 10 logarithm counts "how many times you multiply by 10". The numbers 1, 10, 100, and 1,000 have logs 0, 1, 2, and 3. On a **logarithmic scale**, equal distances mean equal factors, not equal differences.
 
-Earthquake magnitude is an example of a logarithmic scale. Going up by 1 in magnitude means that the shaking recorded by the instrument is about 10 times larger. In machine learning, learning rates are often tried at 0.1, 0.01, 0.001, and 0.0001. On a logarithmic scale, these values are equally spaced, because their logs are -1, -2, -3, and -4.
+Earthquake magnitude is an example of a logarithmic scale. Going up by 1 in magnitude means that the shaking recorded by the instrument is about 10 times larger.
+
+In machine learning, learning rates are often tried at 0.1, 0.01, 0.001, and 0.0001. On a logarithmic scale, these values are equally spaced, because their logs are -1, -2, -3, and -4.
 
 Now log-loss in simple terms. A **probability** is a number from 0 to 1 that says how likely something is to happen. For example, 0.9 means 90%. Suppose a model gives probability p to the answer that turns out to be correct. Its penalty is computed as -ln p.
 
@@ -251,7 +306,9 @@ Now log-loss in simple terms. A **probability** is a number from 0 to 1 that say
 | 0.1 | 2.303 |
 | 0.01 | 4.605 |
 
-We use the minus sign because ln p is negative for p between 0 and 1, so the penalty becomes positive. A model that is confident and correct gets almost no penalty. A model that gives probability 0.01 to the correct answer gets a very heavy penalty, because the logarithm falls without limit as its argument approaches 0.
+We use the minus sign because ln p is negative for p between 0 and 1, so the penalty becomes positive. A model that is confident and correct gets almost no penalty.
+
+A model that gives probability 0.01 to the correct answer gets a very heavy penalty, because the logarithm falls without limit as its argument approaches 0.
 
 ## Worked examples
 
@@ -319,6 +376,13 @@ Compute log₂ 24 - log₂ 3 + log₂ 4.
 2. The expression becomes log₂ 8 + log₂ 4 = \_\_\_ + \_\_\_.
 3. The final result is \_\_\_.
 
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+Step 2: 3 + 2. Step 3: 5. Check in another way: log₂(24 ÷ 3 × 4) = log₂ 32 = 5.
+
+</details>
+
 ### Example B: Half-life
 
 A substance with a mass of 200 grams has a half-life of 5 days.
@@ -333,14 +397,62 @@ A substance with a mass of 200 grams has a half-life of 5 days.
 
 4. Write the result of step 3 as (1/2) raised to an integer: (1/2) to the power \_\_\_. Then t/5 = \_\_\_, so t = \_\_\_ days.
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+Step 1: 4. Step 2: 1/16, then 12.5 grams. Step 3: 1/8. Step 4: the power 3, then t/5 = 3, so t = 15 days. Check: 200 → 100 → 50 → 25 in three periods of 5 days.
+
+</details>
+
 ## Common mistakes
 
-- **Splitting the logarithm of a sum.** Wrong: log₂(4 + 4) = log₂ 4 + log₂ 4 = 4. Why it is wrong: that property only holds for the logarithm of a product. Correct: log₂(4 + 4) = log₂ 8 = 3, while log₂(4 × 4) = 2 + 2 = 4.
-- **Confusing the quotient of two logarithms with the logarithm of a quotient.** Wrong: log₂ 8 ÷ log₂ 2 = log₂ 8 - log₂ 2 = 2. Why it is wrong: the subtraction property holds for log₂(8/2), not for log₂ 8 divided by log₂ 2. Correct: log₂ 8 ÷ log₂ 2 = 3 ÷ 1 = 3, while log₂(8/2) = log₂ 4 = 2.
-- **Multiplying a and b before applying the exponent.** Wrong: for f(x) = 3 × 2ˣ, f(2) = 6² = 36. Why it is wrong: exponents are done before multiplication (order of operations, Chapter 4). Correct: f(2) = 3 × 2² = 3 × 4 = 12.
-- **Adding up growth percentages.** Wrong: going up 10% per year for 3 years means going up 30%. Why it is wrong: each increase is calculated from a value that has already gone up. Correct: 1.1³ = 1.331, so the increase is 33.1%.
-- **Forgetting the argument condition.** Wrong: accepting x = -2 in Example 4. Why it is wrong: log₃(-1) is undefined. Correct: always check every argument in the original equation, and throw out answers that make one zero or negative.
-- **Thinking that `math.log` in Python is the base 10 log.** Wrong: expecting `math.log(100)` to give 2. Why it is wrong: with a single input, `math.log` computes ln. Correct: `math.log(100)` ≈ 4.605, while `math.log10(100)` = 2.
+**Splitting the logarithm of a sum.**
+
+❌ **Wrong:** log₂(4 + 4) = log₂ 4 + log₂ 4 = 4.
+
+**Why it is wrong:** that property only holds for the logarithm of a product.
+
+✅ **Correct:** log₂(4 + 4) = log₂ 8 = 3, while log₂(4 × 4) = 2 + 2 = 4.
+
+**Confusing the quotient of two logarithms with the logarithm of a quotient.**
+
+❌ **Wrong:** log₂ 8 ÷ log₂ 2 = log₂ 8 - log₂ 2 = 2.
+
+**Why it is wrong:** the subtraction property holds for log₂(8/2), not for log₂ 8 divided by log₂ 2.
+
+✅ **Correct:** log₂ 8 ÷ log₂ 2 = 3 ÷ 1 = 3, while log₂(8/2) = log₂ 4 = 2.
+
+**Multiplying a and b before applying the exponent.**
+
+❌ **Wrong:** for f(x) = 3 × 2ˣ, f(2) = 6² = 36.
+
+**Why it is wrong:** exponents are done before multiplication (order of operations, Chapter 4).
+
+✅ **Correct:** f(2) = 3 × 2² = 3 × 4 = 12.
+
+**Adding up growth percentages.**
+
+❌ **Wrong:** going up 10% per year for 3 years means going up 30%.
+
+**Why it is wrong:** each increase is calculated from a value that has already gone up.
+
+✅ **Correct:** 1.1³ = 1.331, so the increase is 33.1%.
+
+**Forgetting the argument condition.**
+
+❌ **Wrong:** accepting x = -2 in Example 4.
+
+**Why it is wrong:** log₃(-1) is undefined.
+
+✅ **Correct:** always check every argument in the original equation, and throw out answers that make one zero or negative.
+
+**Thinking that `math.log` in Python is the base 10 log.**
+
+❌ **Wrong:** expecting `math.log(100)` to give 2.
+
+**Why it is wrong:** with a single input, `math.log` computes ln.
+
+✅ **Correct:** `math.log(100)` ≈ 4.605, while `math.log10(100)` = 2.
 
 ## Recall check
 
@@ -355,75 +467,151 @@ Close the book, write your answers without looking, and only then check them aga
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Compute log₂ 32.
 
+<details>
+<summary>Answer 1</summary>
+
+5\. Because 2⁵ = 32.
+
+</details>
+
 **2.** Compute log₃ (1/27).
+
+<details>
+<summary>Answer 2</summary>
+
+-3. Because 27 = 3³, we have 1/27 = 3⁻³.
+
+</details>
 
 **3.** Write 5³ = 125 in logarithmic form. Then write log 0.01 = -2 in exponential form.
 
+<details>
+<summary>Answer 3</summary>
+
+log₅ 125 = 3, and 10⁻² = 0.01. The base stays the base, and the exponent becomes the value of the logarithm.
+
+</details>
+
 **4.** For f(x) = 3 × 2ˣ, compute f(0), f(3), and f(-1).
+
+<details>
+<summary>Answer 4</summary>
+
+f(0) = 3, f(3) = 24, and f(-1) = 3/2 = 1.5. Compute f(3) = 3 × 2³ = 3 × 8 and f(-1) = 3 × 2⁻¹ = 3 × 1/2.
+
+</details>
 
 ### Medium
 
 **5.** Compute log₆ 4 + log₆ 9.
 
+<details>
+<summary>Answer 5</summary>
+
+2\. The product property: log₆(4 × 9) = log₆ 36 = 2, because 6² = 36.
+
+</details>
+
 **6.** Solve 3²ˣ⁻¹ = 27.
+
+<details>
+<summary>Answer 6</summary>
+
+x = 2. Because 27 = 3³, we have 2x - 1 = 3, so x = 2. Check: for x = 2, 3²ˣ⁻¹ = 3³ = 27.
+
+</details>
 
 **7.** Compute log₄ 8. Hint: use the change of base property to base 2.
 
+<details>
+<summary>Answer 7</summary>
+
+3/2. Change of base: log₄ 8 = log₂ 8 ÷ log₂ 4 = 3/2. Check: 4 to the power 3/2 = (√4)³ = 2³ = 8.
+
+</details>
+
 **8.** Solve log₂ x + log₂(x + 2) = 3. Do not forget to check the argument conditions.
+
+<details>
+<summary>Answer 8</summary>
+
+x = 2. Combine: log₂(x(x + 2)) = 3, so x² + 2x = 8. Then x² + 2x - 8 = 0, or (x + 4)(x - 2) = 0.
+
+The value x = -4 is rejected because the argument x = -4 is negative. Check: log₂ 2 + log₂ 4 = 1 + 2 = 3.
+
+</details>
 
 ### Challenging
 
 **9.** Dimas saves Rp5,000,000 at 6% compound interest per year. What is the balance after 2 years? How much does it differ from 6% simple interest per year?
 
+<details>
+<summary>Answer 9</summary>
+
+The balance is Rp5,618,000, and the difference is Rp18,000. Compound interest: 5,000,000 × 1.06² = 5,000,000 × 1.1236 = 5,618,000. Simple interest: 5,000,000 + 2 × 300,000 = 5,600,000.
+
+</details>
+
 **10.** A bacteria culture contains 500 cells, and the number doubles every 3 hours. How many cells are there after 12 hours? After how many hours does the number reach 64,000 cells?
 
-**11.** A motorcycle that costs Rp20,000,000 loses 15% of its value per year. Solve 0.85ⁿ = 0.5 with logarithms, using a calculator. Do not round the log values before dividing; then round n to two decimal places. Next, find the first year at the end of which the motorcycle is worth less than Rp10,000,000. Also compute its value at the end of that year (round to the nearest rupiah).
+<details>
+<summary>Answer 10</summary>
 
-**12.** A model gives probability 0.8 to the correct answer on the first question, and probability 0.2 to the correct answer on the second question. Compute the penalty -ln p for each question with a calculator, rounded to three decimal places. Which question has the larger penalty, and why does that make sense?
+8,000 cells after 12 hours, and 64,000 cells after 21 hours. In 12 hours, the number doubles 12 ÷ 3 = 4 times: 500 × 2⁴ = 8,000. Then 64,000 ÷ 500 = 128 = 2⁷, so it takes 7 × 3 = 21 hours.
+
+</details>
+
+**11.** A motorcycle that costs Rp20,000,000 loses 15% of its value per year. Solve 0.85ⁿ = 0.5 with logarithms, using a calculator. Do not round the log values before dividing; then round n to two decimal places.
+
+Next, find the first year at the end of which the motorcycle is worth less than Rp10,000,000. Also compute its value at the end of that year (round to the nearest rupiah).
+
+<details>
+<summary>Answer 11</summary>
+
+n ≈ 4.27; the value is below Rp10,000,000 for the first time at the end of year 5, when it is about Rp8,874,106.
+
+Compute n = log 0.5 ÷ log 0.85 ≈ 4.27. End of year 4: 20,000,000 × 0.85⁴ = Rp10,440,125 (still above). End of year 5: 20,000,000 × 0.85⁵ = 8,874,106.25 ≈ Rp8,874,106.
+
+</details>
+
+**12.** A model gives probability 0.8 to the correct answer on the first question, and probability 0.2 to the correct answer on the second question.
+
+Compute the penalty -ln p for each question with a calculator, rounded to three decimal places. Which question has the larger penalty, and why does that make sense?
+
+<details>
+<summary>Answer 12</summary>
+
+The first question gives 0.223 and the second gives 1.609, so the second question has the larger penalty. Compute -ln 0.8 ≈ 0.223 and -ln 0.2 ≈ 1.609.
+
+On the second question, the model gave only a small probability to the correct answer, so it makes sense that its penalty is larger.
+
+</details>
 
 ### Mixed review
 
 **13.** (Chapter 4) Compute 16 to the power 3/4.
 
+<details>
+<summary>Answer 13</summary>
+
+8\. First, 16 to the power 1/4 = 2, because 2⁴ = 16. Then 2³ = 8.
+
+</details>
+
 **14.** (Chapter 10) For f(x) = 2x + 3, find the inverse function f⁻¹(x), then compute f⁻¹(11).
 
-## Answer key
+<details>
+<summary>Answer 14</summary>
 
-**1.** 5. Because 2⁵ = 32.
+f⁻¹(x) = (x - 3)/2 and f⁻¹(11) = 4. Write y = 2x + 3, solve for x: x = (y - 3)/2, then swap the variable names to get f⁻¹(x) = (x - 3)/2. Then f⁻¹(11) = 8/2 = 4. Check: f(4) = 2 × 4 + 3 = 11.
 
-**2.** -3. Because 27 = 3³, we have 1/27 = 3⁻³.
-
-**3.** log₅ 125 = 3, and 10⁻² = 0.01. The base stays the base, and the exponent becomes the value of the logarithm.
-
-**4.** f(0) = 3, f(3) = 24, and f(-1) = 3/2 = 1.5. Compute f(3) = 3 × 2³ = 3 × 8 and f(-1) = 3 × 2⁻¹ = 3 × 1/2.
-
-**5.** 2. The product property: log₆(4 × 9) = log₆ 36 = 2, because 6² = 36.
-
-**6.** x = 2. Because 27 = 3³, we have 2x - 1 = 3, so x = 2. Check: for x = 2, 3²ˣ⁻¹ = 3³ = 27.
-
-**7.** 3/2. Change of base: log₄ 8 = log₂ 8 ÷ log₂ 4 = 3/2. Check: 4 to the power 3/2 = (√4)³ = 2³ = 8.
-
-**8.** x = 2. Combine: log₂(x(x + 2)) = 3, so x² + 2x = 8. Then x² + 2x - 8 = 0, or (x + 4)(x - 2) = 0. The value x = -4 is rejected because the argument x = -4 is negative. Check: log₂ 2 + log₂ 4 = 1 + 2 = 3.
-
-**9.** The balance is Rp5,618,000, and the difference is Rp18,000. Compound interest: 5,000,000 × 1.06² = 5,000,000 × 1.1236 = 5,618,000. Simple interest: 5,000,000 + 2 × 300,000 = 5,600,000.
-
-**10.** 8,000 cells after 12 hours, and 64,000 cells after 21 hours. In 12 hours, the number doubles 12 ÷ 3 = 4 times: 500 × 2⁴ = 8,000. Then 64,000 ÷ 500 = 128 = 2⁷, so it takes 7 × 3 = 21 hours.
-
-**11.** n ≈ 4.27; the value is below Rp10,000,000 for the first time at the end of year 5, when it is about Rp8,874,106. Compute n = log 0.5 ÷ log 0.85 ≈ 4.27. End of year 4: 20,000,000 × 0.85⁴ = Rp10,440,125 (still above). End of year 5: 20,000,000 × 0.85⁵ = 8,874,106.25 ≈ Rp8,874,106.
-
-**12.** The first question gives 0.223 and the second gives 1.609, so the second question has the larger penalty. Compute -ln 0.8 ≈ 0.223 and -ln 0.2 ≈ 1.609. On the second question, the model gave only a small probability to the correct answer, so it makes sense that its penalty is larger.
-
-**13.** 8. First, 16 to the power 1/4 = 2, because 2⁴ = 16. Then 2³ = 8.
-
-**14.** f⁻¹(x) = (x - 3)/2 and f⁻¹(11) = 4. Write y = 2x + 3, solve for x: x = (y - 3)/2, then swap the variable names to get f⁻¹(x) = (x - 3)/2. Then f⁻¹(11) = 8/2 = 4. Check: f(4) = 2 × 4 + 3 = 11.
-
-**Blanks in Example A.** Step 2: 3 + 2. Step 3: 5. Check in another way: log₂(24 ÷ 3 × 4) = log₂ 32 = 5.
-
-**Blanks in Example B.** Step 1: 4. Step 2: 1/16, then 12.5 grams. Step 3: 1/8. Step 4: the power 3, then t/5 = 3, so t = 15 days. Check: 200 → 100 → 50 → 25 in three periods of 5 days.
+</details>
 
 ## Further reading
 
@@ -437,4 +625,4 @@ For extra practice, look up the same topic on [Khan Academy](https://www.khanaca
 
 ---
 
-[← Chapter 10](10-functions-and-graphs.md) | [All chapters](README.md) | [Chapter 12 →](12-trigonometry.md)
+[← Chapter 10](10-functions-and-graphs.md) · [All chapters](README.md) · [Chapter 12 →](12-trigonometry.md)

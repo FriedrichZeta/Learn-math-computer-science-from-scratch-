@@ -1,8 +1,49 @@
 # Chapter 13. Errors, exceptions, and testing
 
-After this chapter, you can tell three kinds of errors apart, read a long traceback, and hunt for bugs in an orderly way. You can also catch exceptions with `try` and `except`, reject invalid input with `raise`, and write automated tests with `assert` and `pytest`.
+[← Chapter 12](12-dictionaries-and-sets.md) · [All chapters](README.md) · [Chapter 14 →](14-files-and-modules.md)
 
-**Prerequisites:** Chapters 2 to 4 (the terminal) and Chapters 5 to 12, especially Chapter 8 (conditionals), Chapter 9 (loops), and Chapter 10 (functions).
+> [!NOTE]
+> After this chapter, you can tell three kinds of errors apart, read a long traceback, and hunt for bugs in an orderly way. You can also catch exceptions with `try` and `except`, reject invalid input with `raise`, and write automated tests with `assert` and `pytest`.
+>
+> **Prerequisites:** Chapters 2 to 4 (the terminal) and Chapters 5 to 12, especially Chapter 8 (conditionals), Chapter 9 (loops), and Chapter 10 (functions).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Three kinds of errors](#three-kinds-of-errors)
+  - [Exceptions you have already met](#exceptions-you-have-already-met)
+  - [Reading a long traceback](#reading-a-long-traceback)
+  - [Catching exceptions with try and except](#catching-exceptions-with-try-and-except)
+  - [Several excepts, else, and finally](#several-excepts-else-and-finally)
+  - [Raising your own exceptions with raise](#raising-your-own-exceptions-with-raise)
+  - [Hunting for bugs in an orderly way](#hunting-for-bugs-in-an-orderly-way)
+  - [Testing with assert](#testing-with-assert)
+  - [Normal cases and edge cases](#normal-cases-and-edge-cases)
+  - [pytest: running many tests at once](#pytest-running-many-tests-at-once)
+  - [Reading the report of a failed test](#reading-the-report-of-a-failed-test)
+  - [Write the tests first](#write-the-tests-first)
+- [Worked examples](#worked-examples)
+  - [Example 1: Asking for an age until it is valid](#example-1-asking-for-an-age-until-it-is-valid)
+  - [Example 2: A discount function that rejects invalid percentages](#example-2-a-discount-function-that-rejects-invalid-percentages)
+  - [Example 3: Testing the letter grade function with pytest](#example-3-testing-the-letter-grade-function-with-pytest)
+  - [Example 4: Reading a three-level traceback at a food stall](#example-4-reading-a-three-level-traceback-at-a-food-stall)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
@@ -10,7 +51,9 @@ The programs you write will often be wrong, and that is normal. Even experienced
 
 Users also often type things you did not expect, such as "twenty" when you asked for a number. A good program does not simply crash. It politely asks again.
 
-Then there is **automated testing**: small pieces of code that check your code every time you run them. Almost every real project, including the machine learning libraries you will use later, has many tests like this. Tests give you the courage to change code, because new mistakes show up right away.
+Then there is **automated testing**: small pieces of code that check your code every time you run them.
+
+Almost every real project, including the machine learning libraries you will use later, has many tests like this. Tests give you the courage to change code, because new mistakes show up right away.
 
 ## Core concepts
 
@@ -25,7 +68,9 @@ $ pwd
 
 ### Three kinds of errors
 
-A **syntax error** happens when the code breaks Python's writing rules, for example when a parenthesis is not closed. Python checks the whole file before it runs the first line. As a result, a program with a syntax error does not run at all. Save the following program as `syntax.py`, then run it.
+A **syntax error** happens when the code breaks Python's writing rules, for example when a parenthesis is not closed. Python checks the whole file before it runs the first line.
+
+As a result, a program with a syntax error does not run at all. Save the following program as `syntax.py`, then run it.
 
 ```python
 print("Start")
@@ -81,7 +126,7 @@ The output:
 
 The average of 80 and 90 should be 85. Remember the order of operations from Chapter 6: division is done before addition, so the program computed 80 + 45. The fix is to use parentheses: `average = (score_1 + score_2) / 2`.
 
-![Three kinds of errors and when each one is discovered.](images/ch13-three-kinds-of-errors.png)
+![Figure 13.1](images/ch13-three-kinds-of-errors.png)
 
 *Figure 13.1. Three kinds of errors and when each one is discovered.*
 
@@ -238,7 +283,7 @@ Here is how it works:
 - After that, the program continues with the line after the whole `try`. That is why "Thank you." is always printed.
 - If the exception is of another type, `except ValueError` does not catch it. The program still stops with a traceback.
 
-![The flow of try, except, else, and finally.](images/ch13-try-except-flow.png)
+![Figure 13.2](images/ch13-try-except-flow.png)
 
 *Figure 13.2. The flow of try, except, else, and finally.*
 
@@ -504,7 +549,9 @@ test_ride.py ...                                                         [100%]
 ============================== 3 passed in ...s ===============================
 ```
 
-Lines that contain only `...`, and the `...` parts inside a line, stand for things that differ on each computer, such as versions and running time. What matters: pytest found 3 tests (*collected 3 items*). Each dot next to `test_ride.py` is one test that passed. The last line sums it up: 3 tests passed.
+Lines that contain only `...`, and the `...` parts inside a line, stand for things that differ on each computer, such as versions and running time.
+
+What matters: pytest found 3 tests (*collected 3 items*). Each dot next to `test_ride.py` is one test that passed. The last line sums it up: 3 tests passed.
 
 ### Reading the report of a failed test
 
@@ -579,7 +626,9 @@ There is a good habit called **test-driven development** (TDD for short). You wr
 
 **Problem.** Ask for the user's age. If they type something that is not a whole number, or a number outside 0 to 130, ask again until it is right.
 
-**Plan.** Use `while True` from Chapter 9. In every round, try to turn the text into an `int`. If that fails, show a message and repeat with `continue`. If the number is out of range, show another message. If it is right, give the age back with `return`, which also ends the loop.
+**Plan.** Use `while True` from Chapter 9. In every round, try to turn the text into an `int`. If that fails, show a message and repeat with `continue`.
+
+If the number is out of range, show another message. If it is right, give the age back with `return`, which also ends the loop.
 
 ```python
 def ask_age():
@@ -610,7 +659,9 @@ Your age (years): 25
 Recorded: 25 years.
 ```
 
-**Explanation.** The `try` block contains only `age = int(text)`, the one line that can raise a `ValueError`. Notice that `-5` gets past `int()`, because "-5" really is a whole number in Python's eyes (an integer). It is rejected by the range check. The chained comparison `0 <= age <= 130` comes from Chapter 8.
+**Explanation.** The `try` block contains only `age = int(text)`, the one line that can raise a `ValueError`.
+
+Notice that `-5` gets past `int()`, because "-5" really is a whole number in Python's eyes (an integer). It is rejected by the range check. The chained comparison `0 <= age <= 130` comes from Chapter 8.
 
 **Check.** Also try empty input (just press Enter), `25.5`, and `131`. All three must be rejected. Try the boundaries, `0` and `130`, which must be accepted.
 
@@ -651,7 +702,9 @@ Rejected: percent must be 0 to 100, not 150
 
 ### Example 3: Testing the letter grade function with pytest
 
-**Problem.** In Chapter 8 (Example 1) you worked out a letter grade from an exam score, and in Chapter 10 (problem 5) you wrote it as a function `letter_grade(score)`. The boundaries stay the same: A starts at 85, B at 70, C at 55, D at 40, and E is below 40. The difference is that this time a score outside 0 to 100 is rejected with a `ValueError`. We write the tests first.
+**Problem.** In Chapter 8 (Example 1) you worked out a letter grade from an exam score, and in Chapter 10 (problem 5) you wrote it as a function `letter_grade(score)`.
+
+The boundaries stay the same: A starts at 85, B at 70, C at 55, D at 40, and E is below 40. The difference is that this time a score outside 0 to 100 is rejected with a `ValueError`. We write the tests first.
 
 **Plan.** Test every boundary from both sides, for example 85 (A) and 84 (B). Also test 0 and 100, and invalid scores.
 
@@ -744,7 +797,9 @@ FAILED test_grades.py::test_a_boundary - AssertionError: assert 'B' == 'A'
 ========================= 1 failed, 3 passed in ...s ==========================
 ```
 
-**Reading the report.** The test `test_a_boundary` fails at line 7: `letter_grade(85)` returns `'B'`, but it should be `'A'`. Below that, pytest shows the difference: the `-` line is what was expected, the `+` line is what it got. The score 100 passes, so the problem is exactly at the boundary. The cause is `score > 85`, which must become `score >= 85`.
+**Reading the report.** The test `test_a_boundary` fails at line 7: `letter_grade(85)` returns `'B'`, but it should be `'A'`. Below that, pytest shows the difference: the `-` line is what was expected, the `+` line is what it got.
+
+The score 100 passes, so the problem is exactly at the boundary. The cause is `score > 85`, which must become `score >= 85`.
 
 ```python
 def letter_grade(score):
@@ -858,7 +913,7 @@ Order rejected: item is not on the menu: coffee
 
 ## Partially worked examples
 
-Fill in every `___`, then compare with the Answer key.
+Fill in every `___`, then open the answer below the example.
 
 ### Example A
 
@@ -894,9 +949,48 @@ How many packs? 3
 Recorded 3 packs.
 ```
 
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `try`; `ValueError`; `<`; `return`. The complete code:
+
+```python
+def ask_quantity(question):
+    while True:
+        text = input(question)
+        try:
+            quantity = int(text)
+        except ValueError:
+            print("It must be a whole number.")
+            continue
+        if quantity < 0:
+            print("It cannot be negative.")
+        else:
+            return quantity
+
+
+count = ask_quantity("How many packs? ")
+print("Recorded", count, "packs.")
+```
+
+The output:
+
+```text
+How many packs? three
+It must be a whole number.
+How many packs? -3
+It cannot be negative.
+How many packs? 3
+Recorded 3 packs.
+```
+
+</details>
+
 ### Example B
 
-Complete the test file for the function `is_leap_year` from Chapter 10. Remember the rule: a leap year is divisible by 4, except for years that are divisible by 100 but not by 400. The version here also rejects years below 1 with a `ValueError` (the contents of `leap_year.py` are in the Answer key).
+Complete the test file for the function `is_leap_year` from Chapter 10.
+
+Remember the rule: a leap year is divisible by 4, except for years that are divisible by 100 but not by 400. The version here also rejects years below 1 with a `ValueError` (the contents of `leap_year.py` are in the answer).
 
 ```python
 import pytest
@@ -919,6 +1013,61 @@ def test_year_zero_rejected():
     with pytest.___(ValueError):
         is_leap_year(0)
 ```
+
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `True`; `False`; a year that is a multiple of 400, such as `2000`; `raises`. Here are the function `is_leap_year` used here, the complete test file, and the pytest result.
+
+```console
+$ cd ~/ch13
+$ mkdir leap-year
+$ cd leap-year
+```
+
+```python
+def is_leap_year(year):
+    if year < 1:
+        raise ValueError("the year must be at least 1")
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+```
+
+```python
+import pytest
+from leap_year import is_leap_year
+
+
+def test_multiple_of_4():
+    assert is_leap_year(2024) == True
+
+
+def test_multiple_of_100_not_400():
+    assert is_leap_year(1900) == False
+
+
+def test_multiple_of_400():
+    assert is_leap_year(2000) == True
+
+
+def test_year_zero_rejected():
+    with pytest.raises(ValueError):
+        is_leap_year(0)
+```
+
+```console
+$ python3 -m pytest
+============================= test session starts ==============================
+platform linux -- Python 3..., pytest-..., pluggy-...
+rootdir: /home/alex/ch13/leap-year
+...
+collected 4 items
+
+test_leap_year.py ....                                                   [100%]
+
+============================== 4 passed in ...s ===============================
+```
+
+</details>
 
 ## Common mistakes
 
@@ -1016,7 +1165,9 @@ collected 0 items
 
 The words *no tests ran* mean exactly that. Rename the file to `test_ride.py`. The same rule applies to function names: a function `check_distance()` inside a test file is skipped, while `test_distance()` is run.
 
-**Comparing floats with `==` in a test.** Remember from Chapter 6 that floats are not exact. `assert 0.1 + 0.2 == 0.3` fails with an `AssertionError`, because the result is `0.30000000000000004`. Round first: `assert round(0.1 + 0.2, 2) == 0.3`. pytest also offers `pytest.approx`, as in `assert 0.1 + 0.2 == pytest.approx(0.3)`, which means "approximately equal".
+**Comparing floats with `==` in a test.** Remember from Chapter 6 that floats are not exact. `assert 0.1 + 0.2 == 0.3` fails with an `AssertionError`, because the result is `0.30000000000000004`.
+
+Round first: `assert round(0.1 + 0.2, 2) == 0.3`. pytest also offers `pytest.approx`, as in `assert 0.1 + 0.2 == pytest.approx(0.3)`, which means "approximately equal".
 
 ```python
 >>> 0.1 + 0.2 == 0.3
@@ -1038,9 +1189,26 @@ Write your answers without looking, then check them against the chapter above.
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
-**1.** Decide which kind of error each of these snippets has: a syntax error, an exception, or a logic error. (a) `print("Hello)`. (b) `area = 2 * (5 + 3)` for the area of a 5 by 3 rectangle. (c) `int("3.5")`.
+**1.** Decide which kind of error each of these snippets has: a syntax error, an exception, or a logic error.
+
+(a) `print("Hello)`.  
+(b) `area = 2 * (5 + 3)` for the area of a 5 by 3 rectangle.  
+(c) `int("3.5")`.
+
+<details>
+<summary>Answer 1</summary>
+
+(a) A syntax error: the quotation mark is not closed, so the program does not run at all.
+
+(b) A logic error: the area of the rectangle is 5 × 3 = 15, but the code computes the perimeter, 16, without any message.
+
+(c) A `ValueError` exception, because `int()` does not accept text with a decimal point.
+
+</details>
 
 **2.** Predict the output of the following program before you run it.
 
@@ -1052,9 +1220,79 @@ for text in ["12", "12a", "-3"]:
         print("not a number")
 ```
 
-**3.** Name the exception that each expression raises: (a) `[1, 2, 3][5]`, (b) `{"a": 1}["b"]`, (c) `"5" * "2"`, (d) `7 % 0`.
+<details>
+<summary>Answer 2</summary>
+
+The output:
+
+```text
+24
+not a number
+-6
+```
+
+`"12a"` raises a `ValueError`, so the `print` inside the `try` is skipped. `"-3"` is a valid integer.
+
+</details>
+
+**3.** Name the exception that each expression raises:
+
+(a) `[1, 2, 3][5]`,  
+(b) `{"a": 1}["b"]`,  
+(c) `"5" * "2"`,  
+(d) `7 % 0`.
+
+<details>
+<summary>Answer 3</summary>
+
+(a) `IndexError`,  
+(b) `KeyError`,  
+(c) `TypeError`,  
+(d) `ZeroDivisionError`.
+
+```python
+>>> [1, 2, 3][5]
+Traceback (most recent call last):
+  ...
+IndexError: list index out of range
+>>> {"a": 1}["b"]
+Traceback (most recent call last):
+  ...
+KeyError: 'b'
+>>> "5" * "2"
+Traceback (most recent call last):
+  ...
+TypeError: can't multiply sequence by non-int of type 'str'
+>>> 7 % 0
+Traceback (most recent call last):
+  ...
+ZeroDivisionError: integer modulo by zero
+```
+
+A string may be multiplied by an integer (Chapter 6), but not by another string.
+
+</details>
 
 **4.** The function `square(x)` returns `x ** 2`. Write this function together with three `assert` lines that test it. One of them must be an edge case, and another must use a negative number.
+
+<details>
+<summary>Answer 4</summary>
+
+One correct answer:
+
+```python
+def square(x):
+    return x ** 2
+
+
+assert square(4) == 16
+assert square(0) == 0
+assert square(-3) == 9
+```
+
+The number 0 is the edge case, and -3 checks that the square of a negative number is positive. This program prints nothing if every test passes.
+
+</details>
 
 ### Medium
 
@@ -1076,9 +1314,60 @@ attempt("7")
 attempt("seven")
 ```
 
+<details>
+<summary>Answer 5</summary>
+
+The output:
+
+```text
+B 7
+C
+A
+C
+```
+
+For `"7"`, the `else` block runs because there is no exception. For `"seven"`, the `except` block runs. The `finally` block always runs.
+
+</details>
+
 **6.** Write a function `to_number(text)` that returns the `int` from a text, or `None` if the text is not a whole number. Examples: `to_number("42")` returns `42`, `to_number(" 7 ")` returns `7`, and `to_number("four")` returns `None`.
 
+<details>
+<summary>Answer 6</summary>
+
+The function:
+
+```python
+def to_number(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+```
+
+`int()` itself already ignores spaces at the start and the end, so `" 7 "` works. Empty text and `"2.5"` give `None`.
+
+</details>
+
 **7.** Write a function `price_per_person(total, people)` that returns `total // people`. The function must raise a `ValueError` if `people` is less than 1 or `total` is negative. Example: `price_per_person(90000, 3)` returns `30000`.
+
+<details>
+<summary>Answer 7</summary>
+
+The function:
+
+```python
+def price_per_person(total, people):
+    if people < 1:
+        raise ValueError("there must be at least 1 person")
+    if total < 0:
+        raise ValueError("total cannot be negative")
+    return total // people
+```
+
+The check `people < 1` happens before the division, so a `ZeroDivisionError` never occurs. Combining both conditions with `or` in a single `if` is also correct.
+
+</details>
 
 **8.** Below are the file `shipping.py`, its test file, and the pytest report. Explain which test fails, what result was expected and what it got, where the bug is, and how to fix it. Shipping should be free for orders of Rp100,000 or more, and Rp10,000 for orders below that.
 
@@ -1135,9 +1424,20 @@ FAILED test_shipping.py::test_exact_limit - assert 10000 == 0
 ========================= 1 failed, 2 passed in ...s ==========================
 ```
 
+<details>
+<summary>Answer 8</summary>
+
+The test `test_exact_limit` fails at line 13. The test expects `0`, but `shipping_cost(100000)` returns `10000`. The bug is in `if order_total > 100000:`.
+
+An order of exactly Rp100,000 should ship for free, so change it to `if order_total >= 100000:`. A bug in an edge case like this is caught only by a test at the boundary.
+
+</details>
+
 ### Challenging
 
-**9.** Write a program that asks for exam scores again and again until the user types `done`. Input that is not a whole number is ignored with the message `Ignored: ...` (replace the dots with the text the user typed). At the end, print the number of scores and their average. For example, the input `80`, `eight`, `90`, `70`, `done` gives:
+**9.** Write a program that asks for exam scores again and again until the user types `done`. Input that is not a whole number is ignored with the message `Ignored: ...` (replace the dots with the text the user typed).
+
+At the end, print the number of scores and their average. For example, the input `80`, `eight`, `90`, `70`, `done` gives:
 
 ```text
 Score (or done): 80
@@ -1152,126 +1452,10 @@ Average: 80.0
 
 If there are no scores at all, print `No scores yet.` instead of the last two lines.
 
-**10.** The following function finds the highest temperature in a list. It works for `[28, 31, 30]`, but it hides a bug. Write one `assert` that proves the bug, then fix the function. An empty list must be rejected with a `ValueError`.
+<details>
+<summary>Answer 9</summary>
 
-```python
-def highest_temperature(temperatures):
-    highest = 0
-    for temperature in temperatures:
-        if temperature > highest:
-            highest = temperature
-    return highest
-```
-
-**11.** Motorcycle parking at a market costs Rp3,000 for the first hour and Rp2,000 for every hour after that. Fewer than 1 hour is rejected with a `ValueError`. Write `parking.py` with the function `parking_fee(hours)`, then `test_parking.py` with at least four pytest tests, including one that uses `pytest.raises`. Examples: `parking_fee(1)` returns `3000`, and `parking_fee(3)` returns `7000`.
-
-**12.** Write a function `clean_phone(text)` that tidies up an Indonesian mobile phone number. The function removes spaces and `-` signs, then checks the result. The number must start with `08`, contain only digits, and be 10 to 13 digits long. If not, raise a `ValueError`. Examples: `clean_phone("0812-3456-7890")` returns `"081234567890"`, while `clean_phone("12345")` raises a `ValueError`.
-
-### Mixed review
-
-**13.** (Chapter 12) Write a function `count_votes(names)` that takes a list of candidate names and returns a dictionary with the number of votes for each candidate. Example: `count_votes(["Ani", "Budi", "Ani"])` returns `{"Ani": 2, "Budi": 1}`.
-
-**14.** (Chapter 11) Predict the output of the following program.
-
-```python
-a = [1, 2]
-b = a
-b.append(3)
-c = a.copy()
-c.append(4)
-print(a, len(b), len(c))
-```
-
-## Answer key
-
-**1.** (a) A syntax error: the quotation mark is not closed, so the program does not run at all. (b) A logic error: the area of the rectangle is 5 × 3 = 15, but the code computes the perimeter, 16, without any message. (c) A `ValueError` exception, because `int()` does not accept text with a decimal point.
-
-**2.** The output:
-
-```text
-24
-not a number
--6
-```
-
-`"12a"` raises a `ValueError`, so the `print` inside the `try` is skipped. `"-3"` is a valid integer.
-
-**3.** (a) `IndexError`, (b) `KeyError`, (c) `TypeError`, (d) `ZeroDivisionError`.
-
-```python
->>> [1, 2, 3][5]
-Traceback (most recent call last):
-  ...
-IndexError: list index out of range
->>> {"a": 1}["b"]
-Traceback (most recent call last):
-  ...
-KeyError: 'b'
->>> "5" * "2"
-Traceback (most recent call last):
-  ...
-TypeError: can't multiply sequence by non-int of type 'str'
->>> 7 % 0
-Traceback (most recent call last):
-  ...
-ZeroDivisionError: integer modulo by zero
-```
-
-A string may be multiplied by an integer (Chapter 6), but not by another string.
-
-**4.** One correct answer:
-
-```python
-def square(x):
-    return x ** 2
-
-
-assert square(4) == 16
-assert square(0) == 0
-assert square(-3) == 9
-```
-
-The number 0 is the edge case, and -3 checks that the square of a negative number is positive. This program prints nothing if every test passes.
-
-**5.** The output:
-
-```text
-B 7
-C
-A
-C
-```
-
-For `"7"`, the `else` block runs because there is no exception. For `"seven"`, the `except` block runs. The `finally` block always runs.
-
-**6.** The function:
-
-```python
-def to_number(text):
-    try:
-        return int(text)
-    except ValueError:
-        return None
-```
-
-`int()` itself already ignores spaces at the start and the end, so `" 7 "` works. Empty text and `"2.5"` give `None`.
-
-**7.** The function:
-
-```python
-def price_per_person(total, people):
-    if people < 1:
-        raise ValueError("there must be at least 1 person")
-    if total < 0:
-        raise ValueError("total cannot be negative")
-    return total // people
-```
-
-The check `people < 1` happens before the division, so a `ZeroDivisionError` never occurs. Combining both conditions with `or` in a single `if` is also correct.
-
-**8.** The test `test_exact_limit` fails at line 13. The test expects `0`, but `shipping_cost(100000)` returns `10000`. The bug is in `if order_total > 100000:`. An order of exactly Rp100,000 should ship for free, so change it to `if order_total >= 100000:`. A bug in an edge case like this is caught only by a test at the boundary.
-
-**9.** One correct answer:
+One correct answer:
 
 ```python
 scores = []
@@ -1304,9 +1488,27 @@ Number of scores: 3
 Average: 80.0
 ```
 
-`if scores:` uses the truthy and falsy rules from Chapter 8: an empty list counts as false, just like an empty string. That is why division by zero never happens. Writing `if len(scores) > 0:` is also correct. The check for `done` must come before `int()`, otherwise that word is ignored too.
+`if scores:` uses the truthy and falsy rules from Chapter 8: an empty list counts as false, just like an empty string. That is why division by zero never happens.
 
-**10.** The bug appears when all the temperatures are negative, for example in a cold storage room: `assert highest_temperature([-5, -2, -8]) == -2` fails because the function returns 0. The fix: start from the first element, and reject an empty list.
+Writing `if len(scores) > 0:` is also correct. The check for `done` must come before `int()`, otherwise that word is ignored too.
+
+</details>
+
+**10.** The following function finds the highest temperature in a list. It works for `[28, 31, 30]`, but it hides a bug. Write one `assert` that proves the bug, then fix the function. An empty list must be rejected with a `ValueError`.
+
+```python
+def highest_temperature(temperatures):
+    highest = 0
+    for temperature in temperatures:
+        if temperature > highest:
+            highest = temperature
+    return highest
+```
+
+<details>
+<summary>Answer 10</summary>
+
+The bug appears when all the temperatures are negative, for example in a cold storage room: `assert highest_temperature([-5, -2, -8]) == -2` fails because the function returns 0. The fix: start from the first element, and reject an empty list.
 
 ```python
 def highest_temperature(temperatures):
@@ -1321,7 +1523,16 @@ def highest_temperature(temperatures):
 
 The starting value 0 is a guess that is silently wrong. Using `max(temperatures)` is also correct, and `max([])` already raises a `ValueError` by itself.
 
-**11.** One correct answer. The file `parking.py`:
+</details>
+
+**11.** Motorcycle parking at a market costs Rp3,000 for the first hour and Rp2,000 for every hour after that. Fewer than 1 hour is rejected with a `ValueError`.
+
+Write `parking.py` with the function `parking_fee(hours)`, then `test_parking.py` with at least four pytest tests, including one that uses `pytest.raises`. Examples: `parking_fee(1)` returns `3000`, and `parking_fee(3)` returns `7000`.
+
+<details>
+<summary>Answer 11</summary>
+
+One correct answer. The file `parking.py`:
 
 ```console
 $ cd ~/ch13
@@ -1375,7 +1586,16 @@ test_parking.py ....                                                     [100%]
 
 One hour is the lower edge case. A test for negative hours is a good addition too.
 
-**12.** One correct answer:
+</details>
+
+**12.** Write a function `clean_phone(text)` that tidies up an Indonesian mobile phone number. The function removes spaces and `-` signs, then checks the result. The number must start with `08`, contain only digits, and be 10 to 13 digits long.
+
+If not, raise a `ValueError`. Examples: `clean_phone("0812-3456-7890")` returns `"081234567890"`, while `clean_phone("12345")` raises a `ValueError`.
+
+<details>
+<summary>Answer 12</summary>
+
+One correct answer:
 
 ```python
 def clean_phone(text):
@@ -1391,7 +1611,16 @@ def clean_phone(text):
 
 Each condition has its own message, so the user knows what is wrong. The order of the checks may differ, as long as all three conditions are checked.
 
-**13.** The function:
+</details>
+
+### Mixed review
+
+**13.** (Chapter 12) Write a function `count_votes(names)` that takes a list of candidate names and returns a dictionary with the number of votes for each candidate. Example: `count_votes(["Ani", "Budi", "Ani"])` returns `{"Ani": 2, "Budi": 1}`.
+
+<details>
+<summary>Answer 13</summary>
+
+The function:
 
 ```python
 def count_votes(names):
@@ -1403,7 +1632,23 @@ def count_votes(names):
 
 This is the frequency counting pattern from Chapter 12. `get(name, 0)` returns 0 for a name that has not appeared yet.
 
-**14.** The output:
+</details>
+
+**14.** (Chapter 11) Predict the output of the following program.
+
+```python
+a = [1, 2]
+b = a
+b.append(3)
+c = a.copy()
+c.append(4)
+print(a, len(b), len(c))
+```
+
+<details>
+<summary>Answer 14</summary>
+
+The output:
 
 ```text
 [1, 2, 3] 3 4
@@ -1411,87 +1656,7 @@ This is the frequency counting pattern from Chapter 12. `get(name, 0)` returns 0
 
 `b = a` does not make a copy, so `b.append(3)` changes `a` too. In contrast, `c` is a copy, so `c.append(4)` does not change `a`.
 
-**Blanks in Example A.** In order: `try`; `ValueError`; `<`; `return`. The complete code:
-
-```python
-def ask_quantity(question):
-    while True:
-        text = input(question)
-        try:
-            quantity = int(text)
-        except ValueError:
-            print("It must be a whole number.")
-            continue
-        if quantity < 0:
-            print("It cannot be negative.")
-        else:
-            return quantity
-
-
-count = ask_quantity("How many packs? ")
-print("Recorded", count, "packs.")
-```
-
-The output:
-
-```text
-How many packs? three
-It must be a whole number.
-How many packs? -3
-It cannot be negative.
-How many packs? 3
-Recorded 3 packs.
-```
-
-**Blanks in Example B.** In order: `True`; `False`; a year that is a multiple of 400, such as `2000`; `raises`. Here are the function `is_leap_year` used here, the complete test file, and the pytest result.
-
-```console
-$ cd ~/ch13
-$ mkdir leap-year
-$ cd leap-year
-```
-
-```python
-def is_leap_year(year):
-    if year < 1:
-        raise ValueError("the year must be at least 1")
-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
-```
-
-```python
-import pytest
-from leap_year import is_leap_year
-
-
-def test_multiple_of_4():
-    assert is_leap_year(2024) == True
-
-
-def test_multiple_of_100_not_400():
-    assert is_leap_year(1900) == False
-
-
-def test_multiple_of_400():
-    assert is_leap_year(2000) == True
-
-
-def test_year_zero_rejected():
-    with pytest.raises(ValueError):
-        is_leap_year(0)
-```
-
-```console
-$ python3 -m pytest
-============================= test session starts ==============================
-platform linux -- Python 3..., pytest-..., pluggy-...
-rootdir: /home/alex/ch13/leap-year
-...
-collected 4 items
-
-test_leap_year.py ....                                                   [100%]
-
-============================== 4 passed in ...s ===============================
-```
+</details>
 
 ## Further reading
 
@@ -1503,4 +1668,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 12](12-dictionaries-and-sets.md) | [All chapters](README.md) | [Chapter 14 →](14-files-and-modules.md)
+[← Chapter 12](12-dictionaries-and-sets.md) · [All chapters](README.md) · [Chapter 14 →](14-files-and-modules.md)

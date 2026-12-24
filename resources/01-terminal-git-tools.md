@@ -1,5 +1,9 @@
 # 01. Terminal, Git, and everyday tools
 
+[← All lists](README.md) · [Home](../README.md)
+
+**Jump to:** [Suggested order](#suggested-order) · [Beginner](#beginner) · [Intermediate](#intermediate) · [Notes](#notes)
+
 A programmer's everyday tools: the shell (terminal), Git for saving the history of your code, and the habit of working neatly. Learn them alongside Python in Stage 0, then continue with the rest in Stage 2.
 
 ## Suggested order

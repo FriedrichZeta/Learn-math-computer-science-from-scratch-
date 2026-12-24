@@ -1,5 +1,9 @@
 # 03. Computer science foundations
 
+[← All lists](README.md) · [Home](../README.md)
+
+**Jump to:** [Suggested order](#suggested-order) · [Beginner](#beginner) · [Intermediate](#intermediate) · [Advanced](#advanced)
+
 Introductory courses that build computational thinking: abstraction, recursion, and how computers work. This is the core of Stage 1 in the learning roadmap.
 
 ## Suggested order

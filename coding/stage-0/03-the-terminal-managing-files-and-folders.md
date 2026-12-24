@@ -1,12 +1,55 @@
 # Chapter 3. The terminal: managing files and folders
 
-After this chapter, you will be able to create, fill, read, copy, move, rename, and delete files and folders directly from the terminal. You will also be able to use wildcards to handle many files at once safely, and to set up a tidy project folder.
+[← Chapter 2](02-the-terminal-moving-around-and-looking-inside-folders.md) · [All chapters](README.md) · [Chapter 4 →](04-the-terminal-combining-commands.md)
 
-**Prerequisites:** Chapter 1 (files, folders, paths) and Chapter 2 (`pwd`, `ls`, `cd`, `echo`).
+> [!NOTE]
+> After this chapter, you will be able to create, fill, read, copy, move, rename, and delete files and folders directly from the terminal. You will also be able to use wildcards to handle many files at once safely, and to set up a tidy project folder.
+>
+> **Prerequisites:** Chapter 1 (files, folders, paths) and Chapter 2 (`pwd`, `ls`, `cd`, `echo`).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Creating folders with `mkdir`](#creating-folders-with-mkdir)
+  - [Creating empty files with `touch`](#creating-empty-files-with-touch)
+  - [Writing text to a file: `>` and `>>`](#writing-text-to-a-file--and-)
+  - [Opening a file in an editor from the terminal](#opening-a-file-in-an-editor-from-the-terminal)
+  - [Reading long files: `head`, `tail`, and `less`](#reading-long-files-head-tail-and-less)
+  - [Copying with `cp`](#copying-with-cp)
+  - [Moving and renaming with `mv`](#moving-and-renaming-with-mv)
+  - [Deleting with `rm` and `rmdir`](#deleting-with-rm-and-rmdir)
+  - [Wildcards: one pattern for many files](#wildcards-one-pattern-for-many-files)
+  - [Setting up a project folder](#setting-up-a-project-folder)
+- [Worked examples](#worked-examples)
+  - [Example 1: The skeleton of a project folder](#example-1-the-skeleton-of-a-project-folder)
+  - [Example 2: A daily expense log](#example-2-a-daily-expense-log)
+  - [Example 3: Tidying up the downloads folder](#example-3-tidying-up-the-downloads-folder)
+  - [Example 4: Deleting temporary files safely](#example-4-deleting-temporary-files-safely)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-In Chapter 2 you learned to look around inside the computer. Now you will learn to change things. A programmer's daily work is full of small steps like these: creating a project folder, copying an example file, renaming a file that was mistyped, and throwing away temporary files. In the terminal, all of that is fast, precise, and can be repeated in exactly the same way tomorrow.
+In Chapter 2 you learned to look around inside the computer.
+
+Now you will learn to change things. A programmer's daily work is full of small steps like these: creating a project folder, copying an example file, renaming a file that was mistyped, and throwing away temporary files.
+
+In the terminal, all of that is fast, precise, and can be repeated in exactly the same way tomorrow.
 
 You will also use this skill when you later learn machine learning. Training data often consists of thousands of files, such as images grouped into one folder per category. With one command and a wildcard, a thousand files can be moved in an instant.
 
@@ -39,7 +82,9 @@ $ mkdir photos
 mkdir: cannot create directory ‘photos’: File exists
 ```
 
-Read this message from the left. First comes the name of the command that is complaining (`mkdir`), then what failed (*cannot create directory*), then the reason (*File exists*, meaning something with that name is already there). On a Mac the wording is slightly different, for example `mkdir: photos: File exists`, but the meaning is the same. The shape of the quotes around the name can also differ from computer to computer.
+Read this message from the left. First comes the name of the command that is complaining (`mkdir`), then what failed (*cannot create directory*), then the reason (*File exists*, meaning something with that name is already there).
+
+On a Mac the wording is slightly different, for example `mkdir: photos: File exists`, but the meaning is the same. The shape of the quotes around the name can also differ from computer to computer.
 
 Now try to create a folder inside a folder that does not exist yet:
 
@@ -59,7 +104,9 @@ projects/data/raw:
 
 The first command fails because the folders `projects` and `projects/data` do not exist yet. The option `-p` (from *parents*) tells `mkdir` to create all the parent folders it needs at the same time. As a bonus, `mkdir -p` does not complain if the folder already exists.
 
-To see the result, we use `ls -R` (from *recursive*, going deeper and deeper). This option shows the contents of the folder, then the contents of each subfolder, and so on. A line that ends with a colon is the name of a folder, and the lines below it are its contents. The `raw` folder is still empty, so there is nothing below its name.
+To see the result, we use `ls -R` (from *recursive*, going deeper and deeper). This option shows the contents of the folder, then the contents of each subfolder, and so on.
+
+A line that ends with a colon is the name of a folder, and the lines below it are its contents. The `raw` folder is still empty, so there is nothing below its name.
 
 ### Creating empty files with `touch`
 
@@ -73,7 +120,9 @@ total 0
 -rw-r--r-- 1 alex alex 0 ... shopping.txt
 ```
 
-Remember from Chapter 2 how to read `ls -l`. The number `0` before the date is the file size in bytes, and both files are indeed still empty. In this module, three dots `...` in the output replace a part that is sure to be different on your computer, here the date and time.
+Remember from Chapter 2 how to read `ls -l`. The number `0` before the date is the file size in bytes, and both files are indeed still empty.
+
+In this module, three dots `...` in the output replace a part that is sure to be different on your computer, here the date and time.
 
 ### Writing text to a file: `>` and `>>`
 
@@ -214,7 +263,9 @@ $ ls archive
 guests.txt  ideas.txt  shopping-backup.txt  shopping.txt
 ```
 
-The first message means "the option -r was not given, so the folder 'notes' is skipped". Here we also use `ls -1` (the digit one, not the letter l), which shows one name per line. Long listings are easier to read that way, and they look the same no matter how wide your terminal window is.
+The first message means "the option -r was not given, so the folder 'notes' is skipped". Here we also use `ls -1` (the digit one, not the letter l), which shows one name per line.
+
+Long listings are easier to read that way, and they look the same no matter how wide your terminal window is.
 
 One thing to watch out for: if the destination file already exists, `cp` overwrites it without asking. Add the option `-i` (*interactive*) if you want to be asked first.
 
@@ -254,7 +305,7 @@ projects
 
 Like `cp`, the `mv` command also overwrites an existing destination file without asking. The option `-i` works here too.
 
-![After cp, the file is in two places; after mv, the file is only at the destination.](images/ch03-cp-mv.png)
+![Figure 3.1](images/ch03-cp-mv.png)
 
 *Figure 3.1. After cp, the file is in two places; after mv, the file is only at the destination.*
 
@@ -299,9 +350,13 @@ $ ls notes
 business-ideas.txt  shopping.txt
 ```
 
-The terminal asks whether to remove the ordinary file `notes/guests.txt`, then waits. Type `y` (for *yes*) and Enter to delete it, or `n` to cancel. In your terminal, the letter you type appears at the end of the question line (it is not shown in the block above). On a Mac, the question is shorter: `remove notes/guests.txt?`.
+The terminal asks whether to remove the ordinary file `notes/guests.txt`, then waits. Type `y` (for *yes*) and Enter to delete it, or `n` to cancel.
 
-You may come across the command `rm -rf` on the internet. The option `-f` (*force*) makes `rm` never ask and never complain, so `-rf` deletes anything without mercy. Do not run it before you are one hundred percent sure what will be deleted, and do not blindly copy it from any website.
+In your terminal, the letter you type appears at the end of the question line (it is not shown in the block above). On a Mac, the question is shorter: `remove notes/guests.txt?`.
+
+You may come across the command `rm -rf` on the internet. The option `-f` (*force*) makes `rm` never ask and never complain, so `-rf` deletes anything without mercy.
+
+Do not run it before you are one hundred percent sure what will be deleted, and do not blindly copy it from any website.
 
 ### Wildcards: one pattern for many files
 
@@ -320,7 +375,9 @@ $ ls
 notes.txt  photo-1.jpg  photo-2.jpg  photo-31.jpg  video-1.mp4
 ```
 
-The most important thing about wildcards: they are translated by the **shell** (Chapter 2), not by the command. Before the command runs, the shell replaces the pattern with the list of file names that match. That is why the safest way to see what a pattern contains is `echo`, which only prints the result of that translation.
+The most important thing about wildcards: they are translated by the **shell** (Chapter 2), not by the command.
+
+Before the command runs, the shell replaces the pattern with the list of file names that match. That is why the safest way to see what a pattern contains is `echo`, which only prints the result of that translation.
 
 ```console
 $ echo *.jpg
@@ -479,7 +536,9 @@ music
 other
 ```
 
-Only two loose files are left, and you may be tempted to type `mv * other/`. Do not, because `*` also matches the names of the folders `documents`, `images`, `music`, and even `other` itself. As a result, both files and the three other folders would go into `other`, along with the complaint `mv: cannot move 'other' to a subdirectory of itself, 'other/other'` (a folder cannot be moved into itself).
+Only two loose files are left, and you may be tempted to type `mv * other/`. Do not, because `*` also matches the names of the folders `documents`, `images`, `music`, and even `other` itself.
+
+As a result, both files and the three other folders would go into `other`, along with the complaint `mv: cannot move 'other' to a subdirectory of itself, 'other/other'` (a folder cannot be moved into itself).
 
 It is safer to give the exact pattern:
 
@@ -501,7 +560,7 @@ other:
 cashier-app.zip  meeting-notes.txt
 ```
 
-![The downloads folder before and after tidying up with wildcards and mv.](images/ch03-tidy-downloads.png)
+![Figure 3.2](images/ch03-tidy-downloads.png)
 
 *Figure 3.2. The downloads folder before and after tidying up with wildcards and mv.*
 
@@ -548,7 +607,7 @@ practice
 
 ## Partially worked examples
 
-Fill in each `___`, run the commands in your terminal, then compare with the Answer key.
+Fill in each `___`, run the commands in your terminal, then open the answer below the example.
 
 ### Example A
 
@@ -563,6 +622,23 @@ Week 1: learning the terminal
 $ ls college/semester-1
 math  programming
 ```
+
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `-p`; `>` (or `>>`, because the file does not exist yet); `cat`.
+
+```console
+$ cd ~
+$ mkdir -p college/semester-1/math college/semester-1/programming
+$ echo "Week 1: learning the terminal" > college/semester-1/programming/notes.txt
+$ cat college/semester-1/programming/notes.txt
+Week 1: learning the terminal
+$ ls college/semester-1
+math  programming
+```
+
+</details>
 
 ### Example B
 
@@ -580,19 +656,56 @@ $ ls beach
 beach-1.jpg  beach-2.jpg
 ```
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `beach-*` (or `beach-?`); `mv`; `beach/`.
+
+```console
+$ cd ~/album
+$ mkdir beach
+$ echo beach-*.jpg
+beach-1.jpg beach-2.jpg
+$ mv beach-*.jpg beach/
+$ ls
+beach  mountain-1.jpg
+$ ls beach
+beach-1.jpg  beach-2.jpg
+```
+
+</details>
+
 ## Common mistakes
 
-- **Using `>` when you meant to add.** The command `echo "coffee 1 kg" > shopping.txt` deletes all the old contents without any warning. The shell is not wrong; you really did tell it to write the file from scratch. To add a line, use `echo "coffee 1 kg" >> shopping.txt`.
+**Using `>` when you meant to add.**
 
-- **Using `mv` with a folder that turns out not to exist.** You type `mv report.txt archive`, meaning to move the file into the `archive` folder. Because that folder does not exist, `mv` silently **renames** the file to `archive`. Get into the habit of writing a slash at the end of a folder name, for example `mv report.txt archive/`. If the folder does not exist, you get the message `mv: cannot move 'report.txt' to 'archive/': Not a directory`, not a surprise.
+The command `echo "coffee 1 kg" > shopping.txt` deletes all the old contents without any warning. The shell is not wrong; you really did tell it to write the file from scratch. To add a line, use `echo "coffee 1 kg" >> shopping.txt`.
 
-- **Copying or deleting a folder without `-r`.** The messages `cp: -r not specified; omitting directory 'notes'` and `rm: cannot remove 'archive': Is a directory` both mean "that is a folder, not a file". For `cp`, add `-r`. For `rm`, stop for a moment and make sure that everything in the folder may really be lost, and only then use `rm -r`.
+**Using `mv` with a folder that turns out not to exist.**
 
-- **Running a wildcard without checking it.** A stray space as in `rm * .tmp` (a space before the dot) splits the pattern into two: `*`, which is all the files, and `.tmp`. Always run `echo` with the same pattern first, as in Example 4.
+You type `mv report.txt archive`, meaning to move the file into the `archive` folder. Because that folder does not exist, `mv` silently **renames** the file to `archive`.
 
-- **Mistyping a file name.** A message like `cat: shopping.tx: No such file or directory` means that there is no file with that name at the path you gave. Check the spelling with `ls`, and use the Tab key (Chapter 2) so the shell completes the name for you.
+Get into the habit of writing a slash at the end of a folder name, for example `mv report.txt archive/`.
 
-- **Spaces in a file name.** You want to create one file called "shopping list.txt", so you type `touch shopping list.txt`. Look at the result:
+If the folder does not exist, you get the message `mv: cannot move 'report.txt' to 'archive/': Not a directory`, not a surprise.
+
+**Copying or deleting a folder without `-r`.**
+
+The messages `cp: -r not specified; omitting directory 'notes'` and `rm: cannot remove 'archive': Is a directory` both mean "that is a folder, not a file".
+
+For `cp`, add `-r`. For `rm`, stop for a moment and make sure that everything in the folder may really be lost, and only then use `rm -r`.
+
+**Running a wildcard without checking it.**
+
+A stray space as in `rm * .tmp` (a space before the dot) splits the pattern into two: `*`, which is all the files, and `.tmp`. Always run `echo` with the same pattern first, as in Example 4.
+
+**Mistyping a file name.**
+
+A message like `cat: shopping.tx: No such file or directory` means that there is no file with that name at the path you gave. Check the spelling with `ls`, and use the Tab key (Chapter 2) so the shell completes the name for you.
+
+**Spaces in a file name.**
+
+You want to create one file called "shopping list.txt", so you type `touch shopping list.txt`. Look at the result:
 
 ```console
 $ cd ~/practice
@@ -601,7 +714,9 @@ $ ls
 camera  list.txt  notes  projects  shopping
 ```
 
-The shell splits arguments at every space, so two files are created: `shopping` and `list.txt`. If you really need a space, wrap the name in quotes: `touch "shopping list.txt"`. Better still, follow the rules from Chapter 1 and use a hyphen: `touch shopping-list.txt`. You can delete the two wrong files with `rm shopping list.txt`.
+The shell splits arguments at every space, so two files are created: `shopping` and `list.txt`.
+
+If you really need a space, wrap the name in quotes: `touch "shopping list.txt"`. Better still, follow the rules from Chapter 1 and use a hyphen: `touch shopping-list.txt`. You can delete the two wrong files with `rm shopping list.txt`.
 
 ## Recall check
 
@@ -616,9 +731,26 @@ Write your answers without looking, and only then check them against the chapter
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Write the commands to create a folder called `recipes` in the current folder, go into it, and then create an empty file `fried-rice.txt` there.
+
+<details>
+<summary>Answer 1</summary>
+
+The following three commands. The `ls` at the end is only a check.
+
+```console
+$ mkdir recipes
+$ cd recipes
+$ touch fried-rice.txt
+$ ls
+fried-rice.txt
+```
+
+</details>
 
 **2.** Without running it, predict the output of the last command:
 
@@ -630,63 +762,10 @@ echo "four" >> numbers.txt
 cat numbers.txt
 ```
 
-**3.** Explain in your own words the difference between `cp report.txt archive/` and `mv report.txt archive/`. Where can `report.txt` be found after each command?
+<details>
+<summary>Answer 2</summary>
 
-**4.** The file `guests.txt` contains fifteen names. Write the command to show the first 4 names, then the command to show only the last name.
-
-### Medium
-
-**5.** Write one command that creates the folders `store/warehouse/shelf-a` and `store/warehouse/shelf-b` at once, even though the `store` folder does not exist yet.
-
-**6.** A folder contains `data-new.csv`, `data-old.csv`, `report-1.txt`, `report-2.txt`, and `report-12.txt`. Predict the output of these three commands: `echo report-?.txt`, `echo *.csv`, and `echo data*`.
-
-**7.** Someone runs these two commands and gets errors. Explain what each message means, then write the correct commands.
-
-```bash
-cp thesis thesis-backup
-rmdir thesis-old
-```
-
-The messages: `cp: -r not specified; omitting directory 'thesis'` and `rmdir: failed to remove 'thesis-old': Directory not empty`. Assume that the `thesis-old` folder really is no longer needed.
-
-**8.** In the current folder there is a file called `Meeting Notes.txt` (with uppercase letters and a space). Write the command to rename it to `meeting-notes.txt`.
-
-### Challenging
-
-**9.** The `rent` folder contains `bill-electricity-january.pdf`, `bill-water-january.pdf`, `rental-contract.pdf`, `photo-room-1.jpg`, `photo-room-2.jpg`, and `floor-plan.png`. Write a series of commands, run from inside the `rent` folder, to create the subfolders `bills`, `documents`, and `photos`. Then move both bills to `bills`, the contract to `documents`, and all the images (`.jpg` and `.png`) to `photos`. Use wildcards wherever you can.
-
-**10.** The `thesis` folder contains `ch-1.txt`, `ch-2.txt`, `ch-1.tmp`, and `ch-2.tmp`. Write a safe series of commands to throw away the two `.tmp` files. First make a backup of the whole folder called `thesis-backup`. Then check your pattern, delete the files, and make sure that the `.txt` files are still there.
-
-**11.** Find the bug. In the current folder there is a `report.txt` and no `archive` folder. Rina runs:
-
-```bash
-mv report.txt archive
-ls
-```
-
-Rina expects to see a folder `archive` containing `report.txt`, but `ls` only shows `archive`, and `cat archive` prints the contents of the report. What happened? Write the commands to fix it, so that in the end there is a folder `archive` containing `report.txt`.
-
-**12.** You teach a course, and every class needs the same folder layout. Create a folder `template` with the subfolders `materials` and `assignments`, and a file `schedule.txt` containing the line `Session 1: introduction to the terminal`. Then, from that template, create the folders `class-1` and `class-2` with exactly the same contents. Finish with a command that shows the contents of the `schedule.txt` that belongs to `class-2`.
-
-### Mixed review
-
-**13.** (Chapter 2) You are in `/home/alex/practice/notes`. What is the output of `pwd` after you run `cd ../..`? And what is its output after `cd -`?
-
-**14.** (Chapter 1) There is a file `/home/alex/coffee-shop/data/sales.csv`, and your current folder is `/home/alex/coffee-shop/code`. Write the relative path to that file from the current folder, and also its absolute path.
-
-## Answer key
-
-**1.** The following three commands. The `ls` at the end is only a check.
-
-```console
-$ mkdir recipes
-$ cd recipes
-$ touch fried-rice.txt
-$ ls
-fried-rice.txt
-```
-
-**2.** The output is two lines: `three`, then `four`.
+The output is two lines: `three`, then `four`.
 
 ```console
 $ echo "one" > numbers.txt
@@ -700,9 +779,23 @@ four
 
 The third line uses `>`, so "one" and "two" are deleted. The fourth line adds "four" below "three".
 
-**3.** `cp report.txt archive/` makes a copy. Afterwards there are two files, `report.txt` and `archive/report.txt`, with the same contents. `mv report.txt archive/` moves the file, so there is only `archive/report.txt`. Both commands need an `archive` folder that already exists.
+</details>
 
-**4.** `head -n 4 guests.txt` and `tail -n 1 guests.txt`.
+**3.** Explain in your own words the difference between `cp report.txt archive/` and `mv report.txt archive/`. Where can `report.txt` be found after each command?
+
+<details>
+<summary>Answer 3</summary>
+
+`cp report.txt archive/` makes a copy. Afterwards there are two files, `report.txt` and `archive/report.txt`, with the same contents. `mv report.txt archive/` moves the file, so there is only `archive/report.txt`. Both commands need an `archive` folder that already exists.
+
+</details>
+
+**4.** The file `guests.txt` contains fifteen names. Write the command to show the first 4 names, then the command to show only the last name.
+
+<details>
+<summary>Answer 4</summary>
+
+`head -n 4 guests.txt` and `tail -n 1 guests.txt`.
 
 ```console
 $ head -n 4 guests.txt
@@ -714,7 +807,16 @@ $ tail -n 1 guests.txt
 Oki
 ```
 
-**5.** `mkdir -p store/warehouse/shelf-a store/warehouse/shelf-b`. The option `-p` creates `store` and `store/warehouse` first.
+</details>
+
+### Medium
+
+**5.** Write one command that creates the folders `store/warehouse/shelf-a` and `store/warehouse/shelf-b` at once, even though the `store` folder does not exist yet.
+
+<details>
+<summary>Answer 5</summary>
+
+`mkdir -p store/warehouse/shelf-a store/warehouse/shelf-b`. The option `-p` creates `store` and `store/warehouse` first.
 
 ```console
 $ mkdir -p store/warehouse/shelf-a store/warehouse/shelf-b
@@ -722,7 +824,14 @@ $ ls store/warehouse
 shelf-a  shelf-b
 ```
 
-**6.** See the output below. `report-12.txt` does not match `report-?.txt` because `?` stands for only one character. `data*` matches both CSV files, because `*` stands for the rest of the name, however long it is.
+</details>
+
+**6.** A folder contains `data-new.csv`, `data-old.csv`, `report-1.txt`, `report-2.txt`, and `report-12.txt`. Predict the output of these three commands: `echo report-?.txt`, `echo *.csv`, and `echo data*`.
+
+<details>
+<summary>Answer 6</summary>
+
+See the output below. `report-12.txt` does not match `report-?.txt` because `?` stands for only one character. `data*` matches both CSV files, because `*` stands for the rest of the name, however long it is.
 
 ```console
 $ echo report-?.txt
@@ -735,7 +844,21 @@ data-new.csv data-old.csv
 
 Bash puts the results of a wildcard in alphabetical order, so `data-new.csv` comes first.
 
-**7.** The first message means that `thesis` is a folder, so `-r` is needed. The second message means that `rmdir` only deletes empty folders. The correct commands:
+</details>
+
+**7.** Someone runs these two commands and gets errors. Explain what each message means, then write the correct commands.
+
+```bash
+cp thesis thesis-backup
+rmdir thesis-old
+```
+
+The messages: `cp: -r not specified; omitting directory 'thesis'` and `rmdir: failed to remove 'thesis-old': Directory not empty`. Assume that the `thesis-old` folder really is no longer needed.
+
+<details>
+<summary>Answer 7</summary>
+
+The first message means that `thesis` is a folder, so `-r` is needed. The second message means that `rmdir` only deletes empty folders. The correct commands:
 
 ```console
 $ cp -r thesis thesis-backup
@@ -746,7 +869,14 @@ thesis  thesis-backup
 
 Before `rm -r`, it is a good idea to look at the contents first with `ls thesis-old`.
 
-**8.** `mv "Meeting Notes.txt" meeting-notes.txt`. The quotes make the shell read the name with a space as one argument. Typing part of the name and then pressing Tab also works, because the shell will write `Meeting\ Notes.txt` with a backslash in front of the space.
+</details>
+
+**8.** In the current folder there is a file called `Meeting Notes.txt` (with uppercase letters and a space). Write the command to rename it to `meeting-notes.txt`.
+
+<details>
+<summary>Answer 8</summary>
+
+`mv "Meeting Notes.txt" meeting-notes.txt`. The quotes make the shell read the name with a space as one argument. Typing part of the name and then pressing Tab also works, because the shell will write `Meeting\ Notes.txt` with a backslash in front of the space.
 
 ```console
 $ mv "Meeting Notes.txt" meeting-notes.txt
@@ -754,7 +884,18 @@ $ ls
 meeting-notes.txt
 ```
 
-**9.** One correct answer:
+</details>
+
+### Challenging
+
+**9.** The `rent` folder contains `bill-electricity-january.pdf`, `bill-water-january.pdf`, `rental-contract.pdf`, `photo-room-1.jpg`, `photo-room-2.jpg`, and `floor-plan.png`.
+
+Write a series of commands, run from inside the `rent` folder, to create the subfolders `bills`, `documents`, and `photos`. Then move both bills to `bills`, the contract to `documents`, and all the images (`.jpg` and `.png`) to `photos`. Use wildcards wherever you can.
+
+<details>
+<summary>Answer 9</summary>
+
+One correct answer:
 
 ```console
 $ cd rent
@@ -774,7 +915,14 @@ floor-plan.png  photo-room-1.jpg  photo-room-2.jpg
 
 Move the bills with the pattern `bill-*.pdf`. The pattern `*.pdf` would also take `rental-contract.pdf` along if the contract is still there. Other orders are also correct, as long as every file ends up in the right folder.
 
-**10.** Back up, check, delete, then make sure:
+</details>
+
+**10.** The `thesis` folder contains `ch-1.txt`, `ch-2.txt`, `ch-1.tmp`, and `ch-2.tmp`. Write a safe series of commands to throw away the two `.tmp` files. First make a backup of the whole folder called `thesis-backup`. Then check your pattern, delete the files, and make sure that the `.txt` files are still there.
+
+<details>
+<summary>Answer 10</summary>
+
+Back up, check, delete, then make sure:
 
 ```console
 $ cp -r thesis thesis-backup
@@ -787,7 +935,21 @@ ch-1.txt  ch-2.txt
 
 If the result is right, you may delete the backup with `rm -r thesis-backup`, or just keep it to be safe.
 
-**11.** Because there is no `archive` folder, `mv` renamed `report.txt` to `archive`, an ordinary file. The fix: change the name back, create the folder, then move the file with a slash at the end.
+</details>
+
+**11.** Find the bug. In the current folder there is a `report.txt` and no `archive` folder. Rina runs:
+
+```bash
+mv report.txt archive
+ls
+```
+
+Rina expects to see a folder `archive` containing `report.txt`, but `ls` only shows `archive`, and `cat archive` prints the contents of the report. What happened? Write the commands to fix it, so that in the end there is a folder `archive` containing `report.txt`.
+
+<details>
+<summary>Answer 11</summary>
+
+Because there is no `archive` folder, `mv` renamed `report.txt` to `archive`, an ordinary file. The fix: change the name back, create the folder, then move the file with a slash at the end.
 
 ```console
 $ mv archive report.txt
@@ -799,7 +961,16 @@ report.txt
 
 If Rina had written `mv report.txt archive/` from the start, the result would have been the error message `Not a directory`, not a silent rename.
 
-**12.** One possible answer:
+</details>
+
+**12.** You teach a course, and every class needs the same folder layout. Create a folder `template` with the subfolders `materials` and `assignments`, and a file `schedule.txt` containing the line `Session 1: introduction to the terminal`. Then, from that template, create the folders `class-1` and `class-2` with exactly the same contents.
+
+Finish with a command that shows the contents of the `schedule.txt` that belongs to `class-2`.
+
+<details>
+<summary>Answer 12</summary>
+
+One possible answer:
 
 ```console
 $ mkdir -p template/materials template/assignments
@@ -814,7 +985,16 @@ Session 1: introduction to the terminal
 
 `cp -r` copies a folder together with its empty subfolders and its files. Because `class-1` and `class-2` do not exist yet, both are created as copies of `template`.
 
-**13.** `/home/alex`, then `/home/alex/practice/notes`.
+</details>
+
+### Mixed review
+
+**13.** (Chapter 2) You are in `/home/alex/practice/notes`. What is the output of `pwd` after you run `cd ../..`? And what is its output after `cd -`?
+
+<details>
+<summary>Answer 13</summary>
+
+`/home/alex`, then `/home/alex/practice/notes`.
 
 ```console
 $ cd /home/alex/practice/notes
@@ -827,7 +1007,14 @@ $ cd -
 
 Each `..` goes up one level. `cd -` returns to the previous folder and prints its path.
 
-**14.** Relative path: `../data/sales.csv`. Absolute path: `/home/alex/coffee-shop/data/sales.csv`. From `code`, `..` goes up to `coffee-shop`, and then the path goes down into `data`.
+</details>
+
+**14.** (Chapter 1) There is a file `/home/alex/coffee-shop/data/sales.csv`, and your current folder is `/home/alex/coffee-shop/code`. Write the relative path to that file from the current folder, and also its absolute path.
+
+<details>
+<summary>Answer 14</summary>
+
+Relative path: `../data/sales.csv`. Absolute path: `/home/alex/coffee-shop/data/sales.csv`. From `code`, `..` goes up to `coffee-shop`, and then the path goes down into `data`.
 
 ```console
 $ cd ~/coffee-shop/code
@@ -837,31 +1024,7 @@ $ ls /home/alex/coffee-shop/data/sales.csv
 /home/alex/coffee-shop/data/sales.csv
 ```
 
-**Blanks in Example A.** In order: `-p`; `>` (or `>>`, because the file does not exist yet); `cat`.
-
-```console
-$ cd ~
-$ mkdir -p college/semester-1/math college/semester-1/programming
-$ echo "Week 1: learning the terminal" > college/semester-1/programming/notes.txt
-$ cat college/semester-1/programming/notes.txt
-Week 1: learning the terminal
-$ ls college/semester-1
-math  programming
-```
-
-**Blanks in Example B.** In order: `beach-*` (or `beach-?`); `mv`; `beach/`.
-
-```console
-$ cd ~/album
-$ mkdir beach
-$ echo beach-*.jpg
-beach-1.jpg beach-2.jpg
-$ mv beach-*.jpg beach/
-$ ls
-beach  mountain-1.jpg
-$ ls beach
-beach-1.jpg  beach-2.jpg
-```
+</details>
 
 ## Further reading
 
@@ -872,4 +1035,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 2](02-the-terminal-moving-around-and-looking-inside-folders.md) | [All chapters](README.md) | [Chapter 4 →](04-the-terminal-combining-commands.md)
+[← Chapter 2](02-the-terminal-moving-around-and-looking-inside-folders.md) · [All chapters](README.md) · [Chapter 4 →](04-the-terminal-combining-commands.md)

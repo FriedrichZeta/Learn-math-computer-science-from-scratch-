@@ -1,5 +1,9 @@
 # 11. Practice and projects
 
+[← All lists](README.md) · [Home](../README.md)
+
+**Jump to:** [Suggested order](#suggested-order) · [Beginner](#beginner) · [Intermediate](#intermediate)
+
 Places to practice and project ideas for every stage. What you learn without practice fades quickly, so set aside regular time here.
 
 ## Suggested order

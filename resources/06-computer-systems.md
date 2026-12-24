@@ -1,5 +1,9 @@
 # 06. Computer systems: architecture, operating systems, networking, databases
 
+[← All lists](README.md) · [Home](../README.md)
+
+**Jump to:** [Suggested order](#suggested-order) · [Beginner](#beginner) · [Intermediate](#intermediate) · [Advanced](#advanced) · [Notes](#notes)
+
 How computers, operating systems, networks, and databases work. In the learning roadmap, CS:APP and databases are in Stage 3, and operating systems and networking are in Stage 4.
 
 ## Suggested order

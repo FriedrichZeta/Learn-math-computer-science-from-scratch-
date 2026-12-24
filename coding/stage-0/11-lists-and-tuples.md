@@ -1,14 +1,66 @@
 # Chapter 11. Lists and tuples
 
-After this chapter, you can store many values at once in a single variable, then add to them, remove from them, search them, and sort them. You will also be able to process a whole list with a loop and build a new, filtered list in one line of code. Finally, you will use tuples for data that must not change.
+[← Chapter 10](10-functions.md) · [All chapters](README.md) · [Chapter 12 →](12-dictionaries-and-sets.md)
 
-**Prerequisites:** Chapters 5 to 10, especially string indexes and slices (Chapter 7), the `for` loop (Chapter 9), and functions with `return` (Chapter 10).
+> [!NOTE]
+> After this chapter, you can store many values at once in a single variable, then add to them, remove from them, search them, and sort them.
+>
+> You will also be able to process a whole list with a loop and build a new, filtered list in one line of code. Finally, you will use tuples for data that must not change.
+>
+> **Prerequisites:** Chapters 5 to 10, especially string indexes and slices (Chapter 7), the `for` loop (Chapter 9), and functions with `return` (Chapter 10).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Creating a list](#creating-a-list)
+  - [Indexes and slices](#indexes-and-slices)
+  - [Lists can be changed](#lists-can-be-changed)
+  - [Adding and removing elements](#adding-and-removing-elements)
+  - [Searching and counting](#searching-and-counting)
+  - [Sorting: sort and sorted](#sorting-sort-and-sorted)
+  - [Built-in functions for lists of numbers](#built-in-functions-for-lists-of-numbers)
+  - [Looping over a list](#looping-over-a-list)
+  - [Building a new list: filtering and mapping](#building-a-new-list-filtering-and-mapping)
+  - [List comprehensions](#list-comprehensions)
+  - [Nested lists](#nested-lists)
+  - [Aliasing: two names, one list](#aliasing-two-names-one-list)
+  - [Tuples: sequences that cannot be changed](#tuples-sequences-that-cannot-be-changed)
+  - [Unpacking a tuple](#unpacking-a-tuple)
+  - [Functions that return two values](#functions-that-return-two-values)
+  - [split and join: from string to list and back](#split-and-join-from-string-to-list-and-back)
+  - [Summary](#summary)
+- [Worked examples](#worked-examples)
+  - [Example 1: A shopping list](#example-1-a-shopping-list)
+  - [Example 2: Average and highest test score](#example-2-average-and-highest-test-score)
+  - [Example 3: Filtering and sorting cheap menu items](#example-3-filtering-and-sorting-cheap-menu-items)
+  - [Example 4: A data summary function with the median](#example-4-a-data-summary-function-with-the-median)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-So far, each of your variables has held just one value: one price, one name, one test score. But real data almost always comes in collections. A class has 30 test scores, a food stall has dozens of menu items, and a month has 30 expense records. Creating the variables `score1`, `score2`, all the way to `score30` is clearly not practical.
+So far, each of your variables has held just one value: one price, one name, one test score. But real data almost always comes in collections.
 
-Lists solve that problem. Programmers use them every day to hold rows of data, file names, or the results of calculations. Later, in machine learning, data is also often a row of numbers, for example the height, weight, and age of one person. In mathematics, a row of numbers like that is called a vector (Chapter 14 of the math module). Special libraries such as NumPy process them faster, but the idea is the same as the lists you learn here.
+A class has 30 test scores, a food stall has dozens of menu items, and a month has 30 expense records. Creating the variables `score1`, `score2`, all the way to `score30` is clearly not practical.
+
+Lists solve that problem. Programmers use them every day to hold rows of data, file names, or the results of calculations. Later, in machine learning, data is also often a row of numbers, for example the height, weight, and age of one person.
+
+In mathematics, a row of numbers like that is called a vector (Chapter 14 of the math module). Special libraries such as NumPy process them faster, but the idea is the same as the lists you learn here.
 
 ## Core concepts
 
@@ -30,7 +82,9 @@ A **list** is a single value that contains a sequence of other values. Each valu
 0
 ```
 
-Notice that Python shows the strings inside a list with single quotes, even though you typed double quotes. That is only how they are displayed; the contents are the same. The `len()` function from Chapter 7 also works on lists: it gives the number of elements. The empty list `[]` is valid and is often used as a starting point.
+Notice that Python shows the strings inside a list with single quotes, even though you typed double quotes. That is only how they are displayed; the contents are the same.
+
+The `len()` function from Chapter 7 also works on lists: it gives the number of elements. The empty list `[]` is valid and is often used as a starting point.
 
 One list may hold a mix of types, for example `["Ani", 17, True]`. Still, it is a good habit to fill a list with data of the same kind, for example all prices or all names. The `list()` function can also turn a string or a `range` into a list:
 
@@ -45,7 +99,7 @@ One list may hold a mix of types, for example `["Ani", 17, True]`. Still, it is 
 
 List indexes work exactly like string indexes in Chapter 7. The first element has index 0, and the last element has index -1.
 
-![The shopping list with positive indexes above, negative indexes below, and the slice from index 1 up to but not including index 3.](images/ch11-list-indexes.png)
+![Figure 11.1](images/ch11-list-indexes.png)
 
 *Figure 11.1. The shopping list with positive indexes above, negative indexes below, and the slice from index 1 up to but not including index 3.*
 
@@ -160,7 +214,9 @@ There are two ways to sort. The `sort()` method sorts the list itself in place. 
 [68, 75, 80, 92]
 ```
 
-The keyword argument `reverse=True` (Chapter 10) flips the order, so it goes from largest to smallest. `sorted()` accepts this argument too, for example `sorted(scores, reverse=True)`. The `reverse()` method only reverses the elements as they are, without sorting. Strings are sorted by their character codes (Chapter 1), so all uppercase letters come before lowercase letters:
+The keyword argument `reverse=True` (Chapter 10) flips the order, so it goes from largest to smallest. `sorted()` accepts this argument too, for example `sorted(scores, reverse=True)`.
+
+The `reverse()` method only reverses the elements as they are, without sorting. Strings are sorted by their character codes (Chapter 1), so all uppercase letters come before lowercase letters:
 
 ```python
 >>> sorted(["budi", "Andi", "cici", "Dodi"])
@@ -192,7 +248,10 @@ The `min()` and `max()` functions from Chapter 10 also accept a list. A new func
 78.75
 ```
 
-The average is the sum divided by the number of values. Be careful with an empty list: `max([])` gives a `ValueError`, and `sum([]) / len([])` gives a `ZeroDivisionError` because it divides by zero. The line `max(scores), min(scores)` shows two values in round parentheses. That is a tuple, which we will discuss shortly.
+The average is the sum divided by the number of values.
+
+> [!WARNING]
+> Be careful with an empty list: `max([])` gives a `ValueError`, and `sum([]) / len([])` gives a `ZeroDivisionError` because it divides by zero. The line `max(scores), min(scores)` shows two values in round parentheses. That is a tuple, which we will discuss shortly.
 
 ### Looping over a list
 
@@ -276,7 +335,9 @@ The filtering and mapping patterns are used so often that Python offers a short 
 [20000, 7000, 17000]
 ```
 
-Read it from the middle: "for each `p` in `prices`, if `p < 20000`, take `p`". The leftmost part says which value goes into the new list. The `if` part is optional. Use a comprehension for short, simple loops. When the contents start to get complicated, an ordinary loop is easier to read.
+Read it from the middle: "for each `p` in `prices`, if `p < 20000`, take `p`". The leftmost part says which value goes into the new list. The `if` part is optional. Use a comprehension for short, simple loops.
+
+When the contents start to get complicated, an ordinary loop is easier to read.
 
 ### Nested lists
 
@@ -304,7 +365,9 @@ Read `table[1][2]` from the left: take the row with index 1, then from that row 
 
 ### Aliasing: two names, one list
 
-In Chapter 6, a variable was described as a label that points to a value. That picture now becomes very important. The statement `b = a` does not copy the list. It only attaches a second label to the same list. This situation is called **aliasing** (one thing with two names).
+In Chapter 6, a variable was described as a label that points to a value. That picture now becomes very important.
+
+The statement `b = a` does not copy the list. It only attaches a second label to the same list. This situation is called **aliasing** (one thing with two names).
 
 ```python
 >>> a = [1, 2, 3]
@@ -316,7 +379,7 @@ In Chapter 6, a variable was described as a label that points to a value. That p
 
 You made the change through `b`, but `a` changed too, because both point to the same list. When you really need a copy, use `a.copy()` or the full slice `a[:]`.
 
-![Left: b = a makes two names point to one list. Right: b = a.copy() makes a second, separate list.](images/ch11-aliasing.png)
+![Figure 11.2](images/ch11-aliasing.png)
 
 *Figure 11.2. Left: b = a makes two names point to one list. Right: b = a.copy() makes a second, separate list.*
 
@@ -359,7 +422,11 @@ Traceback (most recent call last):
 TypeError: 'tuple' object does not support item assignment
 ```
 
-The error message means that you cannot assign a new value to an element of a tuple. Tuples also have no `append` or `remove`. So what are they for? Tuples suit data that belongs together as one package and should not change, for example a coordinate `(x, y)` or the pair `("Iced tea", 5000)`. One small note: a tuple with a single element is written with a comma, `(5,)`, because `(5)` is just the number 5 inside parentheses.
+The error message means that you cannot assign a new value to an element of a tuple. Tuples also have no `append` or `remove`. So what are they for?
+
+Tuples suit data that belongs together as one package and should not change, for example a coordinate `(x, y)` or the pair `("Iced tea", 5000)`.
+
+One small note: a tuple with a single element is written with a comma, `(5,)`, because `(5)` is just the number 5 inside parentheses.
 
 ### Unpacking a tuple
 
@@ -378,7 +445,11 @@ The error message means that you cannot assign a new value to an element of a tu
 Chicken noodles costs 15000
 ```
 
-This is what happens in `for number, item in enumerate(...)`. On every pass, `enumerate` gives a tuple `(number, element)`, and `for` unpacks it. Python also creates a tuple when you write several values separated by commas without parentheses. Now you can understand the short way to swap two variables that Chapter 6 promised, namely `a, b = b, a`. The right side `b, a` is evaluated first into the tuple `(2, 1)`, and then that tuple is unpacked into `a` and `b`. You no longer need a temporary variable.
+This is what happens in `for number, item in enumerate(...)`. On every pass, `enumerate` gives a tuple `(number, element)`, and `for` unpacks it. Python also creates a tuple when you write several values separated by commas without parentheses.
+
+Now you can understand the short way to swap two variables that Chapter 6 promised, namely `a, b = b, a`.
+
+The right side `b, a` is evaluated first into the tuple `(2, 1)`, and then that tuple is unpacked into `a` and `b`. You no longer need a temporary variable.
 
 ```python
 >>> a = 1
@@ -521,7 +592,9 @@ Above average: 3 students, with scores [92, 88, 85]
 
 **Explanation.** The sum is 478, and 478 divided by 6 is 79.666..., which `:.1f` rounds to 79.7.
 
-**Checking.** Work out the average with a calculator for other input, for example `50 100` (average 75.0, one student above average). Edge case: if the teacher presses Enter without any numbers, the list is empty and the program stops with a `ZeroDivisionError`. You can prevent this with `if len(scores) == 0:` before the calculation.
+**Checking.** Work out the average with a calculator for other input, for example `50 100` (average 75.0, one student above average).
+
+Edge case: if the teacher presses Enter without any numbers, the list is empty and the program stops with a `ZeroDivisionError`. You can prevent this with `if len(scores) == 0:` before the calculation.
 
 ### Example 3: Filtering and sorting cheap menu items
 
@@ -567,7 +640,9 @@ Menu items under Rp20,000:
 
 ### Example 4: A data summary function with the median
 
-**Problem.** Write a function that takes a list of numbers and returns the smallest value, the largest value, the average, and the median. The **median** is the middle value after the data is sorted. If the number of values is even, the median is the average of the two middle values. The original list must not change.
+**Problem.** Write a function that takes a list of numbers and returns the smallest value, the largest value, the average, and the median. The **median** is the middle value after the data is sorted.
+
+If the number of values is even, the median is the average of the two middle values. The original list must not change.
 
 **Plan.** Split the task into two functions (Chapter 10). The function `median` uses `sorted()`, not `sort()`, so that the original list is safe. The middle index is `n // 2`. The function `summary` returns four values as one tuple.
 
@@ -605,13 +680,15 @@ Average 2.86, median 3
 2.5
 ```
 
-**Explanation.** For seven values, `sorted` gives `[1, 2, 2, 3, 3, 4, 5]`, and the middle index is `7 // 2 = 3`, which holds the number 3. For four values, the order is `[1, 2, 3, 4]`. The two middle values have indexes 1 and 2, so the median is `(2 + 3) / 2 = 2.5`.
+**Explanation.** For seven values, `sorted` gives `[1, 2, 2, 3, 3, 4, 5]`, and the middle index is `7 // 2 = 3`, which holds the number 3.
+
+For four values, the order is `[1, 2, 3, 4]`. The two middle values have indexes 1 and 2, so the median is `(2 + 3) / 2 = 2.5`.
 
 **Checking.** The third line of output proves that the original list was not reordered. A list with one number, for example `[7]`, should give a median of 7. Also test a list whose values are all the same.
 
 ## Partially worked examples
 
-Fill in each `___`, run the program, then compare with the Answer key.
+Fill in each `___`, run the program, then open the answer below the example.
 
 ### Example A
 
@@ -630,6 +707,33 @@ print(passed)
 passed_short = [s for s in scores ___ s >= 75]
 print(passed_short)
 ```
+
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `>=`; `append`; `len(scores)`; `if`. The complete program:
+
+```python
+scores = [82, 64, 75, 90, 58, 77]
+
+passed = []
+for s in scores:
+    if s >= 75:
+        passed.append(s)
+print(f"Passed: {len(passed)} of {len(scores)} students")
+print(passed)
+
+passed_short = [s for s in scores if s >= 75]
+print(passed_short)
+```
+
+```text
+Passed: 4 of 6 students
+[82, 75, 90, 77]
+[82, 75, 90, 77]
+```
+
+</details>
 
 ### Example B
 
@@ -651,9 +755,38 @@ even_count, ___ = count_even_odd([3, 8, 10, 7, 5, 6, 1])
 print(f"Even: {even_count}, odd: {odd_count}")
 ```
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `even`; `odd`; `odd_count`. The complete program:
+
+```python
+def count_even_odd(numbers):
+    even = 0
+    odd = 0
+    for x in numbers:
+        if x % 2 == 0:
+            even += 1
+        else:
+            odd += 1
+    return even, odd
+
+
+even_count, odd_count = count_even_odd([3, 8, 10, 7, 5, 6, 1])
+print(f"Even: {even_count}, odd: {odd_count}")
+```
+
+```text
+Even: 3, odd: 4
+```
+
+</details>
+
 ## Common mistakes
 
-- **Storing the result of `sort()`.** The code `scores = scores.sort()` makes `scores` equal to `None`, because `sort()` changes the list in place and returns `None`. The error only shows up on the next line, which makes it confusing:
+**Storing the result of `sort()`.**
+
+The code `scores = scores.sort()` makes `scores` equal to `None`, because `sort()` changes the list in place and returns `None`. The error only shows up on the next line, which makes it confusing:
 
 ```python
 scores = [80, 75, 92]
@@ -669,13 +802,21 @@ AttributeError: 'NoneType' object has no attribute 'append'
 
 The last line means "the object `None` has no `append` method". When you see `'NoneType'` in an error message, look for a variable that received `None` by accident. The correct way: write just `scores.sort()`, or `scores = sorted(scores)`.
 
-- **An index one past the end.** A list with 3 elements has indexes 0, 1, and 2. Writing `items[len(items)]` for the last element gives `IndexError: list index out of range`. The correct way: `items[-1]` or `items[len(items) - 1]`. This mistake is a close relative of the off-by-one error in Chapter 9.
+**An index one past the end.**
 
-- **Thinking that `b = a` makes a copy.** After `b = a`, changing `b` also changes `a`, because both are one list. If you need a separate copy, write `b = a.copy()` or `b = a[:]`.
+A list with 3 elements has indexes 0, 1, and 2. Writing `items[len(items)]` for the last element gives `IndexError: list index out of range`. The correct way: `items[-1]` or `items[len(items) - 1]`. This mistake is a close relative of the off-by-one error in Chapter 9.
 
-- **Removing an element that is not there.** `shopping.remove("coffee")` when there is no coffee in the list gives `ValueError: list.remove(x): x not in list`. Check first: `if "coffee" in shopping: shopping.remove("coffee")`.
+**Thinking that `b = a` makes a copy.**
 
-- **Joining numbers with `join`.** `join` only accepts a list of strings:
+After `b = a`, changing `b` also changes `a`, because both are one list. If you need a separate copy, write `b = a.copy()` or `b = a[:]`.
+
+**Removing an element that is not there.**
+
+`shopping.remove("coffee")` when there is no coffee in the list gives `ValueError: list.remove(x): x not in list`. Check first: `if "coffee" in shopping: shopping.remove("coffee")`.
+
+**Joining numbers with `join`.**
+
+`join` only accepts a list of strings:
 
 ```python
 >>> " + ".join([5000, 3000])
@@ -691,7 +832,9 @@ The message means "element 0 should have been a str, but an int was found". Conv
 '5000 + 3000'
 ```
 
-- **Removing elements while looping over the same list.** This code is meant to remove every price above Rp20,000, but one price slips through with no error message at all:
+**Removing elements while looping over the same list.**
+
+This code is meant to remove every price above Rp20,000, but one price slips through with no error message at all:
 
 ```python
 >>> prices = [5000, 25000, 30000, 15000]
@@ -703,7 +846,9 @@ The message means "element 0 should have been a str, but an int was found". Conv
 [5000, 30000, 15000]
 ```
 
-When 25000 is removed, 30000 shifts into the position that the loop has just passed, so it is never checked. This is a **logic error**: the program runs, but the result is wrong. The correct way: build a new list by filtering, `prices = [p for p in prices if p <= 20000]`.
+When 25000 is removed, 30000 shifts into the position that the loop has just passed, so it is never checked. This is a **logic error**: the program runs, but the result is wrong.
+
+The correct way: build a new list by filtering, `prices = [p for p in prices if p <= 20000]`.
 
 ## Recall check
 
@@ -718,6 +863,8 @@ Write your answers without looking, and only then check them against the earlier
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Predict the output of the following program before you run it.
@@ -730,100 +877,10 @@ print(days[1:3])
 print(len(days[::2]))
 ```
 
-**2.** Given `numbers = [4, 8, 15, 16, 23, 42]`, write one expression for each of these: (a) the last element, using a negative index, (b) the first three elements, (c) the sum of all elements, (d) a list in reverse order, without changing `numbers`.
+<details>
+<summary>Answer 1</summary>
 
-**3.** Predict the output of the following program. Trace the contents of `queue` after each line.
-
-```python
-queue = ["Ani", "Budi"]
-queue.append("Cici")
-queue.insert(0, "Dodi")
-removed = queue.pop(1)
-print(removed)
-print(queue)
-queue.remove("Cici")
-print(queue, len(queue))
-```
-
-**4.** Explain in your own words the difference between `scores.sort()` and `sorted(scores)`. Then explain why, after `in_order = scores.sort()`, the variable `in_order` contains `None`.
-
-### Medium
-
-**5.** Write a function `sum_even(numbers)` that returns the sum of all the even numbers in a list. Example: `sum_even([1, 2, 3, 4])` gives `6`, and `sum_even([])` gives `0`.
-
-**6.** Rewrite the two loops below as list comprehensions, one line each.
-
-```python
-numbers = [1, 2, 3]
-words = ["milk", "tea", "soda", "chocolate"]
-
-squares = []
-for x in numbers:
-    squares.append(x * x)
-
-long_words = []
-for w in words:
-    if len(w) > 4:
-        long_words.append(w)
-```
-
-**7.** Predict the output of the following program. First draw the labels and lists on paper, as in Figure 11.2.
-
-```python
-a = [1, 2, 3]
-b = a
-c = a[:]
-b.append(4)
-c.append(5)
-print(a)
-print(b)
-print(c)
-```
-
-**8.** Write a function `find_range(numbers)` that returns the tuple `(smallest, largest)` for a non-empty list, **without** using `min` and `max`. Use the accumulator pattern from Chapter 9. Example: `find_range([7, 2, 9, 4])` gives `(2, 9)`.
-
-### Challenging
-
-**9.** Write a program that reads daily running distances (km) on one line, separated by spaces. Print the total, the average, and the number of the day with the longest run. Example input and output:
-
-```text
-Running distances (km): 3.5 5 2.5 6 4
-Total   : 21.0 km
-Average : 4.2 km
-Longest : day 4 (6.0 km)
-```
-
-**10.** The following program is supposed to print every item, numbered 1 to 4, and then `Total: 48500`. Its output turns out to be wrong. Run it, find the two bugs, then fix them.
-
-```python
-shopping = [12000, 8500, 23000, 5000]
-for i in range(1, len(shopping)):
-    total = 0
-    total += shopping[i]
-    print(f"Item {i}: {shopping[i]}")
-print("Total:", total)
-```
-
-**11.** A small shop stores a shopping cart as a list of tuples `(name, price, quantity)`. Write a function `shopping_total(cart)` that returns the amount to pay. If the total before the discount is Rp100,000 or more, give a 10% discount, computed as `total // 10`. Example: `shopping_total([("rice", 60000, 2)])` gives `108000`, and an empty cart gives `0`.
-
-**12.** Write a function `remove_duplicates(items)` that returns a **new** list without repeated elements, keeping the order of first appearance. The original list must not change. Example: `remove_duplicates([3, 1, 3, 2, 1])` gives `[3, 1, 2]`.
-
-### Mixed review
-
-**13.** (Chapter 7) Predict the output of the following program.
-
-```python
-word = "Programmer"
-print(word[0:4].upper())
-print(word.count("r"))
-print(word[::-1][:3])
-```
-
-**14.** (Chapter 10) Write a function `discounted_price(price, percent=10)` that returns the price after a discount, computed as `price - price * percent // 100`. The default discount is 10 percent. Example: `discounted_price(50000)` gives `45000`, and `discounted_price(50000, percent=25)` gives `37500`.
-
-## Answer key
-
-**1.** The output:
+The output:
 
 ```text
 Tuesday
@@ -834,7 +891,19 @@ Thursday
 
 Index -2 is the second element from the end. The slice `[1:3]` takes indexes 1 and 2. The slice `[::2]` takes Monday, Wednesday, and Friday, so its length is 3.
 
-**2.** The answers:
+</details>
+
+**2.** Given `numbers = [4, 8, 15, 16, 23, 42]`, write one expression for each of these:
+
+(a) the last element, using a negative index,  
+(b) the first three elements,  
+(c) the sum of all elements,  
+(d) a list in reverse order, without changing `numbers`.
+
+<details>
+<summary>Answer 2</summary>
+
+The answers:
 
 ```python
 >>> numbers = [4, 8, 15, 16, 23, 42]
@@ -852,7 +921,25 @@ Index -2 is the second element from the end. The slice `[1:3]` takes indexes 1 a
 
 For (d), `sorted(numbers, reverse=True)` gives the same result here, because `numbers` happens to be sorted already. But `numbers.reverse()` is wrong, because it changes `numbers`.
 
-**3.** The output:
+</details>
+
+**3.** Predict the output of the following program. Trace the contents of `queue` after each line.
+
+```python
+queue = ["Ani", "Budi"]
+queue.append("Cici")
+queue.insert(0, "Dodi")
+removed = queue.pop(1)
+print(removed)
+print(queue)
+queue.remove("Cici")
+print(queue, len(queue))
+```
+
+<details>
+<summary>Answer 3</summary>
+
+The output:
 
 ```text
 Ani
@@ -862,7 +949,14 @@ Ani
 
 After `insert`, the contents are `['Dodi', 'Ani', 'Budi', 'Cici']`. `pop(1)` takes out `'Ani'` at index 1.
 
-**4.** `scores.sort()` sorts the list `scores` itself and returns `None`. `sorted(scores)` does not change `scores`, but returns a new, sorted list. Because `sort()` always returns `None`, `in_order = scores.sort()` stores `None` in `in_order`, even though `scores` is now sorted.
+</details>
+
+**4.** Explain in your own words the difference between `scores.sort()` and `sorted(scores)`. Then explain why, after `in_order = scores.sort()`, the variable `in_order` contains `None`.
+
+<details>
+<summary>Answer 4</summary>
+
+`scores.sort()` sorts the list `scores` itself and returns `None`. `sorted(scores)` does not change `scores`, but returns a new, sorted list. Because `sort()` always returns `None`, `in_order = scores.sort()` stores `None` in `in_order`, even though `scores` is now sorted.
 
 ```python
 >>> scores = [3, 1, 2]
@@ -873,7 +967,16 @@ None
 [1, 2, 3]
 ```
 
-**5.** One possible answer:
+</details>
+
+### Medium
+
+**5.** Write a function `sum_even(numbers)` that returns the sum of all the even numbers in a list. Example: `sum_even([1, 2, 3, 4])` gives `6`, and `sum_even([])` gives `0`.
+
+<details>
+<summary>Answer 5</summary>
+
+One possible answer:
 
 ```python
 def sum_even(numbers):
@@ -887,7 +990,28 @@ def sum_even(numbers):
 
 Another correct way: `return sum([x for x in numbers if x % 2 == 0])`.
 
-**6.** `squares = [x * x for x in numbers]` and `long_words = [w for w in words if len(w) > 4]`. Check them with the data from the problem:
+</details>
+
+**6.** Rewrite the two loops below as list comprehensions, one line each.
+
+```python
+numbers = [1, 2, 3]
+words = ["milk", "tea", "soda", "chocolate"]
+
+squares = []
+for x in numbers:
+    squares.append(x * x)
+
+long_words = []
+for w in words:
+    if len(w) > 4:
+        long_words.append(w)
+```
+
+<details>
+<summary>Answer 6</summary>
+
+`squares = [x * x for x in numbers]` and `long_words = [w for w in words if len(w) > 4]`. Check them with the data from the problem:
 
 ```python
 >>> numbers = [1, 2, 3]
@@ -898,7 +1022,25 @@ Another correct way: `return sum([x for x in numbers if x % 2 == 0])`.
 ['chocolate']
 ```
 
-**7.** The output:
+</details>
+
+**7.** Predict the output of the following program. First draw the labels and lists on paper, as in Figure 11.2.
+
+```python
+a = [1, 2, 3]
+b = a
+c = a[:]
+b.append(4)
+c.append(5)
+print(a)
+print(b)
+print(c)
+```
+
+<details>
+<summary>Answer 7</summary>
+
+The output:
 
 ```text
 [1, 2, 3, 4]
@@ -908,7 +1050,14 @@ Another correct way: `return sum([x for x in numbers if x % 2 == 0])`.
 
 `a` and `b` are one list, so the `4` is visible through both. `c` is a copy, so only `c` gets the `5`.
 
-**8.** One possible answer:
+</details>
+
+**8.** Write a function `find_range(numbers)` that returns the tuple `(smallest, largest)` for a non-empty list, **without** using `min` and `max`. Use the accumulator pattern from Chapter 9. Example: `find_range([7, 2, 9, 4])` gives `(2, 9)`.
+
+<details>
+<summary>Answer 8</summary>
+
+One possible answer:
 
 ```python
 def find_range(numbers):
@@ -925,7 +1074,23 @@ def find_range(numbers):
 
 The starting values come from the first element, not from 0. With a starting value of 0, a list of only negative numbers would give a wrong result.
 
-**9.** One possible answer:
+</details>
+
+### Challenging
+
+**9.** Write a program that reads daily running distances (km) on one line, separated by spaces. Print the total, the average, and the number of the day with the longest run. Example input and output:
+
+```text
+Running distances (km): 3.5 5 2.5 6 4
+Total   : 21.0 km
+Average : 4.2 km
+Longest : day 4 (6.0 km)
+```
+
+<details>
+<summary>Answer 9</summary>
+
+One possible answer:
 
 ```python
 text = input("Running distances (km): ")
@@ -949,7 +1114,23 @@ Longest : day 4 (6.0 km)
 
 Indexes start at 0, so the day number is the index plus 1. If two days tie for the longest distance, `index` gives the first one. For other input, the average can have many decimal digits, so `{total / len(distances):.1f}` is a neater choice.
 
-**10.** First bug: `range(1, len(shopping))` starts at index 1, so the first item is skipped. Second bug: `total = 0` is inside the loop, so the total is reset on every pass. The correct program:
+</details>
+
+**10.** The following program is supposed to print every item, numbered 1 to 4, and then `Total: 48500`. Its output turns out to be wrong. Run it, find the two bugs, then fix them.
+
+```python
+shopping = [12000, 8500, 23000, 5000]
+for i in range(1, len(shopping)):
+    total = 0
+    total += shopping[i]
+    print(f"Item {i}: {shopping[i]}")
+print("Total:", total)
+```
+
+<details>
+<summary>Answer 10</summary>
+
+First bug: `range(1, len(shopping))` starts at index 1, so the first item is skipped. Second bug: `total = 0` is inside the loop, so the total is reset on every pass. The correct program:
 
 ```python
 shopping = [12000, 8500, 23000, 5000]
@@ -970,7 +1151,16 @@ Total: 48500
 
 The faulty program prints three items and `Total: 5000`, because only the last pass is left in `total`.
 
-**11.** One possible answer:
+</details>
+
+**11.** A small shop stores a shopping cart as a list of tuples `(name, price, quantity)`. Write a function `shopping_total(cart)` that returns the amount to pay.
+
+If the total before the discount is Rp100,000 or more, give a 10% discount, computed as `total // 10`. Example: `shopping_total([("rice", 60000, 2)])` gives `108000`, and an empty cart gives `0`.
+
+<details>
+<summary>Answer 11</summary>
+
+One possible answer:
 
 ```python
 def shopping_total(cart):
@@ -985,7 +1175,14 @@ def shopping_total(cart):
 
 Each tuple is unpacked right in the `for` line. Notice the `>=`: exactly Rp100,000 also gets the discount.
 
-**12.** One possible answer:
+</details>
+
+**12.** Write a function `remove_duplicates(items)` that returns a **new** list without repeated elements, keeping the order of first appearance. The original list must not change. Example: `remove_duplicates([3, 1, 3, 2, 1])` gives `[3, 1, 2]`.
+
+<details>
+<summary>Answer 12</summary>
+
+One possible answer:
 
 ```python
 def remove_duplicates(items):
@@ -999,7 +1196,23 @@ def remove_duplicates(items):
 
 This function only reads `items` and writes to `result`, so the original list is safe. Chapter 12 will introduce sets, which can remove duplicates faster but do not keep the order.
 
-**13.** The output:
+</details>
+
+### Mixed review
+
+**13.** (Chapter 7) Predict the output of the following program.
+
+```python
+word = "Programmer"
+print(word[0:4].upper())
+print(word.count("r"))
+print(word[::-1][:3])
+```
+
+<details>
+<summary>Answer 13</summary>
+
+The output:
 
 ```text
 PROG
@@ -1009,7 +1222,14 @@ rem
 
 `word[0:4]` is `"Prog"`. The letter `r` appears three times. The word reversed is `"remmargorP"`, and its first three letters are `"rem"`.
 
-**14.** One possible answer:
+</details>
+
+**14.** (Chapter 10) Write a function `discounted_price(price, percent=10)` that returns the price after a discount, computed as `price - price * percent // 100`. The default discount is 10 percent. Example: `discounted_price(50000)` gives `45000`, and `discounted_price(50000, percent=25)` gives `37500`.
+
+<details>
+<summary>Answer 14</summary>
+
+One possible answer:
 
 ```python
 def discounted_price(price, percent=10):
@@ -1019,49 +1239,7 @@ def discounted_price(price, percent=10):
 
 Because `percent` has a default value, the caller may leave it out. The order of operations: `price * percent` is computed first, and the result is then integer-divided by 100.
 
-**Blanks in Example A.** In order: `>=`; `append`; `len(scores)`; `if`. The complete program:
-
-```python
-scores = [82, 64, 75, 90, 58, 77]
-
-passed = []
-for s in scores:
-    if s >= 75:
-        passed.append(s)
-print(f"Passed: {len(passed)} of {len(scores)} students")
-print(passed)
-
-passed_short = [s for s in scores if s >= 75]
-print(passed_short)
-```
-
-```text
-Passed: 4 of 6 students
-[82, 75, 90, 77]
-[82, 75, 90, 77]
-```
-
-**Blanks in Example B.** In order: `even`; `odd`; `odd_count`. The complete program:
-
-```python
-def count_even_odd(numbers):
-    even = 0
-    odd = 0
-    for x in numbers:
-        if x % 2 == 0:
-            even += 1
-        else:
-            odd += 1
-    return even, odd
-
-
-even_count, odd_count = count_even_odd([3, 8, 10, 7, 5, 6, 1])
-print(f"Even: {even_count}, odd: {odd_count}")
-```
-
-```text
-Even: 3, odd: 4
-```
+</details>
 
 ## Further reading
 
@@ -1072,4 +1250,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 10](10-functions.md) | [All chapters](README.md) | [Chapter 12 →](12-dictionaries-and-sets.md)
+[← Chapter 10](10-functions.md) · [All chapters](README.md) · [Chapter 12 →](12-dictionaries-and-sets.md)

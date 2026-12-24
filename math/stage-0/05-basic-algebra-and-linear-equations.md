@@ -1,14 +1,57 @@
 # Chapter 5. Basic algebra and linear equations
 
-After this chapter, you will be able to read and simplify algebraic expressions, and replace letters with numbers to find their value. You will also be able to solve linear equations in one variable, turn word problems into equations, and rearrange a formula.
+[← Chapter 4](04-exponents-roots-and-scientific-notation.md) · [All chapters](README.md) · [Chapter 6 →](06-linear-inequalities-and-absolute-value.md)
 
-**Prerequisites:** Chapters 1 to 4, especially the sign rules, the distributive property, GCD and LCM, fractions, and exponents.
+> [!NOTE]
+> After this chapter, you will be able to read and simplify algebraic expressions, and replace letters with numbers to find their value. You will also be able to solve linear equations in one variable, turn word problems into equations, and rearrange a formula.
+>
+> **Prerequisites:** Chapters 1 to 4, especially the sign rules, the distributive property, GCD and LCM, fractions, and exponents.
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Variables and expressions](#variables-and-expressions)
+  - [Terms, coefficients, and constants](#terms-coefficients-and-constants)
+  - [Like terms and simplifying](#like-terms-and-simplifying)
+  - [The distributive property and common factors](#the-distributive-property-and-common-factors)
+  - [Substitution: replacing variables with numbers](#substitution-replacing-variables-with-numbers)
+  - [An equation as a balance scale](#an-equation-as-a-balance-scale)
+  - [Linear equations in one variable](#linear-equations-in-one-variable)
+  - [Variables on both sides](#variables-on-both-sides)
+  - [Equations with fractions](#equations-with-fractions)
+  - [No solution or infinitely many solutions](#no-solution-or-infinitely-many-solutions)
+  - [Translating word problems](#translating-word-problems)
+  - [Changing the subject of a formula](#changing-the-subject-of-a-formula)
+- [Worked examples](#worked-examples)
+  - [Example 1: A two-step equation](#example-1-a-two-step-equation)
+  - [Example 2: Parentheses and variables on both sides](#example-2-parentheses-and-variables-on-both-sides)
+  - [Example 3: An equation with fractions](#example-3-an-equation-with-fractions)
+  - [Example 4: A word problem about room rent](#example-4-a-word-problem-about-room-rent)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
 Algebra is a way to write calculations when some number is still unknown. For example, a motorcycle taxi charges Rp5,000 plus Rp2,500 per kilometer (Rp is the Indonesian rupiah). If you pay Rp20,000, how many kilometers was the trip? Algebra gives you a tidy way to answer without guessing.
 
-In programming, you will use variables all the time, for example `fare = 5000 + 2500 * km`. In machine learning, the simplest model is called linear regression and has the form y = wx + b, where wx means w × x. In other words, the prediction y is computed from the input x using two numbers, w and b. This chapter does not cover that model yet, but every later chapter uses the language of algebra introduced here.
+In programming, you will use variables all the time, for example `fare = 5000 + 2500 * km`. In machine learning, the simplest model is called linear regression and has the form y = wx + b, where wx means w × x.
+
+In other words, the prediction y is computed from the input x using two numbers, w and b. This chapter does not cover that model yet, but every later chapter uses the language of algebra introduced here.
 
 ## Core concepts
 
@@ -58,7 +101,9 @@ The distributive property from Chapter 1 also works for letters: a(b + c) = ab +
 - -2(x - 5) = -2x + 10, because -2 × (-5) = 10.
 - -(x - 4) = -x + 4, because a minus sign in front of parentheses is the same as -1 × (x - 4).
 
-Going the other way is called **taking out a common factor**, or **factoring**. Find a number that divides every term, usually the GCD of the coefficients (Chapter 1), and put it outside the parentheses. Example: the GCD of 6 and 9 is 3, so 6x + 9 = 3(2x + 3). Check by multiplying back: 3 × 2x + 3 × 3 = 6x + 9.
+Going the other way is called **taking out a common factor**, or **factoring**. Find a number that divides every term, usually the GCD of the coefficients (Chapter 1), and put it outside the parentheses.
+
+Example: the GCD of 6 and 9 is 3, so 6x + 9 = 3(2x + 3). Check by multiplying back: 3 × 2x + 3 × 3 = 6x + 9.
 
 A common factor can also contain a variable. Example: 4x² + 10x = 2x(2x + 5), because 2x divides both terms. Recall from Chapter 4 that 2x × 2x = 4x². You will use this skill again in Chapter 7 and Chapter 9.
 
@@ -78,11 +123,13 @@ Without parentheses, you might be tempted to write -3² = -9, when in fact (-3)�
 
 ### An equation as a balance scale
 
-An **equation** is a mathematical sentence that contains an equals sign, for example 3x + 2 = 17. The part to the left of the = sign is called the **left side**, and the part to its right is the **right side**. To **solve** an equation means to find the value of the variable that makes both sides equal. That value is called the **solution**.
+An **equation** is a mathematical sentence that contains an equals sign, for example 3x + 2 = 17. The part to the left of the = sign is called the **left side**, and the part to its right is the **right side**.
+
+To **solve** an equation means to find the value of the variable that makes both sides equal. That value is called the **solution**.
 
 Picture a balanced scale. On the left pan there are 3 bags with x marbles in each, plus 2 loose marbles. On the right pan there are 17 loose marbles. The scale stays balanced as long as you do the **same** thing to both pans.
 
-![The equation 3x + 2 = 17 as a balanced scale.](images/ch05-balance-scale.png)
+![Figure 5.1](images/ch05-balance-scale.png)
 
 *Figure 5.1. The equation 3x + 2 = 17 as a balanced scale.*
 
@@ -91,7 +138,9 @@ Picture a balanced scale. On the left pan there are 3 bags with x marbles in eac
 
 Check: 3 × 5 + 2 = 15 + 2 = 17. Correct, both sides are equal.
 
-The basic rule: you may add, subtract, multiply, or divide both sides by the same number. The only thing you may not do is multiply or divide by zero. Division by zero has no result, and multiplying by zero turns both sides into 0, so the information in the equation is lost. If you follow this rule, the new equation has the same solution as the old one.
+The basic rule: you may add, subtract, multiply, or divide both sides by the same number. The only thing you may not do is multiply or divide by zero.
+
+Division by zero has no result, and multiplying by zero turns both sides into 0, so the information in the equation is lost. If you follow this rule, the new equation has the same solution as the old one.
 
 Many people describe this method as "move it to the other side and change the sign". For example, +2 on the left "moves" to the right and becomes -2. That is only shorthand for subtracting 2 from both sides. When in doubt, go back to the picture of the scale.
 
@@ -144,7 +193,8 @@ Sometimes the variable disappears along the way. There are two possibilities.
 - 2(x + 1) = 2x + 5 becomes 2x + 2 = 2x + 5. Subtract 2x from both sides, and 2 = 5 is left. This statement is always false, whatever x is. So this equation has **no solution**.
 - 3(x + 2) = 3x + 6 becomes 3x + 6 = 3x + 6. Subtract 3x from both sides, and 6 = 6 is left. This statement is always true, so every number is a solution. There are **infinitely many solutions**. An equation that is always true like this is called an **identity**.
 
-In short: if the variable disappears and a false statement is left, there is no solution. If a true statement is left, every number is a solution.
+> [!TIP]
+> In short: if the variable disappears and a false statement is left, there is no solution. If a true statement is left, every number is a solution.
 
 ### Translating word problems
 
@@ -169,7 +219,9 @@ Steps for working through a word problem:
 
 ### Changing the subject of a formula
 
-A formula is an equation too, only with several letters in it. The **subject of a formula** is the variable that stands alone on one side. In the temperature formula F = 9/5 × C + 32, the subject is F. If you know the temperature C in degrees Celsius, you get F in degrees Fahrenheit right away.
+A formula is an equation too, only with several letters in it. The **subject of a formula** is the variable that stands alone on one side.
+
+In the temperature formula F = 9/5 × C + 32, the subject is F. If you know the temperature C in degrees Celsius, you get F in degrees Fahrenheit right away.
 
 What if you know F instead? Then we want a formula with C as its subject. The steps are the same as for solving an equation: free C bit by bit.
 
@@ -247,7 +299,7 @@ Answer: Sari's rent is Rp800,000 and Rina's rent is Rp1,000,000 per month. Check
 
 ## Partially worked examples
 
-Fill in each `___`, then compare with the Answer key.
+Fill in each `___`, then open the answer below the example.
 
 ### Example A
 
@@ -259,6 +311,13 @@ Solve 5(x + 1) = 2x + 17.
 4. Divide both sides by 3: x = \_\_\_.
 5. Check with your value of x: left side 5(x + 1) = \_\_\_, right side 2x + 17 = \_\_\_.
 
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: 5; 3; 12; 4; 25; 25. After distributing, 5x + 5 = 2x + 17. Then 3x + 5 = 17, 3x = 12, x = 4, and both sides equal 25.
+
+</details>
+
 ### Example B
 
 Solve (x - 1)/4 = (x + 2)/6.
@@ -269,14 +328,50 @@ Solve (x - 1)/4 = (x + 2)/6.
 4. Subtract 2x from both sides, then add 3 to both sides: x = \_\_\_.
 5. Check with your value of x: left side (x - 1)/4 = \_\_\_, right side (x + 2)/6 = \_\_\_. Write them as fractions in simplest form.
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: 12; 2; 4; 7; 3/2; 3/2. Multiply by 12: 12/4 = 3 and 12/6 = 2. Then 3x - 3 = 2x + 4, so x = 7. Both sides: 6/4 = 3/2 and 9/6 = 3/2.
+
+</details>
+
 ## Common mistakes
 
-- **Combining unlike terms.** Wrong: 3x + 2 = 5x. The terms 3x and 2 are not like terms, just like apples and oranges. Correct: 3x + 2 is already in simplest form and cannot be combined.
-- **Distributing only to the first term.** Wrong: 2(x + 3) = 2x + 3. The number outside must multiply every term inside the parentheses. Correct: 2(x + 3) = 2x + 6.
-- **Forgetting the minus sign in front of parentheses.** Wrong: 5 - 2(x - 1) = 5 - 2x - 2. The number being multiplied into the parentheses is -2, and -2 × (-1) = +2. Correct: 5 - 2(x - 1) = 5 - 2x + 2 = 7 - 2x.
-- **Getting the sign wrong when moving a term.** Wrong: going from x + 5 = 12 to x = 12 + 5. To remove +5, you must subtract 5 from both sides, not add it. Correct: x = 12 - 5 = 7.
-- **Subtracting when you should divide.** Wrong: going from 3x = 12 to x = 12 - 3 = 9. In 3x, the number 3 is multiplied by x, so the opposite operation is division. Correct: x = 12 ÷ 3 = 4.
-- **Multiplying only the fraction terms by the LCM.** Wrong: going from x/2 + 3 = 5 to x + 3 = 10. Every term must be multiplied by 2, including the 3. Correct: x + 6 = 10, so x = 4.
+**Combining unlike terms.**
+
+❌ **Wrong:** 3x + 2 = 5x. The terms 3x and 2 are not like terms, just like apples and oranges.
+
+✅ **Correct:** 3x + 2 is already in simplest form and cannot be combined.
+
+**Distributing only to the first term.**
+
+❌ **Wrong:** 2(x + 3) = 2x + 3. The number outside must multiply every term inside the parentheses.
+
+✅ **Correct:** 2(x + 3) = 2x + 6.
+
+**Forgetting the minus sign in front of parentheses.**
+
+❌ **Wrong:** 5 - 2(x - 1) = 5 - 2x - 2. The number being multiplied into the parentheses is -2, and -2 × (-1) = +2.
+
+✅ **Correct:** 5 - 2(x - 1) = 5 - 2x + 2 = 7 - 2x.
+
+**Getting the sign wrong when moving a term.**
+
+❌ **Wrong:** going from x + 5 = 12 to x = 12 + 5. To remove +5, you must subtract 5 from both sides, not add it.
+
+✅ **Correct:** x = 12 - 5 = 7.
+
+**Subtracting when you should divide.**
+
+❌ **Wrong:** going from 3x = 12 to x = 12 - 3 = 9. In 3x, the number 3 is multiplied by x, so the opposite operation is division.
+
+✅ **Correct:** x = 12 ÷ 3 = 4.
+
+**Multiplying only the fraction terms by the LCM.**
+
+❌ **Wrong:** going from x/2 + 3 = 5 to x + 3 = 10. Every term must be multiplied by 2, including the 3.
+
+✅ **Correct:** x + 6 = 10, so x = 4.
 
 ## Recall check
 
@@ -291,75 +386,147 @@ Write your answers without looking, and only then check them against the chapter
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Simplify 3x + 5 - x + 2.
 
+<details>
+<summary>Answer 1</summary>
+
+2x + 7. Combine like terms: (3x - x) + (5 + 2) = 2x + 7.
+
+</details>
+
 **2.** Find the value of 4a - 7 for a = -2.
+
+<details>
+<summary>Answer 2</summary>
+
+-15. Substitute with parentheses: 4 × (-2) - 7 = -8 - 7 = -15.
+
+</details>
 
 **3.** Solve x + 9 = 4.
 
+<details>
+<summary>Answer 3</summary>
+
+x = -5. Subtract 9 from both sides: x = 4 - 9 = -5. Check: -5 + 9 = 4.
+
+</details>
+
 **4.** Solve 5x - 3 = 22.
+
+<details>
+<summary>Answer 4</summary>
+
+x = 5. Add 3 to both sides: 5x = 25. Divide by 5: x = 5. Check: 25 - 3 = 22.
+
+</details>
 
 ### Medium
 
 **5.** Simplify 2(3x - 4) - 3(x - 5).
 
+<details>
+<summary>Answer 5</summary>
+
+3x + 7. Distribute: 6x - 8 - 3x + 15. Remember -3 × (-5) = +15. Combine: 3x + 7.
+
+</details>
+
 **6.** Solve 4(x - 3) = 2x + 6.
+
+<details>
+<summary>Answer 6</summary>
+
+x = 9. Distribute: 4x - 12 = 2x + 6. Subtract 2x and add 12: 2x = 18, so x = 9. Check: 4(9 - 3) = 24 and 2 × 9 + 6 = 24.
+
+</details>
 
 **7.** Solve x/3 + 2 = x/4 + 3.
 
+<details>
+<summary>Answer 7</summary>
+
+x = 12. The LCM of 3 and 4 is 12. Multiply every term by 12: 4x + 24 = 3x + 36, so x = 12. Check: 12/3 + 2 = 6 and 12/4 + 3 = 6.
+
+</details>
+
 **8.** Factor 12x - 18 by taking out the greatest common factor.
+
+<details>
+<summary>Answer 8</summary>
+
+6(2x - 3). The GCD of 12 and 18 is 6. Check: 6 × 2x - 6 × 3 = 12x - 18.
+
+</details>
 
 ### Challenging
 
-**9.** For each equation, decide whether it has one solution, no solution, or infinitely many solutions. (a) 2(x + 3) = 2x + 5. (b) 3(x - 2) + 6 = 3x.
+**9.** For each equation, decide whether it has one solution, no solution, or infinitely many solutions.
+
+(a) 2(x + 3) = 2x + 5.  
+(b) 3(x - 2) + 6 = 3x.
+
+<details>
+<summary>Answer 9</summary>
+
+(a) No solution. 2x + 6 = 2x + 5 becomes 6 = 5, which is always false.  
+(b) Infinitely many solutions. 3x - 6 + 6 = 3x becomes 3x = 3x, which is always true.
+
+</details>
 
 **10.** A motorcycle taxi charges Rp5,000 plus Rp2,500 per kilometer. Dimas pays Rp20,000 for one trip. How many kilometers long is the trip?
 
+<details>
+<summary>Answer 10</summary>
+
+6 kilometers. Let k = the distance in km: 5,000 + 2,500k = 20,000. Subtract 5,000: 2,500k = 15,000, so k = 6. Check: 5,000 + 2,500 × 6 = 20,000.
+
+</details>
+
 **11.** 3 notebooks and 1 pen cost Rp23,000 in total. One pen costs Rp5,000 more than one notebook. What is the price of one notebook and of one pen?
 
-**12.** The perimeter of a rectangle is given by the formula P = 2l + 2w, where l is the length and w is the width. Express w in terms of P and l, that is, make w the subject of the formula. Then calculate w if P = 30 cm and l = 9 cm.
+<details>
+<summary>Answer 11</summary>
+
+A notebook costs Rp4,500 and a pen costs Rp9,500. Let n = the price of one notebook: 3n + (n + 5,000) = 23,000. So 4n = 18,000 and n = 4,500. Check: 3 × 4,500 + 9,500 = 23,000.
+
+</details>
+
+**12.** The perimeter of a rectangle is given by the formula P = 2l + 2w, where l is the length and w is the width.
+
+Express w in terms of P and l, that is, make w the subject of the formula. Then calculate w if P = 30 cm and l = 9 cm.
+
+<details>
+<summary>Answer 12</summary>
+
+w = (P - 2l)/2, and w = 6 cm. Subtract 2l from both sides, then divide by 2. For P = 30 and l = 9: w = (30 - 18)/2 = 6. The form w = P/2 - l is also correct.
+
+</details>
 
 ### Mixed review
 
 **13.** (Chapter 2) Calculate 3/4 - 1/6.
 
+<details>
+<summary>Answer 13</summary>
+
+7/12. The LCM of 4 and 6 is 12: 9/12 - 2/12 = 7/12.
+
+</details>
+
 **14.** (Chapter 4) Calculate -3² + (-2)³.
 
-## Answer key
+<details>
+<summary>Answer 14</summary>
 
-**1.** 2x + 7. Combine like terms: (3x - x) + (5 + 2) = 2x + 7.
+-17. Exponents first: -3² = -9 (only the 3 is squared), and (-2)³ = -8. So -9 + (-8) = -17.
 
-**2.** -15. Substitute with parentheses: 4 × (-2) - 7 = -8 - 7 = -15.
-
-**3.** x = -5. Subtract 9 from both sides: x = 4 - 9 = -5. Check: -5 + 9 = 4.
-
-**4.** x = 5. Add 3 to both sides: 5x = 25. Divide by 5: x = 5. Check: 25 - 3 = 22.
-
-**5.** 3x + 7. Distribute: 6x - 8 - 3x + 15. Remember -3 × (-5) = +15. Combine: 3x + 7.
-
-**6.** x = 9. Distribute: 4x - 12 = 2x + 6. Subtract 2x and add 12: 2x = 18, so x = 9. Check: 4(9 - 3) = 24 and 2 × 9 + 6 = 24.
-
-**7.** x = 12. The LCM of 3 and 4 is 12. Multiply every term by 12: 4x + 24 = 3x + 36, so x = 12. Check: 12/3 + 2 = 6 and 12/4 + 3 = 6.
-
-**8.** 6(2x - 3). The GCD of 12 and 18 is 6. Check: 6 × 2x - 6 × 3 = 12x - 18.
-
-**9.** (a) No solution. 2x + 6 = 2x + 5 becomes 6 = 5, which is always false. (b) Infinitely many solutions. 3x - 6 + 6 = 3x becomes 3x = 3x, which is always true.
-
-**10.** 6 kilometers. Let k = the distance in km: 5,000 + 2,500k = 20,000. Subtract 5,000: 2,500k = 15,000, so k = 6. Check: 5,000 + 2,500 × 6 = 20,000.
-
-**11.** A notebook costs Rp4,500 and a pen costs Rp9,500. Let n = the price of one notebook: 3n + (n + 5,000) = 23,000. So 4n = 18,000 and n = 4,500. Check: 3 × 4,500 + 9,500 = 23,000.
-
-**12.** w = (P - 2l)/2, and w = 6 cm. Subtract 2l from both sides, then divide by 2. For P = 30 and l = 9: w = (30 - 18)/2 = 6. The form w = P/2 - l is also correct.
-
-**13.** 7/12. The LCM of 4 and 6 is 12: 9/12 - 2/12 = 7/12.
-
-**14.** -17. Exponents first: -3² = -9 (only the 3 is squared), and (-2)³ = -8. So -9 + (-8) = -17.
-
-**Blanks in Example A.** In order: 5; 3; 12; 4; 25; 25. After distributing, 5x + 5 = 2x + 17. Then 3x + 5 = 17, 3x = 12, x = 4, and both sides equal 25.
-
-**Blanks in Example B.** In order: 12; 2; 4; 7; 3/2; 3/2. Multiply by 12: 12/4 = 3 and 12/6 = 2. Then 3x - 3 = 2x + 4, so x = 7. Both sides: 6/4 = 3/2 and 9/6 = 3/2.
+</details>
 
 ## Further reading
 
@@ -373,4 +540,4 @@ For extra practice, look up the same topic on [Khan Academy](https://www.khanaca
 
 ---
 
-[← Chapter 4](04-exponents-roots-and-scientific-notation.md) | [All chapters](README.md) | [Chapter 6 →](06-linear-inequalities-and-absolute-value.md)
+[← Chapter 4](04-exponents-roots-and-scientific-notation.md) · [All chapters](README.md) · [Chapter 6 →](06-linear-inequalities-and-absolute-value.md)

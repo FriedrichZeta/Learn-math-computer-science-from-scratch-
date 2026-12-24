@@ -1,5 +1,9 @@
 # 02. Python: from zero to proficient
 
+[← All lists](README.md) · [Home](../README.md)
+
+**Jump to:** [Suggested order](#suggested-order) · [Beginner](#beginner) · [Intermediate](#intermediate) · [Advanced](#advanced)
+
 Python is the main language of the learning roadmap (Stage 0) and the main language of machine learning. Start with CS50P, then move up to the intermediate and advanced books.
 
 ## Suggested order

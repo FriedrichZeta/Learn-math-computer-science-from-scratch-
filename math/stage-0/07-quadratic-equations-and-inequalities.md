@@ -1,14 +1,59 @@
 # Chapter 7. Quadratic equations and inequalities
 
-After this chapter, you will be able to multiply two binomials, factor quadratic expressions, and solve quadratic equations in three ways: factoring, completing the square, and the quadratic formula. You will also be able to read the discriminant to find out how many roots there are. Finally, you will be able to solve quadratic inequalities with a number line and test points.
+[← Chapter 6](06-linear-inequalities-and-absolute-value.md) · [All chapters](README.md) · [Chapter 8 →](08-systems-of-linear-equations.md)
 
-**Prerequisites:** Chapters 1 to 6, especially Chapter 4 (exponents and roots), Chapter 5 (algebra and linear equations), and Chapter 6 (inequalities and interval notation).
+> [!NOTE]
+> After this chapter, you will be able to multiply two binomials, factor quadratic expressions, and solve quadratic equations in three ways: factoring, completing the square, and the quadratic formula.
+>
+> You will also be able to read the discriminant to find out how many roots there are. Finally, you will be able to solve quadratic inequalities with a number line and test points.
+>
+> **Prerequisites:** Chapters 1 to 6, especially Chapter 4 (exponents and roots), Chapter 5 (algebra and linear equations), and Chapter 6 (inequalities and interval notation).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [What is a quadratic equation](#what-is-a-quadratic-equation)
+  - [Multiplying two binomials](#multiplying-two-binomials)
+  - [Factoring: the reverse of multiplying](#factoring-the-reverse-of-multiplying)
+  - [The zero product property](#the-zero-product-property)
+  - [Completing the square](#completing-the-square)
+  - [The quadratic formula](#the-quadratic-formula)
+  - [The discriminant: how many roots there are](#the-discriminant-how-many-roots-there-are)
+  - [Choosing a method](#choosing-a-method)
+  - [Quadratic inequalities](#quadratic-inequalities)
+  - [Word problems: the area of a rectangle](#word-problems-the-area-of-a-rectangle)
+- [Worked examples](#worked-examples)
+  - [Example 1: Factoring, then checking with the quadratic formula](#example-1-factoring-then-checking-with-the-quadratic-formula)
+  - [Example 2: A trinomial with a ≠ 1](#example-2-a-trinomial-with-a--1)
+  - [Example 3: A quadratic inequality](#example-3-a-quadratic-inequality)
+  - [Example 4: A word problem about a garden](#example-4-a-word-problem-about-a-garden)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A: Factoring](#example-a-factoring)
+  - [Example B: The quadratic formula](#example-b-the-quadratic-formula)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-Many everyday calculations multiply two quantities that are both unknown. One example is the area of a floor: length times width. If the length depends on the width, x × x = x² appears, and the equation becomes a quadratic equation. The same form shows up in the path of a thrown ball and in a seller's profit and loss calculations.
+Many everyday calculations multiply two quantities that are both unknown. One example is the area of a floor: length times width.
 
-Squares appear often in machine learning. The most common measure of error, the **squared error** (the difference between the prediction and the correct answer, then squared), is a quadratic expression. You will rarely solve quadratic equations by hand there, though. So think of this chapter as preparation: factoring and understanding roots will be used again in Chapter 9 (polynomials) and Chapter 10 (quadratic functions).
+If the length depends on the width, x × x = x² appears, and the equation becomes a quadratic equation. The same form shows up in the path of a thrown ball and in a seller's profit and loss calculations.
+
+Squares appear often in machine learning. The most common measure of error, the **squared error** (the difference between the prediction and the correct answer, then squared), is a quadratic expression.
+
+You will rarely solve quadratic equations by hand there, though. So think of this chapter as preparation: factoring and understanding roots will be used again in Chapter 9 (polynomials) and Chapter 10 (quadratic functions).
 
 ## Core concepts
 
@@ -28,7 +73,9 @@ Examples of reading off a, b, and c:
 - x² - 9 = 0: a = 1, b = 0, c = -9.
 - x² = 5x - 6 must first be moved to one side: x² - 5x + 6 = 0. So a = 1, b = -5, c = 6.
 
-Notice that b and c carry the signs in front of them. A value of x that makes the equation true is called a **root** or solution of the equation. The word "root" here is different from the square root in Chapter 4. It only means "a value of x that works". A quadratic equation has at most two roots.
+Notice that b and c carry the signs in front of them. A value of x that makes the equation true is called a **root** or solution of the equation.
+
+The word "root" here is different from the square root in Chapter 4. It only means "a value of x that works". A quadratic equation has at most two roots.
 
 ### Multiplying two binomials
 
@@ -75,7 +122,8 @@ In this formula, a and b are just names for any two expressions, not the a and b
 - x² - 9 = x² - 3² = (x + 3)(x - 3)
 - 4x² - 25 = (2x)² - 5² = (2x + 5)(2x - 5)
 
-Be careful: x² + 9 (the sum of two squares) cannot be factored with this pattern.
+> [!WARNING]
+> Be careful: x² + 9 (the sum of two squares) cannot be factored with this pattern.
 
 **Pattern 3: trinomials with a = 1.** A **trinomial** is an expression with three terms, for example x² + 7x + 12. For the form x² + bx + c, look for two numbers p and q that meet two conditions:
 
@@ -86,7 +134,9 @@ Then x² + bx + c = (x + p)(x + q).
 
 Example: x² + 7x + 12. The pairs whose product is 12 are 1 and 12, 2 and 6, and 3 and 4. The pair whose sum is 7 is 3 and 4. So x² + 7x + 12 = (x + 3)(x + 4).
 
-An example with negative signs: x² - 3x - 4. The product must be -4 and the sum must be -3. The pair -4 and 1 works, because (-4) × 1 = -4 and -4 + 1 = -3. So x² - 3x - 4 = (x - 4)(x + 1).
+An example with negative signs: x² - 3x - 4. The product must be -4 and the sum must be -3.
+
+The pair -4 and 1 works, because (-4) × 1 = -4 and -4 + 1 = -3. So x² - 3x - 4 = (x - 4)(x + 1).
 
 Hints about signs (from the sign rules in Chapter 1):
 
@@ -141,9 +191,13 @@ Example: solve x² + 6x - 7 = 0.
 4. There are two numbers whose square is 16, namely 4 and -4. So x + 3 = 4 or x + 3 = -4.
 5. Then x = 1 or x = -7.
 
-Step 4 is important. In Chapter 4, √16 = 4 means the positive square root. But (-4)² is also 16. So when you solve y² = 16, the answer is y = 4 or y = -4. The two are often written together with the symbol **±** (read "plus or minus"): y = ±4.
+Step 4 is important. In Chapter 4, √16 = 4 means the positive square root. But (-4)² is also 16. So when you solve y² = 16, the answer is y = 4 or y = -4.
 
-This method also works when the roots are not integers. Example: x² - 4x - 1 = 0. Move the constant: x² - 4x = 1. Half of -4 is -2, and its square is 4. Add 4 to both sides: (x - 2)² = 5. So x - 2 = ±√5, which gives x = 2 + √5 or x = 2 - √5.
+The two are often written together with the symbol **±** (read "plus or minus"): y = ±4.
+
+This method also works when the roots are not integers. Example: x² - 4x - 1 = 0. Move the constant: x² - 4x = 1. Half of -4 is -2, and its square is 4.
+
+Add 4 to both sides: (x - 2)² = 5. So x - 2 = ±√5, which gives x = 2 + √5 or x = 2 - √5.
 
 Note: this method is easiest when a = 1. If a is not 1, first divide every term by a.
 
@@ -166,7 +220,9 @@ x &= \frac{2}{4} = \frac{1}{2} \quad \text{or} \quad x = \frac{-8}{4} = -2
 \end{aligned}
 ```
 
-The quadratic formula always works, even when factoring is hard. Example: x² - 4x - 1 = 0, with a = 1, b = -4, c = -1. Then b² - 4ac = 16 + 4 = 20, and √20 = 2√5 (simplifying radicals, Chapter 4). So x = (4 ± 2√5)/2 = 2 ± √5. This is the same result as with completing the square.
+The quadratic formula always works, even when factoring is hard.
+
+Example: x² - 4x - 1 = 0, with a = 1, b = -4, c = -1. Then b² - 4ac = 16 + 4 = 20, and √20 = 2√5 (simplifying radicals, Chapter 4). So x = (4 ± 2√5)/2 = 2 ± √5. This is the same result as with completing the square.
 
 ### The discriminant: how many roots there are
 
@@ -176,7 +232,9 @@ The part under the square root sign in the quadratic formula is called the **dis
 D = b^2 - 4ac
 ```
 
-Before we discuss what it means, we need one more term. The **real numbers** are all the numbers that have a place on the number line: integers, fractions, and irrational numbers such as √2. The square of a real number is never negative. As a result, the square root of a negative number is not a real number.
+Before we discuss what it means, we need one more term. The **real numbers** are all the numbers that have a place on the number line: integers, fractions, and irrational numbers such as √2.
+
+The square of a real number is never negative. As a result, the square root of a negative number is not a real number.
 
 The sign of D determines how many real roots there are:
 
@@ -186,7 +244,11 @@ The sign of D determines how many real roots there are:
 | D = 0 | one root (called a **repeated root**) | x² - 6x + 9 = 0: D = 36 - 36 = 0, the root is 3 |
 | D < 0 | no real roots | x² + x + 1 = 0: D = 1 - 4 = -3 |
 
-Why does D = 0 give only one root? Because √0 = 0, the plus and the minus give the same result. Indeed, x² - 6x + 9 = (x - 3)², and only x = 3 makes it zero. It is as if the root appears twice with the same value, which is why it is called repeated. When D < 0, we would have to take the square root of a negative number, and no real number is the result.
+Why does D = 0 give only one root? Because √0 = 0, the plus and the minus give the same result.
+
+Indeed, x² - 6x + 9 = (x - 3)², and only x = 3 makes it zero. It is as if the root appears twice with the same value, which is why it is called repeated.
+
+When D < 0, we would have to take the square root of a negative number, and no real number is the result.
 
 ### Choosing a method
 
@@ -198,7 +260,9 @@ If you suspect that there are no roots, calculate D first.
 
 ### Quadratic inequalities
 
-A **quadratic inequality** is an inequality that contains a quadratic expression, for example x² - 4 > 0. The method from Chapter 6 cannot be used directly. For instance, taking the square root of both sides would lose part of the answer. Instead, we use a number line and test points.
+A **quadratic inequality** is an inequality that contains a quadratic expression, for example x² - 4 > 0. The method from Chapter 6 cannot be used directly.
+
+For instance, taking the square root of both sides would lose part of the answer. Instead, we use a number line and test points.
 
 The idea is this. The value of x² - 4 can only change sign (from positive to negative, or the other way around) at a point where it is zero. So the roots of the equation x² - 4 = 0 divide the number line into several regions. Within one region, the sign is always the same.
 
@@ -218,11 +282,15 @@ Example: x² - 4 > 0. The roots of x² - 4 = 0 are x = -2 and x = 2. There are t
 | -2 < x < 2 | 0 | 0 - 4 = -4 | no |
 | x > 2 | 3 | 9 - 4 = 5 | yes |
 
-The answer is x < -2 or x > 2. In the interval notation of Chapter 6, this is written (-∞, -2) ∪ (2, ∞). Remember, ∞ is read "infinity" and means without limit. The symbol ∪ is read "union" and means "or". On the number line, the answer has two pieces: all numbers to the left of -2 and all numbers to the right of 2, with open circles at -2 and 2.
+The answer is x < -2 or x > 2. In the interval notation of Chapter 6, this is written (-∞, -2) ∪ (2, ∞).
+
+Remember, ∞ is read "infinity" and means without limit. The symbol ∪ is read "union" and means "or".
+
+On the number line, the answer has two pieces: all numbers to the left of -2 and all numbers to the right of 2, with open circles at -2 and 2.
 
 If the problem is x² - 4 ≥ 0, the roots are included. The answer is x ≤ -2 or x ≥ 2, that is, (-∞, -2] ∪ [2, ∞).
 
-![The graph of y = x² - 4. Its value is positive to the left of -2 and to the right of 2, and negative in between. Graphs of quadratic functions are covered fully in Chapter 10.](images/ch07-quadratic-inequality.png)
+![Figure 7.1](images/ch07-quadratic-inequality.png)
 
 *Figure 7.1. The graph of y = x² - 4. Its value is positive to the left of -2 and to the right of 2, and negative in between. Graphs of quadratic functions are covered fully in Chapter 10.*
 
@@ -235,7 +303,9 @@ Remember, the area of a rectangle equals length × width. Example: a garden is 3
 3. Factor. Two numbers with product -40 and sum 3 are 8 and -5. So (x + 8)(x - 5) = 0.
 4. The roots are x = -8 or x = 5.
 
-A width cannot be negative, so x = -8 is thrown out. The width is 5 m and the length is 8 m. Check: 5 × 8 = 40. The lesson: a quadratic equation can give a root that makes no sense in the situation. Always check which root to use.
+A width cannot be negative, so x = -8 is thrown out. The width is 5 m and the length is 8 m.
+
+Check: 5 × 8 = 40. The lesson: a quadratic equation can give a root that makes no sense in the situation. Always check which root to use.
 
 ## Worked examples
 
@@ -288,7 +358,9 @@ Solve x² - 5x + 6 < 0.
 
 4. The sign is "<", so the roots 2 and 3 are not included.
 
-Answer: 2 < x < 3, or (2, 3) in interval notation. On the number line, the answer is the segment between 2 and 3, with open circles at both ends. A quick check: x = 3 gives the value 0, and 0 is not less than 0, so x = 3 is indeed not included.
+Answer: 2 < x < 3, or (2, 3) in interval notation. On the number line, the answer is the segment between 2 and 3, with open circles at both ends.
+
+A quick check: x = 3 gives the value 0, and 0 is not less than 0, so x = 3 is indeed not included.
 
 ### Example 4: A word problem about a garden
 
@@ -312,6 +384,13 @@ Solve x² + x - 12 = 0.
 3. The roots: x = \_\_\_ or x = \_\_\_.
 4. Check one of the roots by substitution: \_\_\_.
 
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+The pair is 4 and -3. (x + 4)(x - 3) = 0. The roots are x = -4 or x = 3. Check x = 3: 9 + 3 - 12 = 0 (or x = -4: 16 - 4 - 12 = 0).
+
+</details>
+
 ### Example B: The quadratic formula
 
 Solve x² - 2x - 2 = 0, and write the roots in simplest radical form.
@@ -321,14 +400,52 @@ Solve x² - 2x - 2 = 0, and write the roots in simplest radical form.
 3. Simplify the radical: √12 = \_\_\_.
 4. x = (2 ± \_\_\_)/2 = \_\_\_ ± \_\_\_.
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+b = -2 and c = -2. D = (-2)² - 4(1)(-2) = 4 + 8 = 12. √12 = 2√3. x = (2 ± 2√3)/2 = 1 ± √3.
+
+</details>
+
 ## Common mistakes
 
-- **Using the zero product property when the right side is not zero.** Wrong: (x - 1)(x - 2) = 6, so x - 1 = 6 or x - 2 = 6. The property only holds for a product that equals 0, while a product of 6 can come from many pairs. Correct: first expand to x² - 3x + 2 = 6, then x² - 3x - 4 = 0, (x - 4)(x + 1) = 0, so x = 4 or x = -1.
-- **Dividing both sides by x.** Wrong: x² = 5x, divide by x, so x = 5. If x = 0, we are dividing by zero, and the root x = 0 is lost. Correct: x² - 5x = 0, x(x - 5) = 0, so x = 0 or x = 5.
-- **Thinking that (x + 3)² = x² + 9.** This forgets the two multiplications in the middle. Correct: (x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. Check with x = 1: (1 + 3)² = 16, while 1² + 9 = 10.
-- **Taking only the positive root.** Wrong: x² = 16, so x = 4 only. But (-4)² is also 16. Correct: x = 4 or x = -4.
-- **Sign errors in the quadratic formula.** For x² - 5x + 6 = 0, the value of b is -5. Wrong: -b = -5, or b² = -25. Correct: -b = 5 and b² = (-5)² = 25 (Chapter 4: the square of a negative number is positive). Also, the whole numerator is divided by 2a, not just the square root part.
-- **Solving a quadratic inequality as if it were linear.** Wrong: x² < 9, so x < 3. But x = -5 satisfies x < 3, and (-5)² = 25 is not less than 9. Correct: the roots of x² - 9 = 0 are -3 and 3, and the test points give -3 < x < 3.
+**Using the zero product property when the right side is not zero.**
+
+❌ **Wrong:** (x - 1)(x - 2) = 6, so x - 1 = 6 or x - 2 = 6. The property only holds for a product that equals 0, while a product of 6 can come from many pairs.
+
+✅ **Correct:** first expand to x² - 3x + 2 = 6, then x² - 3x - 4 = 0, (x - 4)(x + 1) = 0, so x = 4 or x = -1.
+
+**Dividing both sides by x.**
+
+❌ **Wrong:** x² = 5x, divide by x, so x = 5. If x = 0, we are dividing by zero, and the root x = 0 is lost.
+
+✅ **Correct:** x² - 5x = 0, x(x - 5) = 0, so x = 0 or x = 5.
+
+**Thinking that (x + 3)² = x² + 9.**
+
+This forgets the two multiplications in the middle.
+
+✅ **Correct:** (x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. Check with x = 1: (1 + 3)² = 16, while 1² + 9 = 10.
+
+**Taking only the positive root.**
+
+❌ **Wrong:** x² = 16, so x = 4 only. But (-4)² is also 16.
+
+✅ **Correct:** x = 4 or x = -4.
+
+**Sign errors in the quadratic formula.**
+
+For x² - 5x + 6 = 0, the value of b is -5.
+
+❌ **Wrong:** -b = -5, or b² = -25.
+
+✅ **Correct:** -b = 5 and b² = (-5)² = 25 (Chapter 4: the square of a negative number is positive). Also, the whole numerator is divided by 2a, not just the square root part.
+
+**Solving a quadratic inequality as if it were linear.**
+
+❌ **Wrong:** x² < 9, so x < 3. But x = -5 satisfies x < 3, and (-5)² = 25 is not less than 9.
+
+✅ **Correct:** the roots of x² - 9 = 0 are -3 and 3, and the test points give -3 < x < 3.
 
 ## Recall check
 
@@ -343,75 +460,155 @@ Close this chapter. Write your answers to the following questions on paper witho
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Expand (x + 4)(x + 5).
 
+<details>
+<summary>Answer 1</summary>
+
+x² + 9x + 20. The four multiplications give x² + 5x + 4x + 20, then 5x + 4x = 9x.
+
+</details>
+
 **2.** Factor x² - 49.
+
+<details>
+<summary>Answer 2</summary>
+
+(x + 7)(x - 7). This is a difference of two squares: x² - 7².
+
+</details>
 
 **3.** Factor x² + 8x + 15.
 
+<details>
+<summary>Answer 3</summary>
+
+(x + 3)(x + 5). Two numbers with product 15 and sum 8 are 3 and 5.
+
+</details>
+
 **4.** Solve (x - 6)(x + 2) = 0.
+
+<details>
+<summary>Answer 4</summary>
+
+x = 6 or x = -2. Zero product property: x - 6 = 0 or x + 2 = 0.
+
+</details>
 
 ### Medium
 
 **5.** Solve x² - x - 20 = 0 by factoring.
 
+<details>
+<summary>Answer 5</summary>
+
+x = 5 or x = -4. The numbers with product -20 and sum -1 are -5 and 4, so (x - 5)(x + 4) = 0.
+
+</details>
+
 **6.** Factor 2x² + 7x + 3.
+
+<details>
+<summary>Answer 6</summary>
+
+(2x + 1)(x + 3). a × c = 6, and the numbers 6 and 1 add up to 7. So 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3).
+
+</details>
 
 **7.** Solve x² + 4x - 5 = 0 by completing the square.
 
-**8.** Calculate the discriminant, then determine the number of real roots of each equation: (a) x² - 4x + 4 = 0, (b) x² + 2x + 5 = 0, (c) 2x² - 3x - 1 = 0.
+<details>
+<summary>Answer 7</summary>
+
+x = 1 or x = -5. Rewrite as x² + 4x = 5, then add (4/2)² = 4: (x + 2)² = 9. So x + 2 = ±3.
+
+</details>
+
+**8.** Calculate the discriminant, then determine the number of real roots of each equation:
+
+(a) x² - 4x + 4 = 0,  
+(b) x² + 2x + 5 = 0,  
+(c) 2x² - 3x - 1 = 0.
+
+<details>
+<summary>Answer 8</summary>
+
+(a) D = 16 - 16 = 0, one repeated root (x = 2).  
+(b) D = 4 - 20 = -16, no real roots.  
+(c) D = 9 + 8 = 17, two different real roots.
+
+</details>
 
 ### Challenging
 
 **9.** Solve 2x² - 4x - 3 = 0 with the quadratic formula. Write the roots in simplest radical form, then round them to two decimal places.
 
+<details>
+<summary>Answer 9</summary>
+
+x = (2 + √10)/2 ≈ 2.58 or x = (2 - √10)/2 ≈ -0.58. D = 16 + 24 = 40 and √40 = 2√10, so x = (4 ± 2√10)/4 = (2 ± √10)/2.
+
+With √10 ≈ 3.1623: (2 + 3.1623)/2 ≈ 2.58 and (2 - 3.1623)/2 ≈ -0.58.
+
+</details>
+
 **10.** Solve x² - 2x - 8 ≤ 0. Write the answer in interval notation.
+
+<details>
+<summary>Answer 10</summary>
+
+-2 ≤ x ≤ 4, that is, [-2, 4]. Factor: (x - 4)(x + 2), so the roots are -2 and 4.
+
+Testing x = 0 gives -8 ≤ 0 (works); testing x = -3 and x = 5 gives 7 (does not work). The ≤ sign means both endpoints are included.
+
+</details>
 
 **11.** Solve x² + 3x > 10.
 
+<details>
+<summary>Answer 11</summary>
+
+x < -5 or x > 2, that is, (-∞, -5) ∪ (2, ∞).
+
+First move everything to one side: x² + 3x - 10 > 0, then (x + 5)(x - 2) > 0. Testing x = 0 gives -10 (does not work); testing x = -6 and x = 3 gives 8 (works).
+
+</details>
+
 **12.** A room in a boarding house is rectangular. It is 2 m longer than it is wide, and its area is 24 m². Find the length and width of the room.
+
+<details>
+<summary>Answer 12</summary>
+
+The width is 4 m and the length is 6 m. x(x + 2) = 24, so x² + 2x - 24 = 0 and (x + 6)(x - 4) = 0.
+
+The root x = -6 is thrown out because a width is not negative. Check: 4 × 6 = 24.
+
+</details>
 
 ### Mixed review
 
 **13.** (Chapter 6) Solve |x - 3| < 4, then write the answer in interval notation.
 
+<details>
+<summary>Answer 13</summary>
+
+-1 < x < 7, that is, (-1, 7). |x - 3| < 4 means -4 < x - 3 < 4. Add 3 to all the parts.
+
+</details>
+
 **14.** (Chapter 4) Simplify √50 - √8.
 
-## Answer key
+<details>
+<summary>Answer 14</summary>
 
-**1.** x² + 9x + 20. The four multiplications give x² + 5x + 4x + 20, then 5x + 4x = 9x.
+3√2. √50 = √(25 × 2) = 5√2 and √8 = √(4 × 2) = 2√2. So 5√2 - 2√2 = 3√2.
 
-**2.** (x + 7)(x - 7). This is a difference of two squares: x² - 7².
-
-**3.** (x + 3)(x + 5). Two numbers with product 15 and sum 8 are 3 and 5.
-
-**4.** x = 6 or x = -2. Zero product property: x - 6 = 0 or x + 2 = 0.
-
-**5.** x = 5 or x = -4. The numbers with product -20 and sum -1 are -5 and 4, so (x - 5)(x + 4) = 0.
-
-**6.** (2x + 1)(x + 3). a × c = 6, and the numbers 6 and 1 add up to 7. So 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3).
-
-**7.** x = 1 or x = -5. Rewrite as x² + 4x = 5, then add (4/2)² = 4: (x + 2)² = 9. So x + 2 = ±3.
-
-**8.** (a) D = 16 - 16 = 0, one repeated root (x = 2). (b) D = 4 - 20 = -16, no real roots. (c) D = 9 + 8 = 17, two different real roots.
-
-**9.** x = (2 + √10)/2 ≈ 2.58 or x = (2 - √10)/2 ≈ -0.58. D = 16 + 24 = 40 and √40 = 2√10, so x = (4 ± 2√10)/4 = (2 ± √10)/2. With √10 ≈ 3.1623: (2 + 3.1623)/2 ≈ 2.58 and (2 - 3.1623)/2 ≈ -0.58.
-
-**10.** -2 ≤ x ≤ 4, that is, [-2, 4]. Factor: (x - 4)(x + 2), so the roots are -2 and 4. Testing x = 0 gives -8 ≤ 0 (works); testing x = -3 and x = 5 gives 7 (does not work). The ≤ sign means both endpoints are included.
-
-**11.** x < -5 or x > 2, that is, (-∞, -5) ∪ (2, ∞). First move everything to one side: x² + 3x - 10 > 0, then (x + 5)(x - 2) > 0. Testing x = 0 gives -10 (does not work); testing x = -6 and x = 3 gives 8 (works).
-
-**12.** The width is 4 m and the length is 6 m. x(x + 2) = 24, so x² + 2x - 24 = 0 and (x + 6)(x - 4) = 0. The root x = -6 is thrown out because a width is not negative. Check: 4 × 6 = 24.
-
-**13.** -1 < x < 7, that is, (-1, 7). |x - 3| < 4 means -4 < x - 3 < 4. Add 3 to all the parts.
-
-**14.** 3√2. √50 = √(25 × 2) = 5√2 and √8 = √(4 × 2) = 2√2. So 5√2 - 2√2 = 3√2.
-
-**Blanks in Example A.** The pair is 4 and -3. (x + 4)(x - 3) = 0. The roots are x = -4 or x = 3. Check x = 3: 9 + 3 - 12 = 0 (or x = -4: 16 - 4 - 12 = 0).
-
-**Blanks in Example B.** b = -2 and c = -2. D = (-2)² - 4(1)(-2) = 4 + 8 = 12. √12 = 2√3. x = (2 ± 2√3)/2 = 1 ± √3.
+</details>
 
 ## Further reading
 
@@ -425,4 +622,4 @@ For extra practice, look up the same topic on [Khan Academy](https://www.khanaca
 
 ---
 
-[← Chapter 6](06-linear-inequalities-and-absolute-value.md) | [All chapters](README.md) | [Chapter 8 →](08-systems-of-linear-equations.md)
+[← Chapter 6](06-linear-inequalities-and-absolute-value.md) · [All chapters](README.md) · [Chapter 8 →](08-systems-of-linear-equations.md)

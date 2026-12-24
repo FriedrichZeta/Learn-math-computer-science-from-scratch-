@@ -1,5 +1,9 @@
 # 05. Systems languages: C, C++, and Rust
 
+[← All lists](README.md) · [Home](../README.md)
+
+**Jump to:** [Suggested order](#suggested-order) · [Beginner](#beginner) · [Intermediate](#intermediate) · [Advanced](#advanced)
+
 Languages that sit close to the machine. You need C in Stage 2 to prepare for CS:APP in Stage 3. C++ is optional in Stage 3, and Rust is an extra choice if systems interest you.
 
 ## Suggested order

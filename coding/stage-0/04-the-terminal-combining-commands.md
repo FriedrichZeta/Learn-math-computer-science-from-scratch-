@@ -1,14 +1,66 @@
 # Chapter 4. The terminal: combining commands
 
-After this chapter, you will be able to send a command's input and output to and from files, and then join several small commands with pipes into one powerful tool. You will be able to search, cut, sort, and count the contents of text files such as a small shop's sales data, use shell variables, and write your first shell script.
+[← Chapter 3](03-the-terminal-managing-files-and-folders.md) · [All chapters](README.md) · [Chapter 5 →](05-your-first-python-program.md)
 
-**Prerequisites:** Chapters 1 to 3, especially paths, `cd`, `ls`, `echo`, `cat`, `head`, `tail`, and redirection with `>` and `>>`.
+> [!NOTE]
+> After this chapter, you will be able to send a command's input and output to and from files, and then join several small commands with pipes into one powerful tool.
+>
+> You will be able to search, cut, sort, and count the contents of text files such as a small shop's sales data, use shell variables, and write your first shell script.
+>
+> **Prerequisites:** Chapters 1 to 3, especially paths, `cd`, `ls`, `echo`, `cat`, `head`, `tail`, and redirection with `>` and `>>`.
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Three streams: input, output, and errors](#three-streams-input-output-and-errors)
+  - [Redirection: `>`, `>>`, `2>`, and `<`](#redirection---2-and-)
+  - [Sample data: a shop's sales in CSV](#sample-data-a-shops-sales-in-csv)
+  - [Counting with `wc`](#counting-with-wc)
+  - [Finding lines with `grep`](#finding-lines-with-grep)
+  - [Cutting out columns with `cut`](#cutting-out-columns-with-cut)
+  - [Pipes: output becomes input](#pipes-output-becomes-input)
+  - [Sorting with `sort`](#sorting-with-sort)
+  - [Removing repeats with `uniq`](#removing-repeats-with-uniq)
+  - [Putting it all together: the best-selling item](#putting-it-all-together-the-best-selling-item)
+  - [Finding files with `find`](#finding-files-with-find)
+  - [Shell variables and environment variables](#shell-variables-and-environment-variables)
+  - [Why commands can be found](#why-commands-can-be-found)
+  - [Exit codes: success or failure](#exit-codes-success-or-failure)
+  - [Your first shell script](#your-first-shell-script)
+- [Worked examples](#worked-examples)
+  - [Example 1: A summary of tea sales](#example-1-a-summary-of-tea-sales)
+  - [Example 2: The largest transactions](#example-2-the-largest-transactions)
+  - [Example 3: The most frequent word](#example-3-the-most-frequent-word)
+  - [Example 4: A sales report script](#example-4-a-sales-report-script)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-Each terminal command is usually good at only one thing. `sort` sorts, `wc` counts, `grep` searches. The power of the terminal appears when these small commands are connected: the output of one becomes the input of the next. With a single line, you can answer a question like "which item was bought most often this month?" without writing a program.
+Each terminal command is usually good at only one thing. `sort` sorts, `wc` counts, `grep` searches. The power of the terminal appears when these small commands are connected: the output of one becomes the input of the next.
 
-Programmers work this way every day to check error logs, search for code across hundreds of files, or take a quick look at some data. In machine learning, the first step before training a model is getting to know the data: how many rows it has, which columns there are, which values appear often. The commands in this chapter are the fastest way to peek at data like that. Shell scripts are also the beginning of automation: work that you repeat every day only has to be written once.
+With a single line, you can answer a question like "which item was bought most often this month?" without writing a program.
+
+Programmers work this way every day to check error logs, search for code across hundreds of files, or take a quick look at some data.
+
+In machine learning, the first step before training a model is getting to know the data: how many rows it has, which columns there are, which values appear often.
+
+The commands in this chapter are the fastest way to peek at data like that. Shell scripts are also the beginning of automation: work that you repeat every day only has to be written once.
 
 ## Core concepts
 
@@ -20,7 +72,7 @@ Every program that runs in the terminal has three channels for data, called **st
 - **Standard output** (stdout): where the program writes its results. Usually the screen.
 - **Standard error** (stderr): where the program writes error messages and warnings. Usually the screen as well.
 
-![Every program has one input stream and two output streams; without redirection, all three are connected to the keyboard and the screen.](images/ch04-three-streams.png)
+![Figure 4.1](images/ch04-three-streams.png)
 
 *Figure 4.1. Every program has one input stream and two output streams; without redirection, all three are connected to the keyboard and the screen.*
 
@@ -58,7 +110,9 @@ $ cat errors.txt
 ls: cannot access 'missing.txt': No such file or directory
 ```
 
-This time the screen stays empty, because each stream is diverted to its own file. Sometimes you want to throw error messages away completely. For that there is a special file, `/dev/null`, a kind of black hole: anything written to it vanishes at once. For example, `ls greet.txt missing.txt 2> /dev/null` shows only `greet.txt`.
+This time the screen stays empty, because each stream is diverted to its own file. Sometimes you want to throw error messages away completely.
+
+For that there is a special file, `/dev/null`, a kind of black hole: anything written to it vanishes at once. For example, `ls greet.txt missing.txt 2> /dev/null` shows only `greet.txt`.
 
 The opposite direction is `<`, which takes stdin from a file instead of from the keyboard. The command `wc` (from *word count*) with the option `-l` (*lines*) counts lines. Compare two ways of giving it data:
 
@@ -109,7 +163,9 @@ $ wc -l sales.csv
 13 sales.csv
 ```
 
-This file has 13 lines: one header and 12 transactions. To `wc`, a "word" is a piece of text separated by spaces or newlines. Because these CSV lines contain no spaces, each line counts as one word. On a Mac, the numbers printed by `wc` have extra spaces in front, but the values are the same.
+This file has 13 lines: one header and 12 transactions. To `wc`, a "word" is a piece of text separated by spaces or newlines.
+
+Because these CSV lines contain no spaces, each line counts as one word. On a Mac, the numbers printed by `wc` have extra spaces in front, but the values are the same.
 
 ### Finding lines with `grep`
 
@@ -175,7 +231,9 @@ Several column numbers are separated by commas, as in `1,4`. But look at the `|`
 
 ### Pipes: output becomes input
 
-The `|` sign is called a **pipe**. A pipe connects the stdout of the command on its left to the stdin of the command on its right. In `cut -d , -f 1,4 sales.csv | head -n 3`, the result of `cut` does not appear on the screen. It flows into `head`, and only the first three lines are printed in the end.
+The `|` sign is called a **pipe**. A pipe connects the stdout of the command on its left to the stdin of the command on its right.
+
+In `cut -d , -f 1,4 sales.csv | head -n 3`, the result of `cut` does not appear on the screen. It flows into `head`, and only the first three lines are printed in the end.
 
 Pipes save you from needing temporary files. Without a pipe, you would have to write `cut ... > temp.txt`, then `head -n 3 temp.txt`, and then delete `temp.txt`.
 
@@ -223,7 +281,9 @@ Without `-n`, `12000` is considered smaller than `4000`, because the first chara
 
 ### Removing repeats with `uniq`
 
-The command `uniq` removes identical lines that are **next to each other**, so that only one is left. With the option `-c` (*count*), `uniq` also prints how many times the line appeared. The key words are "next to each other": `uniq` only compares a line with the line right above it. That is why the data is almost always sorted with `sort` first.
+The command `uniq` removes identical lines that are **next to each other**, so that only one is left. With the option `-c` (*count*), `uniq` also prints how many times the line appeared.
+
+The key words are "next to each other": `uniq` only compares a line with the line right above it. That is why the data is almost always sorted with `sort` first.
 
 ### Putting it all together: the best-selling item
 
@@ -255,9 +315,11 @@ $ tail -n +2 sales.csv | cut -d , -f 2 | sort | uniq -c | sort -nr
       1 noodles
 ```
 
-Read the last pipeline from left to right. Drop the header, take the item column, sort it so that identical names sit together, count each group, then sort the counts from largest to smallest. The answer: coffee, with 5 transactions. On a Mac, the number of spaces in front of the counts from `uniq -c` is slightly different.
+Read the last pipeline from left to right. Drop the header, take the item column, sort it so that identical names sit together, count each group, then sort the counts from largest to smallest.
 
-![Data flows through the pipe from one command to the next, and each command changes it a little.](images/ch04-pipe.png)
+The answer: coffee, with 5 transactions. On a Mac, the number of spaces in front of the counts from `uniq -c` is slightly different.
+
+![Figure 4.2](images/ch04-pipe.png)
 
 *Figure 4.2. Data flows through the pipe from one command to the next, and each command changes it a little.*
 
@@ -277,7 +339,11 @@ $ grep -r noodles archive
 archive/november/month-end.csv:2026-11-30,noodles,2,24000
 ```
 
-The quotes around `"*.csv"` are important. Without them, the shell may expand the wildcard first, when it is `find` that should do it. We add `| sort` because `find` prints its results in the order they are stored on disk, which can differ from one computer to another. Notice the result of `grep -r` too: each line starts with the name of the file where the pattern was found.
+The quotes around `"*.csv"` are important. Without them, the shell may expand the wildcard first, when it is `find` that should do it.
+
+We add `| sort` because `find` prints its results in the order they are stored on disk, which can differ from one computer to another.
+
+Notice the result of `grep -r` too: each line starts with the name of the file where the pattern was found.
 
 ### Shell variables and environment variables
 
@@ -296,7 +362,9 @@ $ wc -l "$datafile"
 
 Notice the difference between the quotes. Inside double quotes, `$name` is replaced by its value. Inside single quotes, every character is left as it is. Make a habit of writing `"$datafile"` with double quotes, so that a value containing spaces is still read as one argument.
 
-Variables that you create like this live only in that terminal window and disappear when the terminal is closed. There are also **environment variables**, which the shell passes on to every program it runs. Some are available from the moment the terminal opens, and their names are written in capital letters:
+Variables that you create like this live only in that terminal window and disappear when the terminal is closed.
+
+There are also **environment variables**, which the shell passes on to every program it runs. Some are available from the moment the terminal opens, and their names are written in capital letters:
 
 ```console
 $ echo $HOME
@@ -305,7 +373,9 @@ $ echo $PATH
 ...:/usr/bin:/bin
 ```
 
-`$HOME` is your home folder, which is also used by `cd` without an argument and by `~`. `$PATH` holds a list of folders separated by colons. Its contents differ on every computer, so here we replaced the first part with `...`. You can turn a variable of your own into an environment variable with `export`, for example `export CITY="Bandung"`.
+`$HOME` is your home folder, which is also used by `cd` without an argument and by `~`. `$PATH` holds a list of folders separated by colons. Its contents differ on every computer, so here we replaced the first part with `...`.
+
+You can turn a variable of your own into an environment variable with `export`, for example `export CITY="Bandung"`.
 
 ### Why commands can be found
 
@@ -322,7 +392,9 @@ The same message appears when a program is installed but its folder is not liste
 
 ### Exit codes: success or failure
 
-Every command that finishes leaves behind a number called the **exit code**. The number 0 means success, and any other number means there was a problem. The special variable `$?` holds the exit code of the command that has **just** finished. The `;` sign separates two commands on one line, so `echo $?` runs right after the first command.
+Every command that finishes leaves behind a number called the **exit code**. The number 0 means success, and any other number means there was a problem.
+
+The special variable `$?` holds the exit code of the command that has **just** finished. The `;` sign separates two commands on one line, so `echo $?` runs right after the first command.
 
 ```console
 $ ls greet.txt; echo $?
@@ -335,7 +407,9 @@ $ grep milk-tea sales.csv; echo $?
 1
 ```
 
-`grep` gives code 1 when it finds nothing. The number for a failure can differ between commands and between systems (on a Mac, a failed `ls` gives 1), but 0 always means success. Exit codes can be used to make decisions. The `&&` sign runs the second command only if the first one succeeds:
+`grep` gives code 1 when it finds nothing. The number for a failure can differ between commands and between systems (on a Mac, a failed `ls` gives 1), but 0 always means success.
+
+Exit codes can be used to make decisions. The `&&` sign runs the second command only if the first one succeeds:
 
 ```console
 $ grep -c noodles sales.csv && echo "Noodles have been sold."
@@ -360,7 +434,9 @@ echo "Current folder:"
 pwd
 ```
 
-The first line, `#!/bin/bash`, is called the **shebang**. It tells the operating system that this file must be run with the program `/bin/bash`. The second line is a **comment**: the shell ignores all text after `#`, and its purpose is to explain the code to humans. The other lines run in order from top to bottom, exactly as if you had typed them yourself.
+The first line, `#!/bin/bash`, is called the **shebang**. It tells the operating system that this file must be run with the program `/bin/bash`.
+
+The second line is a **comment**: the shell ignores all text after `#`, and its purpose is to explain the code to humans. The other lines run in order from top to bottom, exactly as if you had typed them yourself.
 
 The first way to run it is to hand the file to `bash`:
 
@@ -425,7 +501,9 @@ Tea transactions:
 
 **Explanation.** Pipes and redirection can be used together. In the second line, the final output of `wc` is appended to the file instead of going to the screen.
 
-**Check.** Count by hand from the result of `grep tea sales.csv` above: there are indeed four lines. Be careful, `grep -c tea` also counts other items whose names contain "tea", such as "milk tea". That does not happen with this data, but always look at the matching lines before you trust the count.
+**Check.** Count by hand from the result of `grep tea sales.csv` above: there are indeed four lines.
+
+Be careful, `grep -c tea` also counts other items whose names contain "tea", such as "milk tea". That does not happen with this data, but always look at the matching lines before you trust the count.
 
 ### Example 2: The largest transactions
 
@@ -442,7 +520,9 @@ $ grep ,20000 sales.csv
 2026-12-04,coffee,4,20000
 ```
 
-**Explanation.** Without `-n`, `sort` would treat `4000` as larger than `20000`, as you saw in the section on `sort`. In `grep`, we write `,20000` with a comma in front. The comma makes sure that `20000` is at the start of a column, so that a number like `120000` does not match as well.
+**Explanation.** Without `-n`, `sort` would treat `4000` as larger than `20000`, as you saw in the section on `sort`. In `grep`, we write `,20000` with a comma in front.
+
+The comma makes sure that `20000` is at the start of a column, so that a number like `120000` does not match as well.
 
 **Check.** There are two transactions worth 12000 (noodles and tea), but only one is shown because we limited the output to three lines. If you want equal values to appear as a single line, insert `uniq` after `sort -nr`.
 
@@ -450,7 +530,9 @@ $ grep ,20000 sales.csv
 
 **Problem.** The shop collected five customer reviews in the file `reviews.txt`. Which word do customers use most often?
 
-**Plan.** `sort` and `uniq` work line by line, so we need one word per line. The command `tr` (from *translate*) replaces every occurrence of one character with another character. We replace every space with a newline, written `"\n"`. `tr` only reads from stdin, so we feed it the file with `<`.
+**Plan.** `sort` and `uniq` work line by line, so we need one word per line. The command `tr` (from *translate*) replaces every occurrence of one character with another character.
+
+We replace every space with a newline, written `"\n"`. `tr` only reads from stdin, so we feed it the file with `<`.
 
 ```console
 $ cat reviews.txt
@@ -475,7 +557,9 @@ $ tr " " "\n" < reviews.txt | sort | uniq -c | sort -nr | head -n 3
 
 **Explanation.** The third step proves that `tr` really does break the sentences into one word per line. The last step is the same pattern as for the best-selling item: sort, count, sort the counts, take the top.
 
-**Check.** There are 20 words according to `wc -w`. Try replacing `head -n 3` with `wc -l`: the result is the number of different words. Edge case: if the reviews contain capital letters or punctuation, `Tasty` and `tasty,` are counted as different words. Real data usually has to be cleaned first.
+**Check.** There are 20 words according to `wc -w`. Try replacing `head -n 3` with `wc -l`: the result is the number of different words.
+
+Edge case: if the reviews contain capital letters or punctuation, `Tasty` and `tasty,` are counted as different words. Real data usually has to be cleaned first.
 
 ### Example 4: A sales report script
 
@@ -514,11 +598,13 @@ Report from file sales.csv
 
 **Explanation.** All of the script's output is stdout, so it can be redirected to a file like that of any other command. The variable `datafile` is used three times. If tomorrow's data is called `sales-january.csv`, you only have to change one line.
 
-**Check.** Compare the script's result with the pipeline results in the earlier sections: they are the same. For an edge case, create a CSV file that contains only the header line, change the variable `datafile`, and run the script again. It should report 0 transactions and an empty list of items.
+**Check.** Compare the script's result with the pipeline results in the earlier sections: they are the same.
+
+For an edge case, create a CSV file that contains only the header line, change the variable `datafile`, and run the script again. It should report 0 transactions and an empty list of items.
 
 ## Partially worked examples
 
-Fill in each `___`, run the commands in the `shop` folder, then compare with the Answer key.
+Fill in each `___`, run the commands in the `shop` folder, then open the answer below the example.
 
 ### Example A
 
@@ -534,6 +620,24 @@ tea
 $ ___ -l items.txt
 4 items.txt
 ```
+
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `2`; `sort`; `>`; `wc`.
+
+```console
+$ tail -n +2 sales.csv | cut -d , -f 2 | sort | uniq > items.txt
+$ cat items.txt
+coffee
+fritters
+noodles
+tea
+$ wc -l items.txt
+4 items.txt
+```
+
+</details>
 
 ### Example B
 
@@ -558,19 +662,58 @@ Count:
 2
 ```
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `$folder`; `"*.csv"`; `wc -l`.
+
+```bash
+#!/bin/bash
+folder="archive"
+echo "CSV files in $folder:"
+find "$folder" -name "*.csv" | sort
+echo "Count:"
+find "$folder" -name "*.csv" | wc -l
+```
+
+```console
+$ bash check-archive.sh
+CSV files in archive:
+archive/december/month-start.csv
+archive/november/month-end.csv
+Count:
+2
+```
+
+</details>
+
 ## Common mistakes
 
-- **Sorting numbers without `-n`.** `sort prices.txt` puts `12000` above `4000`, because `sort` compares characters like a dictionary. For numbers, always use `sort -n`, or `sort -nr` for largest to smallest.
+**Sorting numbers without `-n`.**
 
-- **Using `uniq` without `sort`.** `cut -d , -f 2 sales.csv | uniq -c` prints `1 coffee`, `1 tea`, and so on, because identical names are not next to each other. `uniq` only compares neighboring lines. The correct form: `... | sort | uniq -c`.
+`sort prices.txt` puts `12000` above `4000`, because `sort` compares characters like a dictionary. For numbers, always use `sort -n`, or `sort -nr` for largest to smallest.
 
-- **Spaces around `=` in a variable.** `name = "Alex"` gives `bash: name: command not found`. With the spaces, the shell thinks `name` is a command with two arguments, `=` and `Alex`. The correct form: `name="Alex"`, without spaces.
+**Using `uniq` without `sort`.**
 
-- **Forgetting the quotes around a `find` pattern.** If the current folder contains one CSV file, the shell turns `find . -name *.csv` into `find . -name sales.csv`. The result is only files with exactly that name. If there are two CSV files, you get an error that starts with `find: paths must precede expression`. The correct form: `find . -name "*.csv"`.
+`cut -d , -f 2 sales.csv | uniq -c` prints `1 coffee`, `1 tea`, and so on, because identical names are not next to each other. `uniq` only compares neighboring lines. The correct form: `... | sort | uniq -c`.
 
-- **Running a script without `./` or without permission.** Typing just `hello.sh` gives `bash: hello.sh: command not found`, because the current folder is not in `$PATH`. Typing `./hello.sh` before `chmod +x` gives `bash: ./hello.sh: Permission denied`. Run `chmod +x hello.sh` first, or use `bash hello.sh`.
+**Spaces around `=` in a variable.**
 
-- **Redirecting output to the file that is being read.** Suppose you want to sort a file in place:
+`name = "Alex"` gives `bash: name: command not found`. With the spaces, the shell thinks `name` is a command with two arguments, `=` and `Alex`. The correct form: `name="Alex"`, without spaces.
+
+**Forgetting the quotes around a `find` pattern.**
+
+If the current folder contains one CSV file, the shell turns `find . -name *.csv` into `find . -name sales.csv`. The result is only files with exactly that name.
+
+If there are two CSV files, you get an error that starts with `find: paths must precede expression`. The correct form: `find . -name "*.csv"`.
+
+**Running a script without `./` or without permission.**
+
+Typing just `hello.sh` gives `bash: hello.sh: command not found`, because the current folder is not in `$PATH`. Typing `./hello.sh` before `chmod +x` gives `bash: ./hello.sh: Permission denied`. Run `chmod +x hello.sh` first, or use `bash hello.sh`.
+
+**Redirecting output to the file that is being read.**
+
+Suppose you want to sort a file in place:
 
 ```console
 $ sort prices.txt > prices.txt
@@ -594,80 +737,53 @@ Write your answers without looking, and only then check them against the section
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Explain in your own words what happens to stdout and stderr when you run `ls greet.txt missing.txt > result.txt`. Which one goes into the file and which one appears on the screen?
 
+<details>
+<summary>Answer 1</summary>
+
+Stdout (the list of files that exist, which is `greet.txt`) goes into `result.txt`. Stderr (the message `ls: cannot access 'missing.txt': No such file or directory`) still appears on the screen, because `>` only redirects stdout.
+
+</details>
+
 **2.** Without running it, predict the output of `echo "coffee tea milk coffee" | wc -w`.
 
-**3.** The file `guests.txt` contains fifteen names, one per line. Write a command that counts the names, and write down the output you expect.
+<details>
+<summary>Answer 2</summary>
 
-**4.** Write a command that shows all the lines of `sales.csv` that contain the word `fritters`, together with their line numbers.
-
-### Medium
-
-**5.** Write one pipeline that shows each date in `sales.csv` only once, without the header line. The expected output is four dates, 2026-12-01 to 2026-12-04.
-
-**6.** The file `grades.txt` contains four lines: `75`, `100`, `9`, and `80`. Predict the output of `sort grades.txt` and `sort -n grades.txt`.
-
-**7.** Find and fix the mistake. Someone wants to take the item column from `sales.csv` and types `cut -f 2 sales.csv`, but what gets printed is every whole line, unchanged. Why?
-
-**8.** Write one command that runs `ls sales.csv missing.csv` without showing anything on the screen. The list of files must go into `result.txt`, and the error message into `errors.txt`.
-
-### Challenging
-
-**9.** The shop owner wants to know how many coffee transactions took place on 2026-12-04. Write one pipeline that answers with a single number. Hint: `grep` can be used twice in one pipeline. The answer is 2.
-
-**10.** The file `poem.txt` contains three lines: `sweet mango sweet guava`, `mango picked from the garden`, and `buy mango at a market`. Write a pipeline that shows the two most frequent words together with their counts. The expected output:
-
-```text
-      3 mango
-      2 sweet
-```
-
-**11.** Write a script `summarize.sh` that stores the file name `reviews.txt` in a variable, then prints `File: reviews.txt`, the number of lines, and the number of words. When you run it with `bash summarize.sh`, the output is:
-
-```text
-File: reviews.txt
-Lines:
-5
-Words:
-20
-```
-
-**12.** Find the bugs. The script `count.sh` below should print the number of lines in `sales.csv`, but it fails with two error messages: `count.sh: line 2: datafile: command not found` and `wc: datafile: No such file or directory`. Explain both mistakes and write a correct version.
-
-```bash
-#!/bin/bash
-datafile = "sales.csv"
-wc -l datafile
-```
-
-### Mixed review
-
-**13.** (Chapter 3) Write the commands that make a backup of the folder `shop` called `shop-backup`, and then rename `summary.txt` inside `shop` to `summary-old.txt`. Assume you are in your home folder.
-
-**14.** (Chapter 2) In the command `ls -l /home/alex/shop`, which part is the command name, which is the option, and which is the argument? What changes if you remove the option `-l`?
-
-## Answer key
-
-**1.** Stdout (the list of files that exist, which is `greet.txt`) goes into `result.txt`. Stderr (the message `ls: cannot access 'missing.txt': No such file or directory`) still appears on the screen, because `>` only redirects stdout.
-
-**2.** `4`. The text contains four pieces separated by spaces, and `wc -w` reads stdin from the pipe.
+`4`. The text contains four pieces separated by spaces, and `wc -w` reads stdin from the pipe.
 
 ```console
 $ echo "coffee tea milk coffee" | wc -w
 4
 ```
 
-**3.** `wc -l guests.txt`, with the output `15 guests.txt`. Another way, `wc -l < guests.txt`, prints only `15`.
+</details>
+
+**3.** The file `guests.txt` contains fifteen names, one per line. Write a command that counts the names, and write down the output you expect.
+
+<details>
+<summary>Answer 3</summary>
+
+`wc -l guests.txt`, with the output `15 guests.txt`. Another way, `wc -l < guests.txt`, prints only `15`.
 
 ```console
 $ wc -l guests.txt
 15 guests.txt
 ```
 
-**4.** `grep -n fritters sales.csv`.
+</details>
+
+**4.** Write a command that shows all the lines of `sales.csv` that contain the word `fritters`, together with their line numbers.
+
+<details>
+<summary>Answer 4</summary>
+
+`grep -n fritters sales.csv`.
 
 ```console
 $ grep -n fritters sales.csv
@@ -675,7 +791,16 @@ $ grep -n fritters sales.csv
 10:2026-12-03,fritters,10,10000
 ```
 
-**5.** Take column 1 without the header, then remove the repeats.
+</details>
+
+### Medium
+
+**5.** Write one pipeline that shows each date in `sales.csv` only once, without the header line. The expected output is four dates, 2026-12-01 to 2026-12-04.
+
+<details>
+<summary>Answer 5</summary>
+
+Take column 1 without the header, then remove the repeats.
 
 ```console
 $ tail -n +2 sales.csv | cut -d , -f 1 | sort | uniq
@@ -687,7 +812,14 @@ $ tail -n +2 sales.csv | cut -d , -f 1 | sort | uniq
 
 Because this data is already arranged by date, you could actually skip `sort`. Writing it anyway is a safe habit.
 
-**6.** `sort` gives `100`, `75`, `80`, `9`. `sort -n` gives `9`, `75`, `80`, `100`.
+</details>
+
+**6.** The file `grades.txt` contains four lines: `75`, `100`, `9`, and `80`. Predict the output of `sort grades.txt` and `sort -n grades.txt`.
+
+<details>
+<summary>Answer 6</summary>
+
+`sort` gives `100`, `75`, `80`, `9`. `sort -n` gives `9`, `75`, `80`, `100`.
 
 ```console
 $ sort grades.txt
@@ -704,9 +836,23 @@ $ sort -n grades.txt
 
 Without `-n`, the lines are compared character by character: `1` is smaller than `7`, `8`, and `9`.
 
-**7.** Without `-d`, `cut` assumes that the column separator is the tab character. Because the CSV lines contain no tabs, each line is treated as one whole column and printed as it is. The correct form: `cut -d , -f 2 sales.csv`.
+</details>
 
-**8.** `ls sales.csv missing.csv > result.txt 2> errors.txt`.
+**7.** Find and fix the mistake. Someone wants to take the item column from `sales.csv` and types `cut -f 2 sales.csv`, but what gets printed is every whole line, unchanged. Why?
+
+<details>
+<summary>Answer 7</summary>
+
+Without `-d`, `cut` assumes that the column separator is the tab character. Because the CSV lines contain no tabs, each line is treated as one whole column and printed as it is. The correct form: `cut -d , -f 2 sales.csv`.
+
+</details>
+
+**8.** Write one command that runs `ls sales.csv missing.csv` without showing anything on the screen. The list of files must go into `result.txt`, and the error message into `errors.txt`.
+
+<details>
+<summary>Answer 8</summary>
+
+`ls sales.csv missing.csv > result.txt 2> errors.txt`.
 
 ```console
 $ ls sales.csv missing.csv > result.txt 2> errors.txt
@@ -716,7 +862,16 @@ $ cat errors.txt
 ls: cannot access 'missing.csv': No such file or directory
 ```
 
-**9.** Filter by date, then filter by coffee, then count.
+</details>
+
+### Challenging
+
+**9.** The shop owner wants to know how many coffee transactions took place on 2026-12-04. Write one pipeline that answers with a single number. Hint: `grep` can be used twice in one pipeline. The answer is 2.
+
+<details>
+<summary>Answer 9</summary>
+
+Filter by date, then filter by coffee, then count.
 
 ```console
 $ grep 2026-12-04 sales.csv | grep -c coffee
@@ -725,7 +880,19 @@ $ grep 2026-12-04 sales.csv | grep -c coffee
 
 Another correct way: `grep 2026-12-04 sales.csv | grep coffee | wc -l`.
 
-**10.** Split into words with `tr`, then use the usual counting pattern.
+</details>
+
+**10.** The file `poem.txt` contains three lines: `sweet mango sweet guava`, `mango picked from the garden`, and `buy mango at a market`. Write a pipeline that shows the two most frequent words together with their counts. The expected output:
+
+```text
+      3 mango
+      2 sweet
+```
+
+<details>
+<summary>Answer 10</summary>
+
+Split into words with `tr`, then use the usual counting pattern.
 
 ```console
 $ tr " " "\n" < poem.txt | sort | uniq -c | sort -nr | head -n 2
@@ -735,7 +902,22 @@ $ tr " " "\n" < poem.txt | sort | uniq -c | sort -nr | head -n 2
 
 Check by counting yourself: `mango` is in all three lines, and `sweet` appears twice in the first line. The other words appear only once.
 
-**11.** One possible answer:
+</details>
+
+**11.** Write a script `summarize.sh` that stores the file name `reviews.txt` in a variable, then prints `File: reviews.txt`, the number of lines, and the number of words. When you run it with `bash summarize.sh`, the output is:
+
+```text
+File: reviews.txt
+Lines:
+5
+Words:
+20
+```
+
+<details>
+<summary>Answer 11</summary>
+
+One possible answer:
 
 ```bash
 #!/bin/bash
@@ -758,7 +940,20 @@ Words:
 
 We use the `<` redirection so that `wc` prints only the number, without the file name.
 
-**12.** There are two mistakes. Line 2 has spaces around `=`, so the shell thinks `datafile` is a command. Line 3 is missing the `$` sign, so `wc` looks for a file that is literally named `datafile`.
+</details>
+
+**12.** Find the bugs. The script `count.sh` below should print the number of lines in `sales.csv`, but it fails with two error messages: `count.sh: line 2: datafile: command not found` and `wc: datafile: No such file or directory`. Explain both mistakes and write a correct version.
+
+```bash
+#!/bin/bash
+datafile = "sales.csv"
+wc -l datafile
+```
+
+<details>
+<summary>Answer 12</summary>
+
+There are two mistakes. Line 2 has spaces around `=`, so the shell thinks `datafile` is a command. Line 3 is missing the `$` sign, so `wc` looks for a file that is literally named `datafile`.
 
 ```bash
 #!/bin/bash
@@ -771,7 +966,16 @@ $ bash count.sh
 13 sales.csv
 ```
 
-**13.** `cp -r` for the folder, `mv` for the renaming.
+</details>
+
+### Mixed review
+
+**13.** (Chapter 3) Write the commands that make a backup of the folder `shop` called `shop-backup`, and then rename `summary.txt` inside `shop` to `summary-old.txt`. Assume you are in your home folder.
+
+<details>
+<summary>Answer 13</summary>
+
+`cp -r` for the folder, `mv` for the renaming.
 
 ```console
 $ cp -r shop shop-backup
@@ -784,40 +988,16 @@ sales.csv  summary.txt
 
 The backup keeps the old name, because it was made before the `mv`.
 
-**14.** `ls` is the command name, `-l` is the option, and `/home/alex/shop` is the argument, the folder you want to look at. Without `-l`, `ls` shows only the names of the files, without permissions, owner, size, and date.
+</details>
 
-**Blanks in Example A.** In order: `2`; `sort`; `>`; `wc`.
+**14.** (Chapter 2) In the command `ls -l /home/alex/shop`, which part is the command name, which is the option, and which is the argument? What changes if you remove the option `-l`?
 
-```console
-$ tail -n +2 sales.csv | cut -d , -f 2 | sort | uniq > items.txt
-$ cat items.txt
-coffee
-fritters
-noodles
-tea
-$ wc -l items.txt
-4 items.txt
-```
+<details>
+<summary>Answer 14</summary>
 
-**Blanks in Example B.** In order: `$folder`; `"*.csv"`; `wc -l`.
+`ls` is the command name, `-l` is the option, and `/home/alex/shop` is the argument, the folder you want to look at. Without `-l`, `ls` shows only the names of the files, without permissions, owner, size, and date.
 
-```bash
-#!/bin/bash
-folder="archive"
-echo "CSV files in $folder:"
-find "$folder" -name "*.csv" | sort
-echo "Count:"
-find "$folder" -name "*.csv" | wc -l
-```
-
-```console
-$ bash check-archive.sh
-CSV files in archive:
-archive/december/month-start.csv
-archive/november/month-end.csv
-Count:
-2
-```
+</details>
 
 ## Further reading
 
@@ -827,4 +1007,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 3](03-the-terminal-managing-files-and-folders.md) | [All chapters](README.md) | [Chapter 5 →](05-your-first-python-program.md)
+[← Chapter 3](03-the-terminal-managing-files-and-folders.md) · [All chapters](README.md) · [Chapter 5 →](05-your-first-python-program.md)

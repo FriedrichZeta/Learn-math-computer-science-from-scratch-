@@ -1,5 +1,9 @@
 # 10. Machine learning engineering
 
+[← All lists](README.md) · [Home](../README.md)
+
+**Jump to:** [Suggested order](#suggested-order) · [Beginner](#beginner) · [Intermediate](#intermediate) · [Advanced](#advanced) · [Notes](#notes)
+
 The programming side of machine learning, in line with the master's degree direction of the learning roadmap. Some of the resources here need math (they are marked), and that math is covered separately in the math track.
 
 ## Suggested order

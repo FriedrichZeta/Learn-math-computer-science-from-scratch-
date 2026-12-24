@@ -1,14 +1,58 @@
 # Chapter 2. Fractions and decimals
 
-After this chapter, you will understand what fractions mean and be able to simplify, compare, add, subtract, multiply, and divide them. You will also be able to move between fractions and decimals, calculate with decimals, and round results to a given number of decimal places.
+[← Chapter 1](01-numbers-and-arithmetic.md) · [All chapters](README.md) · [Chapter 3 →](03-percentages-and-ratios.md)
 
-**Prerequisites:** Chapter 1 (especially factors, the GCD, the LCM, and division with a remainder).
+> [!NOTE]
+> After this chapter, you will understand what fractions mean and be able to simplify, compare, add, subtract, multiply, and divide them. You will also be able to move between fractions and decimals, calculate with decimals, and round results to a given number of decimal places.
+>
+> **Prerequisites:** Chapter 1 (especially factors, the GCD, the LCM, and division with a remainder).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [What a fraction means](#what-a-fraction-means)
+  - [Equivalent fractions](#equivalent-fractions)
+  - [Simplifying fractions with the GCD](#simplifying-fractions-with-the-gcd)
+  - [Ordinary fractions and mixed numbers](#ordinary-fractions-and-mixed-numbers)
+  - [Comparing fractions](#comparing-fractions)
+  - [Adding and subtracting fractions](#adding-and-subtracting-fractions)
+  - [Multiplying fractions](#multiplying-fractions)
+  - [Dividing fractions](#dividing-fractions)
+  - [Decimals and place value](#decimals-and-place-value)
+  - [Converting decimals to fractions and back](#converting-decimals-to-fractions-and-back)
+  - [Repeating decimals (a quick look)](#repeating-decimals-a-quick-look)
+  - [Calculating with decimals](#calculating-with-decimals)
+  - [Rounding](#rounding)
+- [Worked examples](#worked-examples)
+  - [Example 1: Adding 1/2 + 1/3](#example-1-adding-12--13)
+  - [Example 2: Subtracting with a mixed number, 2 1/4 - 5/6](#example-2-subtracting-with-a-mixed-number-2-14---56)
+  - [Example 3: Dividing fractions, 2/3 ÷ 4/9](#example-3-dividing-fractions-23--49)
+  - [Example 4: Shopping at the market with decimals](#example-4-shopping-at-the-market-with-decimals)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A: Compute 5/6 - 3/8](#example-a-compute-56---38)
+  - [Example B: Convert 5/8 to a decimal, then round to one decimal place](#example-b-convert-58-to-a-decimal-then-round-to-one-decimal-place)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
 Fractions and decimals are everywhere: half a kilo of sugar, three quarters of an hour, the price of gas per liter, or an average score of 7.5. Without them, you could only calculate with whole objects. Yet everyday life is full of "part of something".
 
-In programming and machine learning, almost all the numbers you process are decimals. Examples are a probability of 0.8, a tuning number inside a model such as 0.031, or an error rate of 0.25. This chapter is also the direct foundation for percentages in Chapter 3. So it is not just an elementary school lesson, but a tool you will keep using.
+In programming and machine learning, almost all the numbers you process are decimals.
+
+Examples are a probability of 0.8, a tuning number inside a model such as 0.031, or an error rate of 0.25. This chapter is also the direct foundation for percentages in Chapter 3. So it is not just an elementary school lesson, but a tool you will keep using.
 
 ## Core concepts
 
@@ -16,11 +60,12 @@ In programming and machine learning, almost all the numbers you process are deci
 
 Imagine a pancake cut into 4 equal parts. You take 3 pieces. The part you took is 3/4 (read "three quarters" or "three fourths") of the pancake.
 
-![A pancake cut into 4 equal parts. The three pieces taken are 3/4.](images/ch02-pancake.png)
+![Figure 2.1](images/ch02-pancake.png)
 
 *Figure 2.1. A pancake cut into 4 equal parts. The three pieces taken are 3/4.*
 
 A fraction has two parts:
+
 - **Numerator** (the number above the fraction bar): how many parts are taken. In 3/4, the numerator is 3.
 - **Denominator** (the number below the fraction bar): how many equal parts the object is cut into. In 3/4, the denominator is 4.
 
@@ -33,6 +78,7 @@ In a formula block, a fraction is written stacked, like this:
 A fraction also means division: 3/4 is the same as 3 ÷ 4. That is why the denominator may not be 0. Remember from Chapter 1 that division by 0 is undefined.
 
 A few small facts to know:
+
 - Every integer can be written as a fraction with denominator 1. Example: 5 = 5/1. This is why integers are rational numbers (Chapter 1).
 - Fractions have a place on the number line too. For instance, 1/2 lies exactly halfway between 0 and 1.
 - There are negative fractions, for example -1/2, which lies halfway between -1 and 0.
@@ -81,6 +127,7 @@ To go from a mixed number to an ordinary fraction: multiply the whole part by th
 ### Comparing fractions
 
 There are three situations.
+
 - **Same denominator**: compare the numerators. Example: 3/7 < 5/7, because 3 pieces are fewer than 5 pieces of the same size.
 - **Same numerator**: a larger denominator means smaller pieces. Example: 1/8 < 1/3. A pancake cut into 8 has smaller pieces than one cut into 3.
 - **Both different**: first give them the same denominator, using the LCM.
@@ -122,7 +169,9 @@ Multiplying fractions is actually the easiest: numerator times numerator, denomi
 \frac{2}{3} \times \frac{4}{5} = \frac{2 \times 4}{3 \times 5} = \frac{8}{15}
 ```
 
-Multiplying fractions means taking "a part of a part". Example: 1/2 × 1/3 means half of a third of a pancake, which is 1/6. That is why the word "of" in a word problem usually means multiply. Example: 3/4 of 20 people is 3/4 × 20/1 = 60/4 = 15 people (remember, 20 = 20/1).
+Multiplying fractions means taking "a part of a part". Example: 1/2 × 1/3 means half of a third of a pancake, which is 1/6. That is why the word "of" in a word problem usually means multiply.
+
+Example: 3/4 of 20 people is 3/4 × 20/1 = 60/4 = 15 people (remember, 20 = 20/1).
 
 To keep the numbers from growing, you may simplify before you multiply. You may divide any numerator together with any denominator by the same factor.
 
@@ -130,7 +179,9 @@ Example: 4/9 × 3/8. Divide both 4 and 8 by 4, which gives 1 and 2. Divide both 
 
 ### Dividing fractions
 
-First, we need one term. You get the **reciprocal** of a fraction by swapping its numerator and denominator. The reciprocal of 3/4 is 4/3. The reciprocal of 5 (that is, 5/1) is 1/5. The number 0 has no reciprocal, because 0/1 flipped becomes 1/0, and the denominator may not be 0. So dividing by 0 is still undefined.
+First, we need one term. You get the **reciprocal** of a fraction by swapping its numerator and denominator. The reciprocal of 3/4 is 4/3. The reciprocal of 5 (that is, 5/1) is 1/5.
+
+The number 0 has no reciprocal, because 0/1 flipped becomes 1/0, and the denominator may not be 0. So dividing by 0 is still undefined.
 
 A fraction times its reciprocal always gives 1, for example 3/4 × 4/3 = 12/12 = 1.
 
@@ -157,7 +208,9 @@ The whole part and the part after it are separated by a **decimal point**. The f
 
 So 4.375 = 4 + 3/10 + 7/100 + 5/1000. The digits after the point are called **decimal digits**, and the spots they fill are called **decimal places**. The number 4.375 has three decimal places.
 
-A note on punctuation. In ordinary writing, a comma separates the thousands, for example Rp1,250,000 (Rp is the Indonesian rupiah). Python uses the decimal point just as we do, so 4.375 is written `4.375`. But it uses no thousands separator: one thousand two hundred fifty is written `1250`, not `1,250`. And `1.250` means one point two five, not one thousand two hundred fifty.
+A note on punctuation. In ordinary writing, a comma separates the thousands, for example Rp1,250,000 (Rp is the Indonesian rupiah).
+
+Python uses the decimal point just as we do, so 4.375 is written `4.375`. But it uses no thousands separator: one thousand two hundred fifty is written `1250`, not `1,250`. And `1.250` means one point two five, not one thousand two hundred fifty.
 
 Comparing decimals: first give them the same number of decimal places by adding zeros at the end. Adding zeros at the far right, after the decimal digits, does not change the value, because 0.5 = 5/10 = 50/100 = 0.50.
 
@@ -166,6 +219,7 @@ Example: compare 0.5 and 0.45. Write 0.5 as 0.50. Because 50 > 45, we have 0.5 >
 ### Converting decimals to fractions and back
 
 From a decimal to a fraction: read the place value of the last decimal digit, then simplify.
+
 - 0.6 = 6/10 = 3/5. The last digit is in the tenths place, so the denominator is 10.
 - 0.75 = 75/100 = 3/4. The last digit is in the hundredths place.
 - 2.5 = 25/10 = 5/2 = 2 1/2.
@@ -173,6 +227,7 @@ From a decimal to a fraction: read the place value of the last decimal digit, th
 From a fraction to a decimal there are two ways. The first way: change the denominator to 10, 100, or 1000. Example: 3/4 = 75/100 = 0.75.
 
 The second way always works: divide the numerator by the denominator, digit by digit, using division with a remainder from Chapter 1. Take 3/8, which is 3 ÷ 8:
+
 1. 3 ÷ 8 = 0 remainder 3. Write 0, then the decimal point.
 2. Attach a zero to the remainder: 30 ÷ 8 = 3 remainder 6. First decimal digit: 3.
 3. Attach a zero to the remainder: 60 ÷ 8 = 7 remainder 4. Second decimal digit: 7.
@@ -193,14 +248,19 @@ All repeating decimals are still rational numbers. Irrational numbers such as π
 ### Calculating with decimals
 
 **Adding and subtracting**: write the numbers one above the other with the decimal points lined up. Fill empty places with zeros.
+
 - 3.75 + 12.4: write 12.4 as 12.40. The result is 16.15.
 - 5 - 1.26: write 5 as 5.00. The result is 3.74.
 
 **Multiplying**: multiply as if they were whole numbers, ignoring the decimal points at first. Then count the total decimal places of the two numbers. The result has that many decimal places.
+
 - 0.3 × 0.2: compute 3 × 2 = 6. Total decimal places: 1 + 1 = 2. The result is 0.06.
 - 2.5 × 1.2: compute 25 × 12 = 300. Total decimal places: 2. The result is 3.00 = 3.
 
-**Dividing**: move the decimal point of the divisor to the right until it is an integer. Move the decimal point of the dividend the same number of steps, adding zeros if you run out of digits. This is the same as multiplying both by 10 or 100, just as with equivalent fractions.
+**Dividing**: move the decimal point of the divisor to the right until it is an integer.
+
+Move the decimal point of the dividend the same number of steps, adding zeros if you run out of digits. This is the same as multiplying both by 10 or 100, just as with equivalent fractions.
+
 - 4.2 ÷ 0.6: move one step, giving 42 ÷ 6 = 7.
 - 1.5 ÷ 0.25: move two steps. The number 1.5 becomes 150 (with one zero added), so 150 ÷ 25 = 6.
 
@@ -216,6 +276,7 @@ Results such as 0.333... or 3.14159... are often too long. We **round** them to 
 4. Drop all the digits after that.
 
 Examples:
+
 - 3.14159 rounded to two decimal places: the third digit is 1, less than 5. The result is 3.14.
 - 7.4862 rounded to two decimal places: the third digit is 6. The result is 7.49.
 - 2/3 = 0.666... rounded to two decimal places: the result is 0.67.
@@ -239,7 +300,7 @@ Many people answer 2/5, adding top to top and bottom to bottom. Let us check: 2/
 
 Answer: 5/6. Check by subtracting: 5/6 - 1/3 = 5/6 - 2/6 = 3/6 = 1/2. It matches.
 
-![You can add a half and a third only after both are cut into sixths: 3/6 + 2/6 = 5/6.](images/ch02-adding-fractions.png)
+![Figure 2.2](images/ch02-adding-fractions.png)
 
 *Figure 2.2. You can add a half and a third only after both are cut into sixths: 3/6 + 2/6 = 5/6.*
 
@@ -280,7 +341,7 @@ Answer: Rp1,500. Check: 48,500 + 1,500 = 50,000. Notice that step 2 is easier wi
 
 ## Partially worked examples
 
-Fill in every \_\_\_ on your own first, and only then check the Answer key section.
+Fill in every \_\_\_ on your own first, and only then open the answer below the example.
 
 ### Example A: Compute 5/6 - 3/8
 
@@ -288,6 +349,13 @@ Fill in every \_\_\_ on your own first, and only then check the Answer key secti
 2. Convert the first fraction: 5/6 = \_\_\_/24 (blank 2). Convert the second fraction: 3/8 = \_\_\_/24 (blank 3).
 3. Subtract the numerators. The result is \_\_\_ (blank 4).
 4. The GCD of the numerator and denominator of that result is \_\_\_ (blank 5), so the result is already in simplest form.
+
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+Blank 1: 24. Blank 2: 20 (5/6 = 20/24, multiplying by 4). Blank 3: 9 (3/8 = 9/24, multiplying by 3). Blank 4: 11/24. Blank 5: 1.
+
+</details>
 
 ### Example B: Convert 5/8 to a decimal, then round to one decimal place
 
@@ -297,14 +365,50 @@ Fill in every \_\_\_ on your own first, and only then check the Answer key secti
 4. 40 ÷ 8 = 5 remainder 0. Done. So 5/8 = \_\_\_ (blank 3).
 5. Round to one decimal place. The second decimal digit is less than 5, so the result is \_\_\_ (blank 4).
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+Blank 1: 2. Blank 2: 2. Blank 3: 0.625. Blank 4: 0.6.
+
+</details>
+
 ## Common mistakes
 
-- **Adding numerator to numerator and denominator to denominator.** Wrong: 1/2 + 1/3 = 2/5. Halves and thirds are different sizes, so you cannot add them directly yet. Correct: get a common denominator with the LCM, 3/6 + 2/6 = 5/6.
-- **Assuming that a decimal with "more digits" must be larger.** Wrong: 0.45 > 0.5 because 45 > 5. Correct: give them the same number of decimal places first, 0.50 > 0.45. So 0.5 is larger.
-- **Putting the decimal point in the wrong place when multiplying decimals.** Wrong: 0.3 × 0.2 = 0.6. There are two decimal places in total, so the result must have two decimal places. Correct: 0.3 × 0.2 = 0.06. This makes sense, because 0.3 × 0.2 means three tenths of 0.2, so the result must be smaller than 0.2.
-- **Flipping the wrong fraction when dividing.** Wrong: 2/3 ÷ 4/5 = 3/2 × 4/5. You flip only the divisor, which is the second fraction. Correct: 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6.
-- **Canceling numbers that are being added.** Wrong: simplifying (2 + 3)/(2 + 5) to 3/5 by crossing out both 2s. You may cancel only factors that are multiplied, not numbers that are added. Correct: calculate first, (2 + 3)/(2 + 5) = 5/7.
-- **Rounding in stages from the back.** Wrong: to round 12.349 to one decimal place, first round it to 12.35, then to 12.4. Rounding looks only at the one digit after the places you keep, which is 4. Correct: 12.349 rounded to one decimal place is 12.3.
+**Adding numerator to numerator and denominator to denominator.**
+
+❌ **Wrong:** 1/2 + 1/3 = 2/5. Halves and thirds are different sizes, so you cannot add them directly yet.
+
+✅ **Correct:** get a common denominator with the LCM, 3/6 + 2/6 = 5/6.
+
+**Assuming that a decimal with "more digits" must be larger.**
+
+❌ **Wrong:** 0.45 > 0.5 because 45 > 5.
+
+✅ **Correct:** give them the same number of decimal places first, 0.50 > 0.45. So 0.5 is larger.
+
+**Putting the decimal point in the wrong place when multiplying decimals.**
+
+❌ **Wrong:** 0.3 × 0.2 = 0.6. There are two decimal places in total, so the result must have two decimal places.
+
+✅ **Correct:** 0.3 × 0.2 = 0.06. This makes sense, because 0.3 × 0.2 means three tenths of 0.2, so the result must be smaller than 0.2.
+
+**Flipping the wrong fraction when dividing.**
+
+❌ **Wrong:** 2/3 ÷ 4/5 = 3/2 × 4/5. You flip only the divisor, which is the second fraction.
+
+✅ **Correct:** 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6.
+
+**Canceling numbers that are being added.**
+
+❌ **Wrong:** simplifying (2 + 3)/(2 + 5) to 3/5 by crossing out both 2s. You may cancel only factors that are multiplied, not numbers that are added.
+
+✅ **Correct:** calculate first, (2 + 3)/(2 + 5) = 5/7.
+
+**Rounding in stages from the back.**
+
+❌ **Wrong:** to round 12.349 to one decimal place, first round it to 12.35, then to 12.4. Rounding looks only at the one digit after the places you keep, which is 4.
+
+✅ **Correct:** 12.349 rounded to one decimal place is 12.3.
 
 ## Recall check
 
@@ -319,75 +423,150 @@ Write your answers without looking back up. When you are done, check them by rer
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Simplify 24/36 to simplest form.
 
-**2.** (a) Convert 17/5 to a mixed number. (b) Convert 3 2/7 to an ordinary fraction.
+<details>
+<summary>Answer 1</summary>
 
-**3.** Compute: (a) 2/9 + 5/9, (b) 7/10 - 3/10. Simplify if you can.
+2/3. The GCD of 24 and 36 is 12. Then 24 ÷ 12 = 2 and 36 ÷ 12 = 3.
 
-**4.** (a) Convert 0.35 to a fraction in simplest form. (b) Convert 3/5 to a decimal.
+</details>
+
+**2.** (a) Convert 17/5 to a mixed number.  
+(b) Convert 3 2/7 to an ordinary fraction.
+
+<details>
+<summary>Answer 2</summary>
+
+(a) 3 2/5,  
+(b) 23/7. (a) 17 ÷ 5 = 3 remainder 2. (b) (3 × 7 + 2)/7 = 23/7.
+
+</details>
+
+**3.** Compute:
+
+(a) 2/9 + 5/9,  
+(b) 7/10 - 3/10. Simplify if you can.
+
+<details>
+<summary>Answer 3</summary>
+
+(a) 7/9,
+
+(b) 2/5. (a) Same denominator: 2 + 5 = 7, so 7/9. (b) 7 - 3 = 4, so 4/10, which simplifies with the GCD 2 to 2/5.
+
+</details>
+
+**4.** (a) Convert 0.35 to a fraction in simplest form.  
+(b) Convert 3/5 to a decimal.
+
+<details>
+<summary>Answer 4</summary>
+
+(a) 7/20,  
+(b) 0.6. (a) 0.35 = 35/100, which simplifies with the GCD 5 to 7/20. (b) 3/5 = 6/10 = 0.6.
+
+</details>
 
 ### Medium
 
 **5.** Simplify 3/4 + 1/6.
 
+<details>
+<summary>Answer 5</summary>
+
+11/12. Common denominator 12: 9/12 + 2/12 = 11/12.
+
+</details>
+
 **6.** Compute 2 1/3 - 1 3/4.
+
+<details>
+<summary>Answer 6</summary>
+
+7/12. Convert to ordinary fractions: 7/3 - 7/4. Common denominator 12: 28/12 - 21/12 = 7/12.
+
+</details>
 
 **7.** Compute 5/6 × 9/10, then simplify.
 
+<details>
+<summary>Answer 7</summary>
+
+3/4. The product is 45/60, which simplifies with the GCD 15 to 3/4. Or cancel first: 5 with 10 becomes 1 and 2, then 9 with 6 becomes 3 and 2, so 1/2 × 3/2 = 3/4.
+
+</details>
+
 **8.** Compute 3/5 ÷ 9/10, then simplify.
+
+<details>
+<summary>Answer 8</summary>
+
+2/3. Multiply by the reciprocal: 3/5 × 10/9 = 30/45. The GCD of 30 and 45 is 15, so 2/3.
+
+</details>
 
 ### Challenging
 
 **9.** Order from smallest to largest: 3/4, 0.7, 2/3, 0.72.
 
+<details>
+<summary>Answer 9</summary>
+
+2/3, 0.7, 0.72, 3/4. Convert everything to decimals: 3/4 = 0.75 and 2/3 = 0.666... Then compare using two decimal places: 0.66..., 0.70, 0.72, 0.75.
+
+</details>
+
 **10.** A ribbon is 4 1/2 meters long. It is cut into pieces, each 3/4 of a meter long. How many pieces are there? Work it out twice: once with fractions, once with decimals (4.5 ÷ 0.75).
+
+<details>
+<summary>Answer 10</summary>
+
+6 pieces. With fractions: 9/2 ÷ 3/4 = 9/2 × 4/3 = 36/6 = 6. With decimals: move the decimal point two steps, 4.5 ÷ 0.75 = 450 ÷ 75 = 6.
+
+</details>
 
 **11.** Mr. Budi buys 1.25 kg of meat at Rp120,000 per kg and 3.5 kg of potatoes at Rp16,000 per kg. What is his total? How much change does he get if he pays Rp250,000?
 
+<details>
+<summary>Answer 11</summary>
+
+Total Rp206,000, change Rp44,000. Meat: 1.25 × 120,000 = 150,000. Potatoes: 3.5 × 16,000 = 56,000. The total is 150,000 + 56,000 = 206,000, and 250,000 - 206,000 = 44,000.
+
+</details>
+
 **12.** Three housemates share 10 liters of drinking water equally. How many liters does each person get? Write it as a mixed number, then as a decimal rounded to two decimal places.
+
+<details>
+<summary>Answer 12</summary>
+
+3 1/3 liters, or about 3.33 liters. 10 ÷ 3 = 3 remainder 1, so 10/3 = 3 1/3. As a decimal, 3.333..., the third decimal digit is 3 (less than 5), so it rounds to 3.33.
+
+</details>
 
 ### Mixed review
 
 **13.** (Chapter 1) Compute -8 + 3 × (-4) - (-10).
 
+<details>
+<summary>Answer 13</summary>
+
+-10. Multiply first: 3 × (-4) = -12. Then from the left: -8 + (-12) = -20, and -20 - (-10) = -20 + 10 = -10.
+
+</details>
+
 **14.** (Chapter 1) Find the GCD and LCM of 14 and 21.
 
-## Answer key
+<details>
+<summary>Answer 14</summary>
 
-**1.** 2/3. The GCD of 24 and 36 is 12. Then 24 ÷ 12 = 2 and 36 ÷ 12 = 3.
+GCD = 7, LCM = 42. 14 = 2 × 7 and 21 = 3 × 7. GCD = 7. LCM = 2 × 3 × 7 = 42. Check: 7 × 42 = 294 = 14 × 21.
 
-**2.** (a) 3 2/5, (b) 23/7. (a) 17 ÷ 5 = 3 remainder 2. (b) (3 × 7 + 2)/7 = 23/7.
-
-**3.** (a) 7/9, (b) 2/5. (a) Same denominator: 2 + 5 = 7, so 7/9. (b) 7 - 3 = 4, so 4/10, which simplifies with the GCD 2 to 2/5.
-
-**4.** (a) 7/20, (b) 0.6. (a) 0.35 = 35/100, which simplifies with the GCD 5 to 7/20. (b) 3/5 = 6/10 = 0.6.
-
-**5.** 11/12. Common denominator 12: 9/12 + 2/12 = 11/12.
-
-**6.** 7/12. Convert to ordinary fractions: 7/3 - 7/4. Common denominator 12: 28/12 - 21/12 = 7/12.
-
-**7.** 3/4. The product is 45/60, which simplifies with the GCD 15 to 3/4. Or cancel first: 5 with 10 becomes 1 and 2, then 9 with 6 becomes 3 and 2, so 1/2 × 3/2 = 3/4.
-
-**8.** 2/3. Multiply by the reciprocal: 3/5 × 10/9 = 30/45. The GCD of 30 and 45 is 15, so 2/3.
-
-**9.** 2/3, 0.7, 0.72, 3/4. Convert everything to decimals: 3/4 = 0.75 and 2/3 = 0.666... Then compare using two decimal places: 0.66..., 0.70, 0.72, 0.75.
-
-**10.** 6 pieces. With fractions: 9/2 ÷ 3/4 = 9/2 × 4/3 = 36/6 = 6. With decimals: move the decimal point two steps, 4.5 ÷ 0.75 = 450 ÷ 75 = 6.
-
-**11.** Total Rp206,000, change Rp44,000. Meat: 1.25 × 120,000 = 150,000. Potatoes: 3.5 × 16,000 = 56,000. The total is 150,000 + 56,000 = 206,000, and 250,000 - 206,000 = 44,000.
-
-**12.** 3 1/3 liters, or about 3.33 liters. 10 ÷ 3 = 3 remainder 1, so 10/3 = 3 1/3. As a decimal, 3.333..., the third decimal digit is 3 (less than 5), so it rounds to 3.33.
-
-**13.** -10. Multiply first: 3 × (-4) = -12. Then from the left: -8 + (-12) = -20, and -20 - (-10) = -20 + 10 = -10.
-
-**14.** GCD = 7, LCM = 42. 14 = 2 × 7 and 21 = 3 × 7. GCD = 7. LCM = 2 × 3 × 7 = 42. Check: 7 × 42 = 294 = 14 × 21.
-
-**Blanks in Example A.** Blank 1: 24. Blank 2: 20 (5/6 = 20/24, multiplying by 4). Blank 3: 9 (3/8 = 9/24, multiplying by 3). Blank 4: 11/24. Blank 5: 1.
-
-**Blanks in Example B.** Blank 1: 2. Blank 2: 2. Blank 3: 0.625. Blank 4: 0.6.
+</details>
 
 ## Further reading
 
@@ -401,4 +580,4 @@ For extra practice, look up the same topic on [Khan Academy](https://www.khanaca
 
 ---
 
-[← Chapter 1](01-numbers-and-arithmetic.md) | [All chapters](README.md) | [Chapter 3 →](03-percentages-and-ratios.md)
+[← Chapter 1](01-numbers-and-arithmetic.md) · [All chapters](README.md) · [Chapter 3 →](03-percentages-and-ratios.md)

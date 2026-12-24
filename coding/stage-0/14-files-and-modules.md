@@ -1,12 +1,54 @@
 # Chapter 14. Files and modules
 
-After this chapter, you can read and write text files and CSV files from a Python program, so your data stays saved after the program ends. You can also use built-in modules such as `math`, `random`, and `csv`, and split a program into several files. Finally, you will see how to install third-party packages with `pip`.
+[← Chapter 13](13-errors-exceptions-and-testing.md) · [All chapters](README.md) · [Chapter 15 →](15-git-basics-saving-the-history-of-your-work.md)
 
-**Prerequisites:** Chapters 2 to 4 (folders, paths, and the terminal) and Chapters 5 to 13, especially Chapter 12 (dictionaries) and Chapter 13 (exceptions).
+> [!NOTE]
+> After this chapter, you can read and write text files and CSV files from a Python program, so your data stays saved after the program ends.
+>
+> You can also use built-in modules such as `math`, `random`, and `csv`, and split a program into several files. Finally, you will see how to install third-party packages with `pip`.
+>
+> **Prerequisites:** Chapters 2 to 4 (folders, paths, and the terminal) and Chapters 5 to 13, especially Chapter 12 (dictionaries) and Chapter 13 (exceptions).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Opening and reading a file](#opening-and-reading-a-file)
+  - [Closing files automatically with with](#closing-files-automatically-with-with)
+  - [Reading line by line](#reading-line-by-line)
+  - [Writing and appending](#writing-and-appending)
+  - [Relative paths and FileNotFoundError](#relative-paths-and-filenotfounderror)
+  - [Modules and import](#modules-and-import)
+  - [Reading CSV files with the csv module](#reading-csv-files-with-the-csv-module)
+  - [Making your own module](#making-your-own-module)
+  - [Command-line arguments with sys.argv](#command-line-arguments-with-sysargv)
+  - [Third-party packages, pip, and virtual environments](#third-party-packages-pip-and-virtual-environments)
+- [Worked examples](#worked-examples)
+  - [Example 1: Recording daily expenses](#example-1-recording-daily-expenses)
+  - [Example 2: Summarizing a shop's sales per item](#example-2-summarizing-a-shops-sales-per-item)
+  - [Example 3: A small quiz from a question file](#example-3-a-small-quiz-from-a-question-file)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-Until now, all the data in your programs disappeared as soon as the program ended. Variables live in working memory (RAM), and that memory is given back when the program stops (Chapter 1). If you want your expense notes, to-do list, or student scores to still be there tomorrow, the program must save them to a **file** in storage.
+Until now, all the data in your programs disappeared as soon as the program ended. Variables live in working memory (RAM), and that memory is given back when the program stops (Chapter 1).
+
+If you want your expense notes, to-do list, or student scores to still be there tomorrow, the program must save them to a **file** in storage.
 
 Almost all data work starts with files. In machine learning, training data often comes as CSV files with thousands of rows.
 
@@ -161,7 +203,7 @@ Day 2: learn modules
 Day 3: practice CSV
 ```
 
-![The content of a file before and after it is opened in mode r, w, and a.](images/ch14-file-modes.png)
+![Figure 14.1](images/ch14-file-modes.png)
 
 *Figure 14.1. The content of a file before and after it is opened in mode r, w, and a.*
 
@@ -276,7 +318,9 @@ sqrt(x, /)
 
 ### Reading CSV files with the csv module
 
-**CSV** (*comma-separated values*) is a text file in the form of a table. Each line is one record, and its columns are separated by commas. The first line usually holds the column names and is called the **header**. Create the file `sales.csv` in VS Code with the following content, then check it with `cat`.
+**CSV** (*comma-separated values*) is a text file in the form of a table. Each line is one record, and its columns are separated by commas.
+
+The first line usually holds the column names and is called the **header**. Create the file `sales.csv` in VS Code with the following content, then check it with `cat`.
 
 ```console
 $ cat sales.csv
@@ -374,11 +418,13 @@ When `cashier.py` runs, the line `from rupiah import format_rupiah` looks for th
 
 The name you write after `import` is the file name without `.py`, and it must follow the rules for variable names from Chapter 6. That is why a module file should have a name like `format_money.py`, not `format-money.py`: Python would read the line `import format-money` as a subtraction and give a `SyntaxError`.
 
-Notice that the two `print` lines at the bottom of `rupiah.py` do not print anything when the file is imported. That is the job of `if __name__ == "__main__":`, which you met in Chapter 10. The variable `__name__` is `"__main__"` if the file is run directly, and it is the module name (`"rupiah"`) if the file is imported. So the part under the `if` runs only when you run `python3 rupiah.py`. It is a good place to try out the functions in the file.
+Notice that the two `print` lines at the bottom of `rupiah.py` do not print anything when the file is imported. That is the job of `if __name__ == "__main__":`, which you met in Chapter 10.
+
+The variable `__name__` is `"__main__"` if the file is run directly, and it is the module name (`"rupiah"`) if the file is imported. So the part under the `if` runs only when you run `python3 rupiah.py`. It is a good place to try out the functions in the file.
 
 When you import a module of your own, Python may create a folder `__pycache__` with a translated copy of the module. That folder is created automatically, and you can ignore it.
 
-![A program takes functions from its own modules, the standard library, and third-party packages.](images/ch14-importing-modules.png)
+![Figure 14.2](images/ch14-importing-modules.png)
 
 *Figure 14.2. A program takes functions from its own modules, the standard library, and third-party packages.*
 
@@ -423,7 +469,9 @@ $ source .venv/bin/activate
 (.venv) $ deactivate
 ```
 
-In Git Bash (Windows), the second step becomes `source .venv/Scripts/activate`, and the first step uses `python` or `py`. After activation, the terminal prompt starts with `(.venv)`, and the command `python` points to the Python of that project. You do not need to copy or share the folder `.venv`. Chapter 15 explains how to make Git ignore it.
+In Git Bash (Windows), the second step becomes `source .venv/Scripts/activate`, and the first step uses `python` or `py`. After activation, the terminal prompt starts with `(.venv)`, and the command `python` points to the Python of that project.
+
+You do not need to copy or share the folder `.venv`. Chapter 15 explains how to make Git ignore it.
 
 ## Worked examples
 
@@ -431,7 +479,9 @@ In Git Bash (Windows), the second step becomes `source .venv/Scripts/activate`, 
 
 **Problem.** Write a program that asks for the name of an item and its price, then adds them to the file `expenses.txt`. After that, the program prints the number of records and their total. Old records must not be lost.
 
-**Plan.** Ask for the price until it is a whole number (the pattern from Chapter 13). Add one line `item;price` with the mode `"a"`. We use a semicolon as the separator, because an item name might contain a comma. Then read the whole file again, split each line with `split(";")`, and add up the prices.
+**Plan.** Ask for the price until it is a whole number (the pattern from Chapter 13). Add one line `item;price` with the mode `"a"`.
+
+We use a semicolon as the separator, because an item name might contain a comma. Then read the whole file again, split each line with `split(";")`, and add up the prices.
 
 ```python
 FILE_NAME = "expenses.txt"
@@ -519,7 +569,9 @@ fritters,18000
 tea,18000
 ```
 
-**Explanation.** `sorted(revenue)` sorts the dictionary keys alphabetically, so the order of the output is always the same. `{item:<10}` aligns text to the left in a width of 10 characters, and `{...:>8}` aligns numbers to the right in a width of 8 (Chapter 7). `writerow` turns numbers into text by itself, so we do not need `str()`.
+**Explanation.** `sorted(revenue)` sorts the dictionary keys alphabetically, so the order of the output is always the same.
+
+`{item:<10}` aligns text to the left in a width of 10 characters, and `{...:>8}` aligns numbers to the right in a width of 8 (Chapter 7). `writerow` turns numbers into text by itself, so we do not need `str()`.
 
 **Check.** Compute coffee by hand: 3 × 4,000 + 5 × 4,000 + 2 × 4,000 = 40,000. It matches. Try adding a new sales row to `sales.csv`, then run the program again.
 
@@ -588,7 +640,7 @@ Your score: 2 out of 3
 
 ## Partially worked examples
 
-Fill in every `___`, then compare with the Answer key.
+Fill in every `___`, then open the answer below the example.
 
 ### Example A
 
@@ -606,6 +658,31 @@ print("Words:", word_count)
 ```
 
 If `story.txt` contains three lines, `It was raining.`, `Alex went for coffee.`, and `Everything closed.`, the output is `Lines: 3` and `Words: 9`.
+
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `open`; `r`; `file`; `split`. The complete code:
+
+```python
+line_count = 0
+word_count = 0
+with open("story.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        line_count += 1
+        word_count += len(line.split())
+print("Lines:", line_count)
+print("Words:", word_count)
+```
+
+The output:
+
+```text
+Lines: 3
+Words: 9
+```
+
+</details>
 
 ### Example B
 
@@ -630,6 +707,43 @@ for temperature in [25, 30, 35]:
 ```
 
 When you run `python3 weather.py`, the number `212.0` from the test part of `convert.py` must not be printed.
+
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `__main__`; `from`; `celsius_to_fahrenheit`. Both complete files:
+
+```console
+$ mkdir ~/weather
+$ cd ~/weather
+```
+
+```python
+def celsius_to_fahrenheit(c):
+    return c * 9 / 5 + 32
+
+
+if __name__ == "__main__":
+    print(celsius_to_fahrenheit(100))
+```
+
+```python
+from convert import celsius_to_fahrenheit
+
+for temperature in [25, 30, 35]:
+    print(temperature, "C =", celsius_to_fahrenheit(temperature), "F")
+```
+
+```console
+$ python3 convert.py
+212.0
+$ python3 weather.py
+25 C = 77.0 F
+30 C = 86.0 F
+35 C = 95.0 F
+```
+
+</details>
 
 ## Common mistakes
 
@@ -734,7 +848,9 @@ Traceback (most recent call last):
 AttributeError: module 'random' has no attribute 'randint'
 ```
 
-`AttributeError` means that the name after the dot does not exist in that module. In Python 3.13 and later, the last line has an extra part in parentheses that starts with `(consider renaming '/home/alex/name_test/random.py'`. Python is suggesting that you rename your file. Do not name a file `random.py`, `math.py`, `csv.py`, or after any other built-in module.
+`AttributeError` means that the name after the dot does not exist in that module.
+
+In Python 3.13 and later, the last line has an extra part in parentheses that starts with `(consider renaming '/home/alex/name_test/random.py'`. Python is suggesting that you rename your file. Do not name a file `random.py`, `math.py`, `csv.py`, or after any other built-in module.
 
 ## Recall check
 
@@ -749,9 +865,24 @@ Write your answers without looking, then check them against the chapter above.
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
-**1.** Name the mode you would use for each of these three tasks. (a) Reading a list of names. (b) Creating a new report from scratch every day. (c) Adding one entry to a diary. What happens if you use `"w"` on a file that already has content?
+**1.** Name the mode you would use for each of these three tasks.
+
+(a) Reading a list of names.  
+(b) Creating a new report from scratch every day.  
+(c) Adding one entry to a diary. What happens if you use `"w"` on a file that already has content?
+
+<details>
+<summary>Answer 1</summary>
+
+(a) `"r"`,  
+(b) `"w"`,  
+(c) `"a"`. The mode `"w"` empties a file that already has content before writing, so the old content is lost without warning.
+
+</details>
 
 **2.** The file `numbers.txt` has three lines: `10`, `20`, and `30`. Predict the output of the following program.
 
@@ -763,6 +894,23 @@ print(lines[0] + lines[1])
 print(int(lines[0]) + int(lines[1]))
 ```
 
+<details>
+<summary>Answer 2</summary>
+
+The output:
+
+```text
+3
+10
+20
+
+30
+```
+
+`readlines()` returns a list of three strings, and each of them still ends with `\n`. Adding two strings joins them into `"10\n20\n"`, which is why an empty line appears. `int()` ignores the `\n` and spaces, so the third result is 30.
+
+</details>
+
 **3.** The file `names.txt` has one name per line. Write a program that prints each name in capital letters after its line number, then prints the number of names. For the content `ani`, `budi`, `citra`, the output is:
 
 ```text
@@ -772,7 +920,49 @@ print(int(lines[0]) + int(lines[1]))
 There are 3 names.
 ```
 
+<details>
+<summary>Answer 3</summary>
+
+One correct answer:
+
+```python
+count = 0
+with open("names.txt", encoding="utf-8") as file:
+    for line in file:
+        count += 1
+        print(f"{count}. {line.strip().upper()}")
+print(f"There are {count} names.")
+```
+
+The output:
+
+```text
+1. ANI
+2. BUDI
+3. CITRA
+There are 3 names.
+```
+
+Using `enumerate(file, start=1)` is also correct.
+
+</details>
+
 **4.** Write one `import` line that makes the code `print(sqrt(81), floor(pi))` run and print `9.0 3`.
+
+<details>
+<summary>Answer 4</summary>
+
+`from math import sqrt, floor, pi`.
+
+```python
+>>> from math import sqrt, floor, pi
+>>> print(sqrt(81), floor(pi))
+9.0 3
+```
+
+`floor` rounds down. The form `import math` alone is not enough, because the code does not use the prefix `math.`.
+
+</details>
 
 ### Medium
 
@@ -791,9 +981,60 @@ with open("notes.txt", encoding="utf-8") as f:
     print(f.read().split())
 ```
 
+<details>
+<summary>Answer 5</summary>
+
+The file contains `three` and then `four` (without a line break at the end), and the output is:
+
+```text
+['three', 'four']
+```
+
+Opening the file for the third time, with `"w"`, erases `one` and `two`. `split()` without an argument splits at every space and line break.
+
+</details>
+
 **6.** Write a function `read_numbers(file_name)` that reads a file with one integer per line and returns a list of those integers. Empty lines are skipped. Example: a file with `5`, an empty line, then `-2` gives `[5, -2]`.
 
+<details>
+<summary>Answer 6</summary>
+
+The function:
+
+```python
+def read_numbers(file_name):
+    result = []
+    with open(file_name, encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            if line != "":
+                result.append(int(line))
+    return result
+```
+
+`strip()` comes first, so that a line with only spaces also counts as empty. An empty file gives an empty list.
+
+</details>
+
 **7.** Write a function `draw_name(members, seed)` for the draw of a savings club, where one member's name is picked at random. The function calls `random.seed(seed)`, then returns one name from the list `members` with `random.choice`. Explain why `draw_name(members, 2026)` always gives the same name.
+
+<details>
+<summary>Answer 7</summary>
+
+The function:
+
+```python
+import random
+
+
+def draw_name(members, seed):
+    random.seed(seed)
+    return random.choice(members)
+```
+
+The same seed makes the sequence of random numbers start from the same point, so `random.choice` makes the same choice too. This is useful for testing, but do not use a fixed seed for a real savings club. An empty list makes `random.choice` raise an `IndexError`.
+
+</details>
 
 **8.** The following program, `sum_scores.py`, should add up the scores in `grades.csv`, but it stops with an error. There are two problems. Find both of them, then fix the program.
 
@@ -816,137 +1057,10 @@ Traceback (most recent call last):
 TypeError: unsupported operand type(s) for +=: 'int' and 'str'
 ```
 
-### Challenging
+<details>
+<summary>Answer 8</summary>
 
-**9.** The file `grades.csv` has the columns `name,math,science`. Write a program that creates `report.csv` with the columns `name,average,result`. Round the average to 1 decimal place. The result is `PASS` if the average is 70 or higher, and `RETAKE` otherwise. For the input below, `report.csv` must look like the second block.
-
-```text
-name,math,science
-Ani,80,90
-Budi,60,75
-Citra,70,70
-```
-
-```text
-name,average,result
-Ani,85.0,PASS
-Budi,67.5,RETAKE
-Citra,70.0,PASS
-```
-
-**10.** Write `find.py`, a small version of `grep -n` (Chapter 4). You use it like this: `python3 find.py WORD FILE`. The program prints every line that contains WORD, after the line number and a colon. If there are too few arguments, print `Usage: python3 find.py WORD FILE`. If the file does not exist, print `File not found: ...` with the name of the file.
-
-**11.** Create a module `stats.py` with the functions `average(numbers)` and `value_range(numbers)` (the largest value minus the smallest). Both raise a `ValueError` if the list is empty. Add an `if __name__ == "__main__":` part that tries both functions with `assert`. Then write `report.py`, which imports the module and prints the average and the range of `[70, 85, 90, 65]`.
-
-**12.** Write a function `frequent_words(file_name, minimum)` that reads a text file and returns a list of the words that appear at least `minimum` times, in alphabetical order. Ignore upper and lower case, and remove the punctuation marks `.`, `,`, `!`, and `?` from the ends of words. Example: a file with `Coffee tastes good. Tea is good too!` and `Coffee, tea, or coffee?` with `minimum` 2 gives `['coffee', 'good', 'tea']`.
-
-### Mixed review
-
-**13.** (Chapter 13) Predict the output of the following program.
-
-```python
-def check(percent):
-    if not 0 <= percent <= 100:
-        raise ValueError("out of range")
-    return percent / 100
-
-
-for p in [50, 120, 0]:
-    try:
-        print(check(p))
-    except ValueError as error:
-        print("Error:", error)
-    finally:
-        print("--")
-```
-
-**14.** (Chapter 7) Predict the result of each expression: (a) `f"{1234567:,}"`, (b) `f"{2/3:.2f}"`, (c) `"Rp" + str(15000)`, (d) `"market"[::-1]`.
-
-## Answer key
-
-**1.** (a) `"r"`, (b) `"w"`, (c) `"a"`. The mode `"w"` empties a file that already has content before writing, so the old content is lost without warning.
-
-**2.** The output:
-
-```text
-3
-10
-20
-
-30
-```
-
-`readlines()` returns a list of three strings, and each of them still ends with `\n`. Adding two strings joins them into `"10\n20\n"`, which is why an empty line appears. `int()` ignores the `\n` and spaces, so the third result is 30.
-
-**3.** One correct answer:
-
-```python
-count = 0
-with open("names.txt", encoding="utf-8") as file:
-    for line in file:
-        count += 1
-        print(f"{count}. {line.strip().upper()}")
-print(f"There are {count} names.")
-```
-
-The output:
-
-```text
-1. ANI
-2. BUDI
-3. CITRA
-There are 3 names.
-```
-
-Using `enumerate(file, start=1)` is also correct.
-
-**4.** `from math import sqrt, floor, pi`.
-
-```python
->>> from math import sqrt, floor, pi
->>> print(sqrt(81), floor(pi))
-9.0 3
-```
-
-`floor` rounds down. The form `import math` alone is not enough, because the code does not use the prefix `math.`.
-
-**5.** The file contains `three` and then `four` (without a line break at the end), and the output is:
-
-```text
-['three', 'four']
-```
-
-Opening the file for the third time, with `"w"`, erases `one` and `two`. `split()` without an argument splits at every space and line break.
-
-**6.** The function:
-
-```python
-def read_numbers(file_name):
-    result = []
-    with open(file_name, encoding="utf-8") as file:
-        for line in file:
-            line = line.strip()
-            if line != "":
-                result.append(int(line))
-    return result
-```
-
-`strip()` comes first, so that a line with only spaces also counts as empty. An empty file gives an empty list.
-
-**7.** The function:
-
-```python
-import random
-
-
-def draw_name(members, seed):
-    random.seed(seed)
-    return random.choice(members)
-```
-
-The same seed makes the sequence of random numbers start from the same point, so `random.choice` makes the same choice too. This is useful for testing, but do not use a fixed seed for a real savings club. An empty list makes `random.choice` raise an `IndexError`.
-
-**8.** The first problem: `csv.reader` also reads the header, so `row[1]` in the first round is `"score"`. The second problem: the fields are strings, so an `int` cannot be added to a `str`. The fix:
+The first problem: `csv.reader` also reads the header, so `row[1]` in the first round is `"score"`. The second problem: the fields are strings, so an `int` cannot be added to a `str`. The fix:
 
 ```python
 import csv
@@ -966,7 +1080,30 @@ Total: 245
 
 `DictReader` skips the header by itself. Another correct way: keep `csv.reader`, but skip the first row.
 
-**9.** One correct answer. The last lines are only there to check the content of `report.csv`.
+</details>
+
+### Challenging
+
+**9.** The file `grades.csv` has the columns `name,math,science`. Write a program that creates `report.csv` with the columns `name,average,result`. Round the average to 1 decimal place. The result is `PASS` if the average is 70 or higher, and `RETAKE` otherwise. For the input below, `report.csv` must look like the second block.
+
+```text
+name,math,science
+Ani,80,90
+Budi,60,75
+Citra,70,70
+```
+
+```text
+name,average,result
+Ani,85.0,PASS
+Budi,67.5,RETAKE
+Citra,70.0,PASS
+```
+
+<details>
+<summary>Answer 9</summary>
+
+One correct answer. The last lines are only there to check the content of `report.csv`.
 
 ```python
 import csv
@@ -1000,7 +1137,16 @@ Citra,70.0,PASS
 
 `list(csv.DictReader(...))` keeps all the rows in memory, so the input file is already closed when we write. Citra is exactly at the limit of 70 and passes, because the condition is `>=`.
 
-**10.** One correct answer:
+</details>
+
+**10.** Write `find.py`, a small version of `grep -n` (Chapter 4). You use it like this: `python3 find.py WORD FILE`. The program prints every line that contains WORD, after the line number and a colon.
+
+If there are too few arguments, print `Usage: python3 find.py WORD FILE`. If the file does not exist, print `File not found: ...` with the name of the file.
+
+<details>
+<summary>Answer 10</summary>
+
+One correct answer:
 
 ```console
 $ cd ~/ch14
@@ -1036,7 +1182,16 @@ File not found: orders.csv
 
 `rstrip()` removes the `\n` at the right end only. Remember that the line numbers count from the header, just like `grep -n`.
 
-**11.** The file `stats.py`:
+</details>
+
+**11.** Create a module `stats.py` with the functions `average(numbers)` and `value_range(numbers)` (the largest value minus the smallest). Both raise a `ValueError` if the list is empty.
+
+Add an `if __name__ == "__main__":` part that tries both functions with `assert`. Then write `report.py`, which imports the module and prints the average and the range of `[70, 85, 90, 65]`.
+
+<details>
+<summary>Answer 11</summary>
+
+The file `stats.py`:
 
 ```python
 def average(numbers):
@@ -1078,7 +1233,18 @@ Range: 25
 
 The message "All stats tests passed." does not appear when `report.py` runs, because `__name__` is `"stats"` when the file is imported.
 
-**12.** One correct answer:
+</details>
+
+**12.** Write a function `frequent_words(file_name, minimum)` that reads a text file and returns a list of the words that appear at least `minimum` times, in alphabetical order.
+
+Ignore upper and lower case, and remove the punctuation marks `.`, `,`, `!`, and `?` from the ends of words.
+
+Example: a file with `Coffee tastes good. Tea is good too!` and `Coffee, tea, or coffee?` with `minimum` 2 gives `['coffee', 'good', 'tea']`.
+
+<details>
+<summary>Answer 12</summary>
+
+One correct answer:
 
 ```python
 def frequent_words(file_name, minimum):
@@ -1098,7 +1264,32 @@ def frequent_words(file_name, minimum):
 
 `strip(".,!?")` removes all the listed characters from both ends of a word. The frequency pattern is the same as in Chapter 12. You can also use a list comprehension from Chapter 11 to build `result`.
 
-**13.** The output:
+</details>
+
+### Mixed review
+
+**13.** (Chapter 13) Predict the output of the following program.
+
+```python
+def check(percent):
+    if not 0 <= percent <= 100:
+        raise ValueError("out of range")
+    return percent / 100
+
+
+for p in [50, 120, 0]:
+    try:
+        print(check(p))
+    except ValueError as error:
+        print("Error:", error)
+    finally:
+        print("--")
+```
+
+<details>
+<summary>Answer 13</summary>
+
+The output:
 
 ```text
 0.5
@@ -1111,7 +1302,19 @@ Error: out of range
 
 The `finally` block runs in every round. The number 0 is still within the range, and `0 / 100` is the float `0.0`.
 
-**14.** The answers:
+</details>
+
+**14.** (Chapter 7) Predict the result of each expression:
+
+(a) `f"{1234567:,}"`,  
+(b) `f"{2/3:.2f}"`,  
+(c) `"Rp" + str(15000)`,  
+(d) `"market"[::-1]`.
+
+<details>
+<summary>Answer 14</summary>
+
+The answers:
 
 ```python
 >>> f"{1234567:,}"
@@ -1126,57 +1329,7 @@ The `finally` block runs in every round. The number 0 is still within the range,
 
 The format `:.2f` rounds to two decimal places, and `[::-1]` reverses a string.
 
-**Blanks in Example A.** In order: `open`; `r`; `file`; `split`. The complete code:
-
-```python
-line_count = 0
-word_count = 0
-with open("story.txt", "r", encoding="utf-8") as file:
-    for line in file:
-        line_count += 1
-        word_count += len(line.split())
-print("Lines:", line_count)
-print("Words:", word_count)
-```
-
-The output:
-
-```text
-Lines: 3
-Words: 9
-```
-
-**Blanks in Example B.** In order: `__main__`; `from`; `celsius_to_fahrenheit`. Both complete files:
-
-```console
-$ mkdir ~/weather
-$ cd ~/weather
-```
-
-```python
-def celsius_to_fahrenheit(c):
-    return c * 9 / 5 + 32
-
-
-if __name__ == "__main__":
-    print(celsius_to_fahrenheit(100))
-```
-
-```python
-from convert import celsius_to_fahrenheit
-
-for temperature in [25, 30, 35]:
-    print(temperature, "C =", celsius_to_fahrenheit(temperature), "F")
-```
-
-```console
-$ python3 convert.py
-212.0
-$ python3 weather.py
-25 C = 77.0 F
-30 C = 86.0 F
-35 C = 95.0 F
-```
+</details>
 
 ## Further reading
 
@@ -1189,4 +1342,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 13](13-errors-exceptions-and-testing.md) | [All chapters](README.md) | [Chapter 15 →](15-git-basics-saving-the-history-of-your-work.md)
+[← Chapter 13](13-errors-exceptions-and-testing.md) · [All chapters](README.md) · [Chapter 15 →](15-git-basics-saving-the-history-of-your-work.md)

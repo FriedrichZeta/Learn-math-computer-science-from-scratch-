@@ -1,14 +1,64 @@
 # Chapter 12. Dictionaries and sets
 
-After this chapter, you can store data as pairs of keys and values, for example menu items and their prices, then look them up, change them, and loop over them. You will also master two patterns that are used all the time: counting frequencies and grouping. Finally, you will use sets to remove duplicates and to compare two collections of data.
+[← Chapter 11](11-lists-and-tuples.md) · [All chapters](README.md) · [Chapter 13 →](13-errors-exceptions-and-testing.md)
 
-**Prerequisites:** Chapters 5 to 11, especially lists, tuples, and tuple unpacking (Chapter 11).
+> [!NOTE]
+> After this chapter, you can store data as pairs of keys and values, for example menu items and their prices, then look them up, change them, and loop over them.
+>
+> You will also master two patterns that are used all the time: counting frequencies and grouping. Finally, you will use sets to remove duplicates and to compare two collections of data.
+>
+> **Prerequisites:** Chapters 5 to 11, especially lists, tuples, and tuple unpacking (Chapter 11).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [From two lists to one dictionary](#from-two-lists-to-one-dictionary)
+  - [Creating a dictionary and looking up values](#creating-a-dictionary-and-looking-up-values)
+  - [get: looking up with a default value](#get-looking-up-with-a-default-value)
+  - [Adding, changing, and deleting](#adding-changing-and-deleting)
+  - [Checking for a key with in](#checking-for-a-key-with-in)
+  - [keys, values, items, and loops](#keys-values-items-and-loops)
+  - [What can be used as a key?](#what-can-be-used-as-a-key)
+  - [The frequency counting pattern](#the-frequency-counting-pattern)
+  - [The grouping pattern](#the-grouping-pattern)
+  - [Nested data](#nested-data)
+  - [Sets: collections of unique values](#sets-collections-of-unique-values)
+  - [Set operations](#set-operations)
+  - [Choosing a data structure](#choosing-a-data-structure)
+- [Worked examples](#worked-examples)
+  - [Example 1: A food stall cash register](#example-1-a-food-stall-cash-register)
+  - [Example 2: Counting the words in a sentence](#example-2-counting-the-words-in-a-sentence)
+  - [Example 3: Customers who came two days in a row](#example-3-customers-who-came-two-days-in-a-row)
+  - [Example 4: Grouping students by class](#example-4-grouping-students-by-class)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-A list stores data by position. To find the price of "chicken noodles" in a list, you have to go through it from the front until you find it. But in the real world we often look things up by name: a price by menu item, a phone number by customer name, a score by student name. Dictionaries are made for exactly that, and looking something up is fast even with thousands of entries.
+A list stores data by position. To find the price of "chicken noodles" in a list, you have to go through it from the front until you find it. But in the real world we often look things up by name: a price by menu item, a phone number by customer name, a score by student name.
 
-Dictionaries are everywhere in a programmer's work. Data from the internet in JSON format (a common text format for exchanging data), program settings, and counts per category almost always take the form of a dictionary. In machine learning, you will use them to count how many times each word appears in a text, or to store the settings of a model. Sets are used less often, but they are very handy for questions such as "who is on both of these lists?".
+Dictionaries are made for exactly that, and looking something up is fast even with thousands of entries.
+
+Dictionaries are everywhere in a programmer's work. Data from the internet in JSON format (a common text format for exchanging data), program settings, and counts per category almost always take the form of a dictionary.
+
+In machine learning, you will use them to count how many times each word appears in a text, or to store the settings of a model.
+
+Sets are used less often, but they are very handy for questions such as "who is on both of these lists?".
 
 ## Core concepts
 
@@ -28,7 +78,9 @@ This works, but it is fragile. If you change one list and forget to change the o
 
 ### Creating a dictionary and looking up values
 
-A **dictionary** (called `dict` in Python) is a collection of pairs, each with a **key** and a **value**. It works like a language dictionary: you look up a word (the key) to get its meaning (the value). A dictionary is written with curly braces. Each pair is written `key: value`, and the pairs are separated by commas.
+A **dictionary** (called `dict` in Python) is a collection of pairs, each with a **key** and a **value**. It works like a language dictionary: you look up a word (the key) to get its meaning (the value).
+
+A dictionary is written with curly braces. Each pair is written `key: value`, and the pairs are separated by commas.
 
 ```python
 >>> menu = {"fried rice": 18000, "chicken noodles": 15000, "iced tea": 5000}
@@ -46,7 +98,7 @@ KeyError: 'soup'
 
 To get a value, write its key inside square brackets. This looks like a list index, but you write a key, not a position number. `len()` counts the pairs. If the key does not exist, Python stops with a `KeyError`, and the message names the key you asked for.
 
-![The menu dictionary as a two-column table, with keys on the left and values on the right, and the pair for the key "chicken noodles" highlighted.](images/ch12-dictionary-table.png)
+![Figure 12.1](images/ch12-dictionary-table.png)
 
 *Figure 12.1. The menu dictionary as a two-column table, with keys on the left and values on the right, and the pair for the key "chicken noodles" highlighted.*
 
@@ -145,7 +197,9 @@ iced tea: Rp5,000
 
 ### What can be used as a key?
 
-The values in a dictionary can be anything: numbers, strings, lists, even other dictionaries. Keys are more limited. A key must be **hashable**. Put simply, Python turns the key into a number that tells it where to look, so that lookups are fast. That is why a key must be a value that cannot change, such as a `str`, an `int`, a `float`, or a tuple.
+The values in a dictionary can be anything: numbers, strings, lists, even other dictionaries. Keys are more limited. A key must be **hashable**.
+
+Put simply, Python turns the key into a number that tells it where to look, so that lookups are fast. That is why a key must be a value that cannot change, such as a `str`, an `int`, a `float`, or a tuple.
 
 ```python
 >>> distances = {("Bandung", "Jakarta"): 150, ("Bandung", "Garut"): 63}
@@ -257,7 +311,9 @@ True
 
 The `add` method adds one value. Adding a value that is already there changes nothing. Checking with `in` on a set is very fast, much faster than on a long list.
 
-A set has **no fixed order**. If you print a set of strings, the order can differ each time the program runs. That is why sets have no indexes: `cities[0]` gives `TypeError: 'set' object is not subscriptable`. When the order matters, for example for printing, convert the set with `sorted()` first, which always produces a sorted list. All the examples in this chapter do this so that their output is predictable.
+A set has **no fixed order**. If you print a set of strings, the order can differ each time the program runs. That is why sets have no indexes: `cities[0]` gives `TypeError: 'set' object is not subscriptable`.
+
+When the order matters, for example for printing, convert the set with `sorted()` first, which always produces a sorted list. All the examples in this chapter do this so that their output is predictable.
 
 There are two more small things. An empty set is written `set()`, because `{}` is already taken by the empty dictionary. The `set()` function also turns a list into a set, so duplicates disappear at once:
 
@@ -277,7 +333,7 @@ Sets support the set operations that you may know from mathematics. Suppose `mon
 - `monday & tuesday` is the **intersection**: those who came on both days.
 - `monday - tuesday` is the **difference**: those who came on Monday but not on Tuesday.
 
-![Three set operations: the union, intersection, and difference of the sets monday and tuesday.](images/ch12-set-operations.png)
+![Figure 12.2](images/ch12-set-operations.png)
 
 *Figure 12.2. Three set operations: the union, intersection, and difference of the sets monday and tuesday.*
 
@@ -311,7 +367,9 @@ You now have four containers. These questions help you choose: does the order ma
 
 ### Example 1: A food stall cash register
 
-**Problem.** Write a cash register program. The program shows the menu, then takes orders, each with a menu item and a number of portions. A name that is not on the menu is politely refused. An item that is ordered twice is combined. At the end, print a receipt and the total.
+**Problem.** Write a cash register program. The program shows the menu, then takes orders, each with a menu item and a number of portions.
+
+A name that is not on the menu is politely refused. An item that is ordered twice is combined. At the end, print a receipt and the total.
 
 **Plan.** Store the menu in a dictionary `name: price`. Store the orders in a second dictionary `name: quantity`. Use `while True` and `break` when the input is empty. Clean up the input with `strip().lower()` (Chapter 7). Check with `in`. Combine orders with the pattern `get(name, 0) + quantity`.
 
@@ -368,7 +426,9 @@ Total: Rp69,000
 
 **Explanation.** The order `Fried Rice` with capital letters is still recognized because of `lower()`. Fried rice is ordered twice (2 portions and 1 portion), and the dictionary `orders` combines them into 3. `continue` (Chapter 9) skips the question about portions for an item that is not on the menu.
 
-**Checking.** Work it out by hand: 3 × 18,000 + 3 × 5,000 = 69,000. Also try pressing Enter right away: the receipt is empty and you get `Total: Rp0`. If the user types letters when asked for the number of portions, the program stops with a `ValueError`. Chapter 13 will teach you how to handle that.
+**Checking.** Work it out by hand: 3 × 18,000 + 3 × 5,000 = 69,000. Also try pressing Enter right away: the receipt is empty and you get `Total: Rp0`.
+
+If the user types letters when asked for the number of portions, the program stops with a `ValueError`. Chapter 13 will teach you how to handle that.
 
 ### Example 2: Counting the words in a sentence
 
@@ -415,7 +475,9 @@ Most common: coffee (3 times)
 
 ### Example 3: Customers who came two days in a row
 
-**Problem.** The owner of a small shop writes down a customer's name every time someone buys something, so one name can be recorded many times in a day. The owner wants to know who came on both Monday and Tuesday, who came only on Monday, and how many different customers there were over the two days.
+**Problem.** The owner of a small shop writes down a customer's name every time someone buys something, so one name can be recorded many times in a day.
+
+The owner wants to know who came on both Monday and Tuesday, who came only on Monday, and how many different customers there were over the two days.
 
 **Plan.** Turn each day's record into a set, so that duplicates disappear. Then use intersection, difference, and union. Sort with `sorted()` before printing so that the output is neat and predictable.
 
@@ -490,11 +552,13 @@ Class 7B: Budi, Dodi
 
 **Explanation.** The parameter `key` makes this function versatile. You could also call `group_by(students, "score")`, although the result is less useful.
 
-**Checking.** The average for 7A is (85 + 90 + 78) / 3 = 253 / 3 = 84.33..., and for 7B it is (72 + 64) / 2 = 68. Add one student in class `7C`. The program should print a third group without any other change to the code.
+**Checking.** The average for 7A is (85 + 90 + 78) / 3 = 253 / 3 = 84.33..., and for 7B it is (72 + 64) / 2 = 68.
+
+Add one student in class `7C`. The program should print a third group without any other change to the code.
 
 ## Partially worked examples
 
-Fill in each `___`, run the program, then compare with the Answer key.
+Fill in each `___`, run the program, then open the answer below the example.
 
 ### Example A
 
@@ -512,6 +576,32 @@ for name, count in counts.___():
 print("Total votes:", sum(counts.___()))
 ```
 
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `get`; `0`; `items`; `values`. The complete program:
+
+```python
+votes = ["Ani", "Budi", "Ani", "Cici", "Ani", "Budi"]
+
+counts = {}
+for name in votes:
+    counts[name] = counts.get(name, 0) + 1
+
+for name, count in counts.items():
+    print(f"Votes for {name}: {count}")
+print("Total votes:", sum(counts.values()))
+```
+
+```text
+Votes for Ani: 3
+Votes for Budi: 2
+Votes for Cici: 1
+Total votes: 6
+```
+
+</details>
+
 ### Example B
 
 Two sets hold the students who joined two after-school activities, the scouts and the flag team. Expected output: `In both: ['Dewi', 'Rudi']`, `Only scouts: ['Ani', 'Tono']`, and `All members: 6`.
@@ -525,9 +615,33 @@ print("Only scouts:", sorted(scouts ___ flag_team))
 print("All members:", ___(scouts | flag_team))
 ```
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `sorted`; `&`; `-`; `len`. The complete program:
+
+```python
+scouts = {"Ani", "Rudi", "Dewi", "Tono"}
+flag_team = {"Rudi", "Sari", "Dewi", "Yanti"}
+
+print("In both:", sorted(scouts & flag_team))
+print("Only scouts:", sorted(scouts - flag_team))
+print("All members:", len(scouts | flag_team))
+```
+
+```text
+In both: ['Dewi', 'Rudi']
+Only scouts: ['Ani', 'Tono']
+All members: 6
+```
+
+</details>
+
 ## Common mistakes
 
-- **Reading or increasing a count for a key that does not exist yet.** The code `counts[word] += 1` means `counts[word] = counts[word] + 1`. Python has to read `counts[word]` first, but that key does not exist yet:
+**Reading or increasing a count for a key that does not exist yet.**
+
+The code `counts[word] += 1` means `counts[word] = counts[word] + 1`. Python has to read `counts[word]` first, but that key does not exist yet:
 
 ```python
 counts = {}
@@ -543,7 +657,9 @@ KeyError: 'coffee'
 
 `KeyError: 'coffee'` means "the key `'coffee'` was not found". The correct way: `counts[word] = counts.get(word, 0) + 1`, or check with `in` first, as in the frequency pattern.
 
-- **Thinking that `{}` is an empty set.** `{}` is an empty dictionary, and dictionaries have no `add` method:
+**Thinking that `{}` is an empty set.**
+
+`{}` is an empty dictionary, and dictionaries have no `add` method:
 
 ```python
 >>> customers = {}
@@ -555,13 +671,21 @@ AttributeError: 'dict' object has no attribute 'add'
 
 The correct way: `customers = set()`.
 
-- **Checking for a value with `in`.** `5000 in menu` gives `False` even if some menu item costs 5000, because `in` on a dictionary only looks at the keys. The correct way: `5000 in menu.values()`.
+**Checking for a value with `in`.**
 
-- **Using a list as a key.** `d[["rice", "sugar"]] = 2` gives `TypeError: unhashable type: 'list'`. A key must be a value that cannot change. The correct way: use a tuple, `d[("rice", "sugar")] = 2`.
+`5000 in menu` gives `False` even if some menu item costs 5000, because `in` on a dictionary only looks at the keys. The correct way: `5000 in menu.values()`.
 
-- **Relying on the order of a set.** `print({"Medan", "Ambon", "Bandung"})` can print a different order each time the program runs. A program whose output keeps changing is hard to check. The correct way: `print(sorted(...))` whenever the order matters.
+**Using a list as a key.**
 
-- **Deleting keys while looping over the same dictionary.** This code is meant to remove the menu items that are out of stock:
+`d[["rice", "sugar"]] = 2` gives `TypeError: unhashable type: 'list'`. A key must be a value that cannot change. The correct way: use a tuple, `d[("rice", "sugar")] = 2`.
+
+**Relying on the order of a set.**
+
+`print({"Medan", "Ambon", "Bandung"})` can print a different order each time the program runs. A program whose output keeps changing is hard to check. The correct way: `print(sorted(...))` whenever the order matters.
+
+**Deleting keys while looping over the same dictionary.**
+
+This code is meant to remove the menu items that are out of stock:
 
 ```python
 stock = {"fried rice": 12, "chicken noodles": 0, "iced tea": 30}
@@ -576,7 +700,9 @@ Traceback (most recent call last):
 RuntimeError: dictionary changed size during iteration
 ```
 
-The message means "the size of the dictionary changed during the loop". Python refuses because it is in the middle of going through that dictionary. The correct way: loop over a copy of the list of keys, `for name in list(stock):`, or build a new dictionary that contains only the menu items with a stock above 0.
+The message means "the size of the dictionary changed during the loop". Python refuses because it is in the middle of going through that dictionary.
+
+The correct way: loop over a copy of the list of keys, `for name in list(stock):`, or build a new dictionary that contains only the menu items with a stock above 0.
 
 ## Recall check
 
@@ -590,6 +716,8 @@ Write your answers without looking, and only then check them against the earlier
 - When do you choose a list, a tuple, a dictionary, or a set?
 
 ## Exercises
+
+Try each problem on paper first. Then tap **Answer** under it to check your work.
 
 ### Easy
 
@@ -605,7 +733,45 @@ del prices["tofu"]
 print(list(prices.keys()))
 ```
 
-**2.** Write code to: (a) create a dictionary `stock` containing `"rice": 20` and `"sugar": 15`, (b) add `"eggs": 30`, (c) reduce the sugar stock by 5, (d) delete the rice, and then (e) show the contents of `stock`. The final result should be `{'sugar': 10, 'eggs': 30}`.
+<details>
+<summary>Answer 1</summary>
+
+The output:
+
+```text
+4
+3500
+['tempeh', 'fritter', 'cracker']
+```
+
+Changing `tempeh` does not add a pair, but `cracker` is a new key, so there are 4 pairs. After `tofu` is deleted, the rest stay in insertion order.
+
+</details>
+
+**2.** Write code to:
+
+(a) create a dictionary `stock` containing `"rice": 20` and `"sugar": 15`,  
+(b) add `"eggs": 30`,  
+(c) reduce the sugar stock by 5,  
+(d) delete the rice, and then (e) show the contents of `stock`. The final result should be `{'sugar': 10, 'eggs': 30}`.
+
+<details>
+<summary>Answer 2</summary>
+
+One possible answer:
+
+```python
+>>> stock = {"rice": 20, "sugar": 15}
+>>> stock["eggs"] = 30
+>>> stock["sugar"] -= 5
+>>> del stock["rice"]
+>>> stock
+{'sugar': 10, 'eggs': 30}
+```
+
+For (d), `stock.pop("rice")` is also correct.
+
+</details>
 
 **3.** Predict the output of the following program.
 
@@ -615,6 +781,21 @@ print(scores.get("Cici", 0))
 print("Ani" in scores, 85 in scores)
 print(scores.get("Budi", 0) + 5)
 ```
+
+<details>
+<summary>Answer 3</summary>
+
+The output:
+
+```text
+0
+True False
+75
+```
+
+`"Cici"` is not there, so `get` returns the default value 0. `85 in scores` is `False` because `in` only checks the keys.
+
+</details>
 
 **4.** Predict the output of the following program.
 
@@ -627,15 +808,104 @@ print(sorted(b - a))
 print(len(set([1, 1, 2, 2, 2])))
 ```
 
+<details>
+<summary>Answer 4</summary>
+
+The output:
+
+```text
+[1, 2, 3, 4, 5]
+[3, 4]
+[5]
+2
+```
+
+`b - a` contains the members of `b` that are not in `a`, which is 5. `set([1, 1, 2, 2, 2])` contains only 1 and 2.
+
+</details>
+
 ### Medium
 
 **5.** Write a function `count_letters(text)` that returns a dictionary with the number of times each letter appears. Ignore spaces, and treat uppercase letters the same as lowercase letters. Example: `count_letters("Aba")` gives `{'a': 2, 'b': 1}`.
 
+<details>
+<summary>Answer 5</summary>
+
+One possible answer:
+
+```python
+def count_letters(text):
+    """Count each letter, ignoring spaces and uppercase/lowercase."""
+    counts = {}
+    for letter in text.lower():
+        if letter != " ":
+            counts[letter] = counts.get(letter, 0) + 1
+    return counts
+```
+
+Another way: remove the spaces first with `text.lower().replace(" ", "")`, then count without the `if`.
+
+</details>
+
 **6.** Write a function `most_expensive(menu)` that takes a non-empty dictionary `name: price` and returns the **name** of the most expensive menu item. Example: `most_expensive({"iced tea": 5000, "satay": 25000, "soup": 17000})` gives `'satay'`.
 
-**7.** For each of the following needs, choose a list, tuple, dictionary, or set, and give a short reason. (a) A queue of customers in order of arrival. (b) The location of a shop as a pair of latitude and longitude. (c) Each customer's phone number, looked up by name. (d) The list of different cities that customers come from.
+<details>
+<summary>Answer 6</summary>
+
+One possible answer:
+
+```python
+def most_expensive(menu):
+    """Return the name of the menu item with the highest price."""
+    best = ""
+    for name, price in menu.items():
+        if best == "" or price > menu[best]:
+            best = name
+    return best
+```
+
+This function uses the largest-value pattern from Chapter 9, but what it remembers is the key. If two menu items are equally expensive, it returns the first one.
+
+</details>
+
+**7.** For each of the following needs, choose a list, tuple, dictionary, or set, and give a short reason.
+
+(a) A queue of customers in order of arrival.  
+(b) The location of a shop as a pair of latitude and longitude.  
+(c) Each customer's phone number, looked up by name.  
+(d) The list of different cities that customers come from.
+
+<details>
+<summary>Answer 7</summary>
+
+(a) A list, because the order matters and the queue grows and shrinks.
+
+(b) A tuple, because latitude and longitude are one fixed package.
+
+(c) A dictionary with the name as the key and the phone number as the value, because you look it up by name.
+
+(d) A set, because all that matters is which cities are there, without duplicates.
+
+</details>
 
 **8.** Write a function `common_words(sentence1, sentence2)` that returns a list of the words that appear in both sentences, in lowercase and sorted. Example: `common_words("We like coffee", "coffee is what we like")` gives `['coffee', 'like', 'we']`.
+
+<details>
+<summary>Answer 8</summary>
+
+One possible answer:
+
+```python
+def common_words(sentence1, sentence2):
+    """Words found in both sentences, in lowercase, sorted."""
+    a = set(sentence1.lower().split())
+    b = set(sentence2.lower().split())
+    return sorted(a & b)
+```
+
+`set` also removes words that are repeated within one sentence, and `sorted` makes the result predictable.
+
+</details>
 
 ### Challenging
 
@@ -652,126 +922,10 @@ Word: done
 Goodbye!
 ```
 
-**10.** A small shop records its stock in a dictionary and today's sales as a list of tuples `(item, quantity)`. Write a function `remaining_stock(stock, sales)` that returns a **new** dictionary with the remaining stock. Items that are not in the stock are ignored, and the original `stock` dictionary must not change. Example: `remaining_stock({"bread": 10, "milk": 5}, [("bread", 3), ("milk", 5), ("bread", 2)])` gives `{'bread': 5, 'milk': 0}`.
+<details>
+<summary>Answer 9</summary>
 
-**11.** Report cards are stored as a dictionary `name: list of scores`. Write a function `report_averages(reports)` that returns a new dictionary `name: average`, rounded to one digit after the decimal point with `round(x, 1)`. A student without scores gets `0`. Example: `report_averages({"Ani": [80, 90, 85], "Budi": [70, 75]})` gives `{'Ani': 85.0, 'Budi': 72.5}`.
-
-**12.** The following program is supposed to group fruits by their first letter, giving `{'a': ['apple', 'apricot', 'avocado'], 'b': ['blueberry', 'banana']}`. Run it, explain why the result is wrong, then fix it.
-
-```python
-words = ["apple", "apricot", "blueberry", "avocado", "banana"]
-groups = {}
-for word in words:
-    letter = word[0]
-    groups[letter] = [word]
-print(groups)
-```
-
-### Mixed review
-
-**13.** (Chapter 11) Predict the output of the following program.
-
-```python
-data = [5, 3, 8, 1]
-in_order = sorted(data)
-data.append(2)
-x, y = in_order[0], in_order[-1]
-print(in_order)
-print(data[-2:])
-print(x + y)
-```
-
-**14.** (Chapter 9) Write a function `months_to_target(savings, deposit, target)` that returns how many months of saving it takes until the savings reach or pass the target. Every month the savings grow by `deposit`. Use `while`. Example: `months_to_target(100000, 50000, 300000)` gives `4`, and if the savings have already reached the target, the result is `0`.
-
-## Answer key
-
-**1.** The output:
-
-```text
-4
-3500
-['tempeh', 'fritter', 'cracker']
-```
-
-Changing `tempeh` does not add a pair, but `cracker` is a new key, so there are 4 pairs. After `tofu` is deleted, the rest stay in insertion order.
-
-**2.** One possible answer:
-
-```python
->>> stock = {"rice": 20, "sugar": 15}
->>> stock["eggs"] = 30
->>> stock["sugar"] -= 5
->>> del stock["rice"]
->>> stock
-{'sugar': 10, 'eggs': 30}
-```
-
-For (d), `stock.pop("rice")` is also correct.
-
-**3.** The output:
-
-```text
-0
-True False
-75
-```
-
-`"Cici"` is not there, so `get` returns the default value 0. `85 in scores` is `False` because `in` only checks the keys.
-
-**4.** The output:
-
-```text
-[1, 2, 3, 4, 5]
-[3, 4]
-[5]
-2
-```
-
-`b - a` contains the members of `b` that are not in `a`, which is 5. `set([1, 1, 2, 2, 2])` contains only 1 and 2.
-
-**5.** One possible answer:
-
-```python
-def count_letters(text):
-    """Count each letter, ignoring spaces and uppercase/lowercase."""
-    counts = {}
-    for letter in text.lower():
-        if letter != " ":
-            counts[letter] = counts.get(letter, 0) + 1
-    return counts
-```
-
-Another way: remove the spaces first with `text.lower().replace(" ", "")`, then count without the `if`.
-
-**6.** One possible answer:
-
-```python
-def most_expensive(menu):
-    """Return the name of the menu item with the highest price."""
-    best = ""
-    for name, price in menu.items():
-        if best == "" or price > menu[best]:
-            best = name
-    return best
-```
-
-This function uses the largest-value pattern from Chapter 9, but what it remembers is the key. If two menu items are equally expensive, it returns the first one.
-
-**7.** (a) A list, because the order matters and the queue grows and shrinks. (b) A tuple, because latitude and longitude are one fixed package. (c) A dictionary with the name as the key and the phone number as the value, because you look it up by name. (d) A set, because all that matters is which cities are there, without duplicates.
-
-**8.** One possible answer:
-
-```python
-def common_words(sentence1, sentence2):
-    """Words found in both sentences, in lowercase, sorted."""
-    a = set(sentence1.lower().split())
-    b = set(sentence2.lower().split())
-    return sorted(a & b)
-```
-
-`set` also removes words that are repeated within one sentence, and `sorted` makes the result predictable.
-
-**9.** One possible answer:
+One possible answer:
 
 ```python
 translations = {"eat": "comer", "drink": "beber", "sleep": "dormir"}
@@ -800,7 +954,16 @@ Goodbye!
 
 The message for a missing word uses single quotes on the outside, so that double quotes can be used inside the string (Chapter 7). Another way: `print(f"{word} = {translations.get(word, '(not there yet)')}")`.
 
-**10.** One possible answer:
+</details>
+
+**10.** A small shop records its stock in a dictionary and today's sales as a list of tuples `(item, quantity)`. Write a function `remaining_stock(stock, sales)` that returns a **new** dictionary with the remaining stock.
+
+Items that are not in the stock are ignored, and the original `stock` dictionary must not change. Example: `remaining_stock({"bread": 10, "milk": 5}, [("bread", 3), ("milk", 5), ("bread", 2)])` gives `{'bread': 5, 'milk': 0}`.
+
+<details>
+<summary>Answer 10</summary>
+
+One possible answer:
 
 ```python
 def remaining_stock(stock, sales):
@@ -814,7 +977,16 @@ def remaining_stock(stock, sales):
 
 `stock.copy()` is important. Without a copy, `remaining = stock` only creates a second name, and the original stock would go down too (aliasing, Chapter 11).
 
-**11.** One possible answer:
+</details>
+
+**11.** Report cards are stored as a dictionary `name: list of scores`. Write a function `report_averages(reports)` that returns a new dictionary `name: average`, rounded to one digit after the decimal point with `round(x, 1)`. A student without scores gets `0`.
+
+Example: `report_averages({"Ani": [80, 90, 85], "Budi": [70, 75]})` gives `{'Ani': 85.0, 'Budi': 72.5}`.
+
+<details>
+<summary>Answer 11</summary>
+
+One possible answer:
 
 ```python
 def report_averages(reports):
@@ -830,7 +1002,23 @@ def report_averages(reports):
 
 Checking for an empty list prevents a `ZeroDivisionError`.
 
-**12.** The original program prints `{'a': ['avocado'], 'b': ['banana']}`. The line `groups[letter] = [word]` creates a new list on every pass and overwrites the old one, so only the last word for each letter is left. The fix uses the grouping pattern:
+</details>
+
+**12.** The following program is supposed to group fruits by their first letter, giving `{'a': ['apple', 'apricot', 'avocado'], 'b': ['blueberry', 'banana']}`. Run it, explain why the result is wrong, then fix it.
+
+```python
+words = ["apple", "apricot", "blueberry", "avocado", "banana"]
+groups = {}
+for word in words:
+    letter = word[0]
+    groups[letter] = [word]
+print(groups)
+```
+
+<details>
+<summary>Answer 12</summary>
+
+The original program prints `{'a': ['avocado'], 'b': ['banana']}`. The line `groups[letter] = [word]` creates a new list on every pass and overwrites the old one, so only the last word for each letter is left. The fix uses the grouping pattern:
 
 ```python
 words = ["apple", "apricot", "blueberry", "avocado", "banana"]
@@ -847,7 +1035,26 @@ print(groups)
 {'a': ['apple', 'apricot', 'avocado'], 'b': ['blueberry', 'banana']}
 ```
 
-**13.** The output:
+</details>
+
+### Mixed review
+
+**13.** (Chapter 11) Predict the output of the following program.
+
+```python
+data = [5, 3, 8, 1]
+in_order = sorted(data)
+data.append(2)
+x, y = in_order[0], in_order[-1]
+print(in_order)
+print(data[-2:])
+print(x + y)
+```
+
+<details>
+<summary>Answer 13</summary>
+
+The output:
 
 ```text
 [1, 3, 5, 8]
@@ -857,7 +1064,16 @@ print(groups)
 
 `sorted` creates a new list, so `append(2)` only changes `data`, to `[5, 3, 8, 1, 2]`. `x` is 1 and `y` is 8.
 
-**14.** One possible answer:
+</details>
+
+**14.** (Chapter 9) Write a function `months_to_target(savings, deposit, target)` that returns how many months of saving it takes until the savings reach or pass the target. Every month the savings grow by `deposit`. Use `while`.
+
+Example: `months_to_target(100000, 50000, 300000)` gives `4`, and if the savings have already reached the target, the result is `0`.
+
+<details>
+<summary>Answer 14</summary>
+
+One possible answer:
 
 ```python
 def months_to_target(savings, deposit, target):
@@ -871,43 +1087,7 @@ def months_to_target(savings, deposit, target):
 
 The condition `savings < target` makes the loop stop exactly when the target is reached or passed. If the starting savings are already enough, the body of the loop never runs and the result is 0.
 
-**Blanks in Example A.** In order: `get`; `0`; `items`; `values`. The complete program:
-
-```python
-votes = ["Ani", "Budi", "Ani", "Cici", "Ani", "Budi"]
-
-counts = {}
-for name in votes:
-    counts[name] = counts.get(name, 0) + 1
-
-for name, count in counts.items():
-    print(f"Votes for {name}: {count}")
-print("Total votes:", sum(counts.values()))
-```
-
-```text
-Votes for Ani: 3
-Votes for Budi: 2
-Votes for Cici: 1
-Total votes: 6
-```
-
-**Blanks in Example B.** In order: `sorted`; `&`; `-`; `len`. The complete program:
-
-```python
-scouts = {"Ani", "Rudi", "Dewi", "Tono"}
-flag_team = {"Rudi", "Sari", "Dewi", "Yanti"}
-
-print("In both:", sorted(scouts & flag_team))
-print("Only scouts:", sorted(scouts - flag_team))
-print("All members:", len(scouts | flag_team))
-```
-
-```text
-In both: ['Dewi', 'Rudi']
-Only scouts: ['Ani', 'Tono']
-All members: 6
-```
+</details>
 
 ## Further reading
 
@@ -918,4 +1098,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 11](11-lists-and-tuples.md) | [All chapters](README.md) | [Chapter 13 →](13-errors-exceptions-and-testing.md)
+[← Chapter 11](11-lists-and-tuples.md) · [All chapters](README.md) · [Chapter 13 →](13-errors-exceptions-and-testing.md)

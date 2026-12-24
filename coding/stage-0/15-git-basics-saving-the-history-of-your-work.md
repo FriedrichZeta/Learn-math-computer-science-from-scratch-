@@ -1,14 +1,62 @@
 # Chapter 15. Git basics: saving the history of your work
 
-After this chapter, you can save the history of a project with Git: create a repository, record changes as commits, and read the history. You will also be able to see what changed, undo changes you made by mistake, and tell Git to ignore files that do not need to be saved.
+[← Chapter 14](14-files-and-modules.md) · [All chapters](README.md) · [Chapter 16 →](16-branches-merging-and-github.md)
 
-**Prerequisites:** Chapters 2 to 4 (the terminal), plus Chapters 10 to 14, because the example projects use functions, dictionaries, and modules.
+> [!NOTE]
+> After this chapter, you can save the history of a project with Git: create a repository, record changes as commits, and read the history.
+>
+> You will also be able to see what changed, undo changes you made by mistake, and tell Git to ignore files that do not need to be saved.
+>
+> **Prerequisites:** Chapters 2 to 4 (the terminal), plus Chapters 10 to 14, because the example projects use functions, dictionaries, and modules.
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Version control systems and project snapshots](#version-control-systems-and-project-snapshots)
+  - [Installing and checking Git](#installing-and-checking-git)
+  - [Introducing yourself to Git](#introducing-yourself-to-git)
+  - [Creating a repository: `git init`](#creating-a-repository-git-init)
+  - [Three places: working folder, staging area, repository](#three-places-working-folder-staging-area-repository)
+  - [Reading the current state with `git status`](#reading-the-current-state-with-git-status)
+  - [Taking the photo: `git add`, then `git commit`](#taking-the-photo-git-add-then-git-commit)
+  - [Good commit messages](#good-commit-messages)
+  - [Reading the history: `git log`](#reading-the-history-git-log)
+  - [Seeing what changed: `git diff`](#seeing-what-changed-git-diff)
+  - [Ignoring files: `.gitignore`](#ignoring-files-gitignore)
+  - [Undoing changes in the working folder: `git restore`](#undoing-changes-in-the-working-folder-git-restore)
+  - [Removing a file from the staging area: `git restore --staged`](#removing-a-file-from-the-staging-area-git-restore---staged)
+  - [Looking at old versions: `git show` and `git log -p`](#looking-at-old-versions-git-show-and-git-log--p)
+  - [Good habits](#good-habits)
+- [Worked examples](#worked-examples)
+  - [Example 1: Putting an existing project into Git](#example-1-putting-an-existing-project-into-git)
+  - [Example 2: Two changes, two commits](#example-2-two-changes-two-commits)
+  - [Example 3: Rescuing a deleted file](#example-3-rescuing-a-deleted-file)
+  - [Example 4: Finding out when a line changed](#example-4-finding-out-when-a-line-changed)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
 Almost everyone has had a folder containing `report.docx`, `report_final.docx`, `report_final_revision3.docx`, and `report_final_revision3_correct.docx`. This quickly turns into a mess: which one is the newest, and what is the difference between versions 2 and 3? Program code changes far more often than reports do, so the problem is even bigger.
 
-With Git, you need only one file, `cashier.py`, and Git records every version of it along with the date, the author, and the reason. Almost all programmers use Git every day. Many courses, including CS50P, use GitHub accounts (GitHub is a service built on Git) for handing in assignments. Machine learning projects are also kept in Git, so that the code that produced a model can be traced and run again.
+With Git, you need only one file, `cashier.py`, and Git records every version of it along with the date, the author, and the reason. Almost all programmers use Git every day.
+
+Many courses, including CS50P, use GitHub accounts (GitHub is a service built on Git) for handing in assignments. Machine learning projects are also kept in Git, so that the code that produced a model can be traced and run again.
 
 ## Core concepts
 
@@ -16,7 +64,9 @@ With Git, you need only one file, `cashier.py`, and Git records every version of
 
 A **version control system** is a program that records how files change over time, so you can look at any version and go back to it. **Git** is the most widely used version control system. It is free, runs in the terminal, and works without the internet.
 
-The most helpful way to think about it: Git takes photos of your project. Each time you tell it to, Git saves a **snapshot** (a complete photo of all the project's files at one moment). That photo is called a **commit**. All the commits together, in order from the oldest, are called the **history**.
+The most helpful way to think about it: Git takes photos of your project.
+
+Each time you tell it to, Git saves a **snapshot** (a complete photo of all the project's files at one moment). That photo is called a **commit**. All the commits together, in order from the oldest, are called the **history**.
 
 A project folder whose history is recorded by Git is called a **repository** (often shortened to *repo*). One project is usually one repository.
 
@@ -77,7 +127,9 @@ $ ls -a
 .  ..  .git
 ```
 
-The message tells you that an empty Git repository now exists in `.git`. The hidden folder `.git` stores the entire history, so do not change its contents by hand. If `.git` is deleted, the history is gone, even though the project files are still there. Run `git init` **once** per project, inside that project's folder, and never in your home folder.
+The message tells you that an empty Git repository now exists in `.git`. The hidden folder `.git` stores the entire history, so do not change its contents by hand.
+
+If `.git` is deleted, the history is gone, even though the project files are still there. Run `git init` **once** per project, inside that project's folder, and never in your home folder.
 
 ### Three places: working folder, staging area, repository
 
@@ -87,9 +139,11 @@ Before you make a commit, get to know the three places Git uses.
 - **Staging area** (sometimes called the *index*): the list of changes that will go into the next commit.
 - **Repository**: all the commits already saved inside `.git`.
 
-Imagine a group photo at a family party. The working folder is everyone in the room. The staging area is the people you have asked to stand in front of the camera. The command `git add` calls someone to the front of the camera, and `git commit` presses the shutter button. The finished photo goes into the album, which is the repository.
+Imagine a group photo at a family party. The working folder is everyone in the room. The staging area is the people you have asked to stand in front of the camera.
 
-![The three places in Git and the commands that move changes between them.](images/ch15-three-places.png)
+The command `git add` calls someone to the front of the camera, and `git commit` presses the shutter button. The finished photo goes into the album, which is the repository.
+
+![Figure 15.1](images/ch15-three-places.png)
 
 *Figure 15.1. The three places in Git and the commands that move changes between them.*
 
@@ -179,7 +233,9 @@ On branch main
 nothing to commit, working tree clean
 ```
 
-The first line gives the branch, the note `root-commit` (the first commit, the root of the history), the short code of the commit, and its message. Then you see that one file changed with 13 added lines, and `create mode 100644` means a new regular file. *Working tree clean* means the working folder is exactly the same as the last commit.
+The first line gives the branch, the note `root-commit` (the first commit, the root of the history), the short code of the commit, and its message. Then you see that one file changed with 13 added lines, and `create mode 100644` means a new regular file.
+
+*Working tree clean* means the working folder is exactly the same as the last commit.
 
 ### Good commit messages
 
@@ -207,7 +263,9 @@ Date:   Mon Dec 21 10:00:00 2026 +0700
     Add first cashier program
 ```
 
-Every commit has a **commit hash**: 40 characters (the digits 0 to 9 and the letters a to f) that serve as the commit's unique name. Git computes it from the file contents, the message, the author, and the time, so your hashes will certainly be different from the ones in this book.
+Every commit has a **commit hash**: 40 characters (the digits 0 to 9 and the letters a to f) that serve as the commit's unique name.
+
+Git computes it from the file contents, the message, the author, and the time, so your hashes will certainly be different from the ones in this book.
 
 The text `(HEAD -> main)` means that this commit is the tip of the branch `main`, and that **HEAD** (the "you are here" marker) points to the branch `main`. `Author` and `Date` record who made the commit and when.
 
@@ -305,7 +363,9 @@ $ git commit -m "Add discount function"
  1 file changed, 7 insertions(+), 1 deletion(-)
 ```
 
-After `git add`, `git diff` prints nothing, because it compares the working folder with the staging area, and the two are now the same. `git diff --staged` compares the staging area with the last commit. Its output is the same as the diff above, so here it is cut short with `...`. Check `git diff --staged` before you commit.
+After `git add`, `git diff` prints nothing, because it compares the working folder with the staging area, and the two are now the same.
+
+`git diff --staged` compares the staging area with the last commit. Its output is the same as the diff above, so here it is cut short with `...`. Check `git diff --staged` before you commit.
 
 ### Ignoring files: `.gitignore`
 
@@ -367,7 +427,9 @@ Untracked files:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
-The folder `__pycache__` does not need to be saved, because Python can create it again. The file `secret.txt` **must not** be saved, because Git history is hard to erase and is often shared. Create a **`.gitignore`**, a list of files and folders that Git ignores: one name per line, with `/` at the end for folders.
+The folder `__pycache__` does not need to be saved, because Python can create it again. The file `secret.txt` **must not** be saved, because Git history is hard to erase and is often shared.
+
+Create a **`.gitignore`**, a list of files and folders that Git ignores: one name per line, with `/` at the end for folders.
 
 ```console
 $ echo "__pycache__/" > .gitignore
@@ -417,7 +479,7 @@ f694af4 Add discount function
 0c73cba Add first cashier program
 ```
 
-![The history of the shop-cashier project: three commits in a row; HEAD points to main, and main points to the newest commit.](images/ch15-commit-chain.png)
+![Figure 15.2](images/ch15-commit-chain.png)
 
 *Figure 15.2. The history of the shop-cashier project: three commits in a row; HEAD points to main, and main points to the newest commit.*
 
@@ -445,7 +507,10 @@ Order total: Rp18000
 After 10% discount: Rp16200
 ```
 
-`git restore cashier.py` throws away the changes in the working folder and brings the file back to the last version Git saved: what is in the staging area, or the last commit if you have not added anything since. The hint is already there in `git status`. Be careful: changes you discard are gone forever, just like with `rm` (Chapter 3).
+`git restore cashier.py` throws away the changes in the working folder and brings the file back to the last version Git saved: what is in the staging area, or the last commit if you have not added anything since. The hint is already there in `git status`.
+
+> [!WARNING]
+> Be careful: changes you discard are gone forever, just like with `rm` (Chapter 3).
 
 ### Removing a file from the staging area: `git restore --staged`
 
@@ -519,7 +584,9 @@ Summary of this chapter's commands:
 
 ### Example 1: Putting an existing project into Git
 
-**Problem.** You have the letter grade program from Chapter 8, which you have rewritten as a function `letter_grade(score)` (Chapter 10). The rules: 85 and above is an A, 70 and above a B, 55 and above a C, 40 and above a D, and anything lower an E. You want to start recording its history.
+**Problem.** You have the letter grade program from Chapter 8, which you have rewritten as a function `letter_grade(score)` (Chapter 10).
+
+The rules: 85 and above is an A, 70 and above a B, 55 and above a C, 40 and above a D, and anything lower an E. You want to start recording its history.
 
 **Plan.** Create a project folder, run `git init`, save the program, check with `git status`, then `git add` and `git commit`.
 
@@ -721,7 +788,7 @@ A file name after `git log` limits the history to commits that changed that file
 
 ## Partially worked examples
 
-Fill in each `___`, then compare with the Answer key. Work in a new folder.
+Fill in each `___`, then open the answer below the example. Work in a new folder.
 
 ### Example A
 
@@ -736,6 +803,28 @@ $ git ___ recipe.txt
 $ git commit ___ "Add fried rice recipe"
 $ git log ___
 ```
+
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `init`; `add`; `-m`; `--oneline`. The full session:
+
+```console
+$ mkdir recipes
+$ cd recipes
+$ git init
+Initialized empty Git repository in /home/alex/recipes/.git/
+$ echo "Fried rice: rice, eggs, soy sauce" > recipe.txt
+$ git add recipe.txt
+$ git commit -m "Add fried rice recipe"
+[main (root-commit) 44b5c02] Add fried rice recipe
+ 1 file changed, 1 insertion(+)
+ create mode 100644 recipe.txt
+$ git log --oneline
+44b5c02 (HEAD -> main) Add fried rice recipe
+```
+
+</details>
 
 ### Example B
 
@@ -752,6 +841,40 @@ $ echo "passwords.txt" > ___
 $ git add .gitignore
 $ git commit -m "Ignore passwords.txt"
 ```
+
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `status`; `restore`; `--staged`; `.gitignore`. The full session, continuing Example A:
+
+```console
+$ echo "Fried noodles" > recipe.txt
+$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   recipe.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git restore recipe.txt
+$ echo "atm-pin: 1234" > passwords.txt
+$ git add .
+$ git restore --staged passwords.txt
+$ echo "passwords.txt" > .gitignore
+$ git add .gitignore
+$ git commit -m "Ignore passwords.txt"
+[main 47105d5] Ignore passwords.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 .gitignore
+$ git status
+On branch main
+nothing to commit, working tree clean
+```
+
+The last `git status` is clean because `passwords.txt` is now ignored, and `recipe.txt` is back to its original contents.
+
+</details>
 
 ## Common mistakes
 
@@ -826,9 +949,13 @@ fatal: unable to auto-detect email address (got '...')
 
 Git does not know who the author is. The message already contains the fix: run the two `git config --global` commands with your own name and email, then commit again.
 
-**Forgetting `-m`.** If you type just `git commit`, Git opens a text editor in the terminal for you to write the message, often Vim, which is confusing at first. To get out, press `Esc`, type `:q!`, then press Enter. Git prints `Aborting commit due to empty commit message.` and cancels the commit. Try again with `git commit -m "message"`.
+**Forgetting `-m`.** If you type just `git commit`, Git opens a text editor in the terminal for you to write the message, often Vim, which is confusing at first.
 
-**Committing a secret file.** Deleting `secret.txt` and committing again does *not* remove it from the history; the old commit still contains it, and anyone can read it with `git show`. The right way: put its name in `.gitignore` before you commit. If it is too late, assume the secret has leaked and change it right away.
+To get out, press `Esc`, type `:q!`, then press Enter. Git prints `Aborting commit due to empty commit message.` and cancels the commit. Try again with `git commit -m "message"`.
+
+**Committing a secret file.** Deleting `secret.txt` and committing again does *not* remove it from the history; the old commit still contains it, and anyone can read it with `git show`. The right way: put its name in `.gitignore` before you commit.
+
+If it is too late, assume the secret has leaked and change it right away.
 
 ## Recall check
 
@@ -843,13 +970,63 @@ Write your answers without looking, and only then check them against the first p
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** You create an empty folder `recipes`, go into it, and run `git init`. Without running it, write the output of the `git status` that follows.
 
+<details>
+<summary>Answer 1</summary>
+
+The output:
+
+```console
+$ mkdir recipes
+$ cd recipes
+$ git init
+Initialized empty Git repository in /home/alex/recipes/.git/
+$ git status
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+```
+
+A new repository has no files and no commits yet, so there is nothing to commit.
+
+</details>
+
 **2.** Write three commands to set the name `Rina Putri`, the email `rina@example.com`, and the initial branch name `main` on a new computer. Then write the command that shows those settings.
 
+<details>
+<summary>Answer 2</summary>
+
+The commands:
+
+```console
+$ git config --global user.name "Rina Putri"
+$ git config --global user.email "rina@example.com"
+$ git config --global init.defaultBranch main
+$ git config --global --list
+user.name=Rina Putri
+user.email=rina@example.com
+init.defaultbranch=main
+```
+
+The quotation marks are required because the name contains a space. Another way to see the settings: `cat ~/.gitconfig`.
+
+</details>
+
 **3.** Explain in your own words what the staging area is and why Git uses it. Write 2 to 3 sentences.
+
+<details>
+<summary>Answer 3</summary>
+
+Sample answer: the staging area holds the changes that will go into the next commit. It lets us choose which changes are saved together, so that each commit is about one thing even when many files are being changed.
+
+</details>
 
 **4.** For each of the following lines of `git status` output, give the state of the file and the command you would usually run next.
 
@@ -858,6 +1035,15 @@ Write your answers without looking, and only then check them against the first p
         modified:   cashier.py     (under "Changes not staged for commit")
         data.csv                   (under "Untracked files")
 ```
+
+<details>
+<summary>Answer 4</summary>
+
+`menu.py`: a new file that is already in the staging area; next, `git commit -m "..."`. `cashier.py`: tracked and modified, not added yet; next, `git diff` and then `git add cashier.py`.
+
+`data.csv`: not tracked yet; `git add data.csv` if you want to save it, or put it in `.gitignore` if you do not.
+
+</details>
 
 ### Medium
 
@@ -876,100 +1062,10 @@ $ git log --oneline
 $ git status
 ```
 
-**6.** Your project folder contains `notes.py`, `data.csv`, the folder `__pycache__/`, the folder `.venv/`, and a file `api-key.txt` that holds a secret key. Write the right contents for `.gitignore`. Which files still appear as untracked in `git status`?
+<details>
+<summary>Answer 5</summary>
 
-**7.** Someone runs the following commands and cannot understand why the commit did not happen. Explain what happened and write the correct commands.
-
-```text
-$ echo "Meatball soup: 15000" > menu.txt
-$ git commit -m "Add meatball soup"
-...
-nothing added to commit but untracked files present (use "git add" to track)
-```
-
-**8.** Rewrite the following bad commit messages as good ones. What each commit changes is given in parentheses. (a) `update` (adds a function that calculates the shipping cost). (b) `fix` (fixes a division by zero when the list of scores is empty). (c) `change` (renames the variable `x` to `item_count`). (d) `many changes` (adds a discount feature and fixes a typo in the README).
-
-### Challenging
-
-**9.** The project `report` contains `report.py`, which is already committed. You want to add a line to `log.txt`, but you mistype and run `echo "done" > report.py`. Write commands to (a) confirm what happened, (b) bring `report.py` back, and (c) check that the file has been recovered. What would happen if `report.py` had never been committed or added?
-
-**10.** Read the following diff. Explain in words what changed, how many lines were removed, and how many lines were added.
-
-```text
-diff --git a/shipping.py b/shipping.py
---- a/shipping.py
-+++ b/shipping.py
-@@ -1,4 +1,5 @@
- def shipping_cost(distance):
--    return distance * 2000
-+    rate = 2500
-+    return 5000 + distance * rate
- 
- print(shipping_cost(4))
-```
-
-**11.** In the repository `shop`, you changed two files: you corrected a price in `menu.py` and a typo in `README.txt`. Both files have been committed before. Write the sequence of commands that saves the two changes as **two separate commits**, with good messages, then shows the history in short form.
-
-**12.** Find the three mistakes in the following session, explain what each error message means, then write the correct commands.
-
-```text
-$ git add.
-git: 'add.' is not a git command. See 'git --help'.
-
-The most similar command is
-        add
-$ git add menu.txt
-$ git commit -m Add menu
-error: pathspec 'menu' did not match any file(s) known to git
-$ git commit -m "Add menu"
-$ git log -oneline
-fatal: unrecognized argument: -oneline
-```
-
-### Mixed review
-
-**13.** (Chapter 4) The file `sales.csv` contains a header line `item,quantity` and lines such as `tea,3`, `coffee,2`, `tea,5`, `bread,1`, `tea,2`. Write one command that counts how many lines contain `tea`, and one pipeline that shows each item name together with how many times it appears.
-
-**14.** (Chapter 12) Write a function `count_words(sentence)` that returns a dictionary with how many times each word appears. Uppercase and lowercase letters count as the same. Example: `count_words("Tea bag tea cup")` gives `{"tea": 2, "bag": 1, "cup": 1}`.
-
-## Answer key
-
-**1.** The output:
-
-```console
-$ mkdir recipes
-$ cd recipes
-$ git init
-Initialized empty Git repository in /home/alex/recipes/.git/
-$ git status
-On branch main
-
-No commits yet
-
-nothing to commit (create/copy files and use "git add" to track)
-```
-
-A new repository has no files and no commits yet, so there is nothing to commit.
-
-**2.** The commands:
-
-```console
-$ git config --global user.name "Rina Putri"
-$ git config --global user.email "rina@example.com"
-$ git config --global init.defaultBranch main
-$ git config --global --list
-user.name=Rina Putri
-user.email=rina@example.com
-init.defaultbranch=main
-```
-
-The quotation marks are required because the name contains a space. Another way to see the settings: `cat ~/.gitconfig`.
-
-**3.** Sample answer: the staging area holds the changes that will go into the next commit. It lets us choose which changes are saved together, so that each commit is about one thing even when many files are being changed.
-
-**4.** `menu.py`: a new file that is already in the staging area; next, `git commit -m "..."`. `cashier.py`: tracked and modified, not added yet; next, `git diff` and then `git add cashier.py`. `data.csv`: not tracked yet; `git add data.csv` if you want to save it, or put it in `.gitignore` if you do not.
-
-**5.** There are two commits, and `prices.txt` is still untracked because it was never added.
+There are two commits, and `prices.txt` is still untracked because it was never added.
 
 ```console
 $ git init
@@ -1000,7 +1096,14 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 The hashes on your computer will be different. What matters: two lines of history, and one untracked file.
 
-**6.** The contents of `.gitignore`:
+</details>
+
+**6.** Your project folder contains `notes.py`, `data.csv`, the folder `__pycache__/`, the folder `.venv/`, and a file `api-key.txt` that holds a secret key. Write the right contents for `.gitignore`. Which files still appear as untracked in `git status`?
+
+<details>
+<summary>Answer 6</summary>
+
+The contents of `.gitignore`:
 
 ```console
 $ echo "__pycache__/" > .gitignore
@@ -1022,7 +1125,21 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 These still appear: `.gitignore`, `data.csv`, and `notes.py`. All three really do need to be saved.
 
-**7.** The file `menu.txt` was never put into the staging area, so the commit had nothing in it. The fix:
+</details>
+
+**7.** Someone runs the following commands and cannot understand why the commit did not happen. Explain what happened and write the correct commands.
+
+```text
+$ echo "Meatball soup: 15000" > menu.txt
+$ git commit -m "Add meatball soup"
+...
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+<details>
+<summary>Answer 7</summary>
+
+The file `menu.txt` was never put into the staging area, so the commit had nothing in it. The fix:
 
 ```console
 $ echo "Meatball soup: 15000" > menu.txt
@@ -1035,9 +1152,40 @@ $ git commit -m "Add meatball soup"
 
 Remember the order: change, `git add`, and only then `git commit`.
 
-**8.** Sample answers: (a) `Add shipping cost function`. (b) `Fix division by zero when the score list is empty`. (c) `Rename variable x to item_count`. (d) Split it into two commits: `Add discount feature` and `Fix typo in README`. Other sentences are also correct as long as they are short, start with a verb, and describe one thing.
+</details>
 
-**9.** The commands:
+**8.** Rewrite the following bad commit messages as good ones. What each commit changes is given in parentheses.
+
+(a) `update` (adds a function that calculates the shipping cost).  
+(b) `fix` (fixes a division by zero when the list of scores is empty).  
+(c) `change` (renames the variable `x` to `item_count`).  
+(d) `many changes` (adds a discount feature and fixes a typo in the README).
+
+<details>
+<summary>Answer 8</summary>
+
+Sample answers:
+
+(a) `Add shipping cost function`.
+
+(b) `Fix division by zero when the score list is empty`.
+
+(c) `Rename variable x to item_count`.
+
+(d) Split it into two commits: `Add discount feature` and `Fix typo in README`. Other sentences are also correct as long as they are short, start with a verb, and describe one thing.
+
+</details>
+
+### Challenging
+
+**9.** The project `report` contains `report.py`, which is already committed. You want to add a line to `log.txt`, but you mistype and run `echo "done" > report.py`.
+
+Write commands to (a) confirm what happened, (b) bring `report.py` back, and (c) check that the file has been recovered. What would happen if `report.py` had never been committed or added?
+
+<details>
+<summary>Answer 9</summary>
+
+The commands:
 
 ```console
 $ echo "done" > report.py
@@ -1059,9 +1207,38 @@ print("Monthly report")
 
 `git status` confirms that `report.py` changed, `git restore` brings it back, and *working tree clean* proves that its contents have been recovered. If the file had never been committed or added, Git would have no copy of it, so its old contents would be lost.
 
-**10.** One line was removed (`return distance * 2000`) and two were added (`rate = 2500` and `return 5000 + distance * rate`). The shipping cost changed from Rp2,000 per km to Rp5,000 plus Rp2,500 per km. The `def` line, the blank line, and the `print` line did not change, so the piece grew from 4 to 5 lines.
+</details>
 
-**11.** The commands:
+**10.** Read the following diff. Explain in words what changed, how many lines were removed, and how many lines were added.
+
+```text
+diff --git a/shipping.py b/shipping.py
+--- a/shipping.py
++++ b/shipping.py
+@@ -1,4 +1,5 @@
+ def shipping_cost(distance):
+-    return distance * 2000
++    rate = 2500
++    return 5000 + distance * rate
+ 
+ print(shipping_cost(4))
+```
+
+<details>
+<summary>Answer 10</summary>
+
+One line was removed (`return distance * 2000`) and two were added (`rate = 2500` and `return 5000 + distance * rate`).
+
+The shipping cost changed from Rp2,000 per km to Rp5,000 plus Rp2,500 per km. The `def` line, the blank line, and the `print` line did not change, so the piece grew from 4 to 5 lines.
+
+</details>
+
+**11.** In the repository `shop`, you changed two files: you corrected a price in `menu.py` and a typo in `README.txt`. Both files have been committed before. Write the sequence of commands that saves the two changes as **two separate commits**, with good messages, then shows the history in short form.
+
+<details>
+<summary>Answer 11</summary>
+
+The commands:
 
 ```console
 $ git status
@@ -1089,7 +1266,28 @@ ce070aa (HEAD -> main) Fix typo in README
 
 The key is to `git add` one file, commit, then repeat for the next file. The two commits may also be made in the opposite order.
 
-**12.** The correct session:
+</details>
+
+**12.** Find the three mistakes in the following session, explain what each error message means, then write the correct commands.
+
+```text
+$ git add.
+git: 'add.' is not a git command. See 'git --help'.
+
+The most similar command is
+        add
+$ git add menu.txt
+$ git commit -m Add menu
+error: pathspec 'menu' did not match any file(s) known to git
+$ git commit -m "Add menu"
+$ git log -oneline
+fatal: unrecognized argument: -oneline
+```
+
+<details>
+<summary>Answer 12</summary>
+
+The correct session:
 
 ```console
 $ git add .
@@ -1101,9 +1299,20 @@ $ git log --oneline
 ec97837 (HEAD -> main) Add menu
 ```
 
-First, `git add.` without a space makes Git look for a subcommand `add.`, which does not exist; Git even suggests the similar subcommand, `add`. Second, without quotation marks only `Add` becomes the message, and `menu` is taken as a file name (a *pathspec*) that Git does not know. Third, `-oneline` with a single hyphen is an *unrecognized argument*; the correct form is `--oneline`.
+First, `git add.` without a space makes Git look for a subcommand `add.`, which does not exist; Git even suggests the similar subcommand, `add`.
 
-**13.** The commands:
+Second, without quotation marks only `Add` becomes the message, and `menu` is taken as a file name (a *pathspec*) that Git does not know. Third, `-oneline` with a single hyphen is an *unrecognized argument*; the correct form is `--oneline`.
+
+</details>
+
+### Mixed review
+
+**13.** (Chapter 4) The file `sales.csv` contains a header line `item,quantity` and lines such as `tea,3`, `coffee,2`, `tea,5`, `bread,1`, `tea,2`. Write one command that counts how many lines contain `tea`, and one pipeline that shows each item name together with how many times it appears.
+
+<details>
+<summary>Answer 13</summary>
+
+The commands:
 
 ```console
 $ grep -c tea sales.csv
@@ -1117,7 +1326,14 @@ $ cut -d, -f1 sales.csv | sort | uniq -c
 
 `grep -c` counts the matching lines. `cut` takes the first column, `sort` puts identical lines next to each other, and `uniq -c` counts them. The header `item` is counted too; leave it out by inserting `grep -v item |` before `sort`.
 
-**14.** The function:
+</details>
+
+**14.** (Chapter 12) Write a function `count_words(sentence)` that returns a dictionary with how many times each word appears. Uppercase and lowercase letters count as the same. Example: `count_words("Tea bag tea cup")` gives `{"tea": 2, "bag": 1, "cup": 1}`.
+
+<details>
+<summary>Answer 14</summary>
+
+The function:
 
 ```python
 def count_words(sentence):
@@ -1138,51 +1354,7 @@ The output:
 
 `lower()` makes all the letters lowercase, `split()` breaks the sentence into words, and `get(word, 0)` gives 0 for a word that has not appeared yet. Another way, with `if word in counts:`, is also correct.
 
-**Blanks in Example A.** In order: `init`; `add`; `-m`; `--oneline`. The full session:
-
-```console
-$ mkdir recipes
-$ cd recipes
-$ git init
-Initialized empty Git repository in /home/alex/recipes/.git/
-$ echo "Fried rice: rice, eggs, soy sauce" > recipe.txt
-$ git add recipe.txt
-$ git commit -m "Add fried rice recipe"
-[main (root-commit) 44b5c02] Add fried rice recipe
- 1 file changed, 1 insertion(+)
- create mode 100644 recipe.txt
-$ git log --oneline
-44b5c02 (HEAD -> main) Add fried rice recipe
-```
-
-**Blanks in Example B.** In order: `status`; `restore`; `--staged`; `.gitignore`. The full session, continuing Example A:
-
-```console
-$ echo "Fried noodles" > recipe.txt
-$ git status
-On branch main
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-        modified:   recipe.txt
-
-no changes added to commit (use "git add" and/or "git commit -a")
-$ git restore recipe.txt
-$ echo "atm-pin: 1234" > passwords.txt
-$ git add .
-$ git restore --staged passwords.txt
-$ echo "passwords.txt" > .gitignore
-$ git add .gitignore
-$ git commit -m "Ignore passwords.txt"
-[main 47105d5] Ignore passwords.txt
- 1 file changed, 1 insertion(+)
- create mode 100644 .gitignore
-$ git status
-On branch main
-nothing to commit, working tree clean
-```
-
-The last `git status` is clean because `passwords.txt` is now ignored, and `recipe.txt` is back to its original contents.
+</details>
 
 ## Further reading
 
@@ -1194,4 +1366,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 14](14-files-and-modules.md) | [All chapters](README.md) | [Chapter 16 →](16-branches-merging-and-github.md)
+[← Chapter 14](14-files-and-modules.md) · [All chapters](README.md) · [Chapter 16 →](16-branches-merging-and-github.md)

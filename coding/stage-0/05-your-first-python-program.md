@@ -1,12 +1,58 @@
 # Chapter 5. Your first Python program
 
-After this chapter, you will be able to install Python, try out commands in interactive mode, and write your first program in a `.py` file. You will also be able to run that program from the terminal, print text and calculated results with `print()`, and read your first error messages calmly.
+[← Chapter 4](04-the-terminal-combining-commands.md) · [All chapters](README.md) · [Chapter 6 →](06-variables-data-types-and-input.md)
 
-**Prerequisites:** Chapters 1 to 4, especially moving between folders with `cd`, creating folders with `mkdir`, viewing files with `cat`, and redirecting output with `>`.
+> [!NOTE]
+> After this chapter, you will be able to install Python, try out commands in interactive mode, and write your first program in a `.py` file.
+>
+> You will also be able to run that program from the terminal, print text and calculated results with `print()`, and read your first error messages calmly.
+>
+> **Prerequisites:** Chapters 1 to 4, especially moving between folders with `cd`, creating folders with `mkdir`, viewing files with `cat`, and redirecting output with `>`.
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Programming languages and interpreters](#programming-languages-and-interpreters)
+  - [Why Python](#why-python)
+  - [Installing Python](#installing-python)
+  - [Installing a code editor](#installing-a-code-editor)
+  - [Interactive mode](#interactive-mode)
+  - [Calculating in interactive mode](#calculating-in-interactive-mode)
+  - [Printing with print()](#printing-with-print)
+  - [Several arguments, sep, and end](#several-arguments-sep-and-end)
+  - [Programs in files](#programs-in-files)
+  - [Order of execution and comments](#order-of-execution-and-comments)
+  - [Your first error and how to read a traceback](#your-first-error-and-how-to-read-a-traceback)
+  - [The three most common types of errors](#the-three-most-common-types-of-errors)
+  - [Good habits from the start](#good-habits-from-the-start)
+- [Worked examples](#worked-examples)
+  - [Example 1: A business card](#example-1-a-business-card)
+  - [Example 2: A grocery receipt](#example-2-a-grocery-receipt)
+  - [Example 3: Fixing a broken program](#example-3-fixing-a-broken-program)
+  - [Example 4: A schedule saved to a file](#example-4-a-schedule-saved-to-a-file)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-Until now you have given the terminal one command at a time. From this chapter on, you write a list of commands, save it, and run it whenever you like. That is a program. Programmers spend most of their time in a simple cycle: write a little code, run it, read the result or the error message, then fix it.
+Until now you have given the terminal one command at a time. From this chapter on, you write a list of commands, save it, and run it whenever you like. That is a program.
+
+Programmers spend most of their time in a simple cycle: write a little code, run it, read the result or the error message, then fix it.
 
 Python is widely used for processing data, automating office work, building websites, and machine learning. Well-known machine learning libraries such as NumPy and PyTorch are used through Python. All of that is built from the small things you will learn from this chapter on, just like in the CS50P course.
 
@@ -18,15 +64,19 @@ In Chapter 1 you learned that a processor only understands very exact instructio
 
 The program text that you write is called **source code**, and it is stored in a plain text file with the extension `.py`. The computer cannot run that text directly. It needs another program that reads it and carries it out.
 
-That reading program is called an **interpreter**. The Python interpreter reads your code, checks whether it follows the rules, and then carries out the instructions from the first line to the last. The results that appear on the screen are called **output**. So when people say "install Python", what they actually install is this interpreter.
+That reading program is called an **interpreter**. The Python interpreter reads your code, checks whether it follows the rules, and then carries out the instructions from the first line to the last.
 
-![The Python interpreter reads the source code in a .py file, and the results appear as output in the terminal.](images/ch05-python-flow.png)
+The results that appear on the screen are called **output**. So when people say "install Python", what they actually install is this interpreter.
+
+![Figure 5.1](images/ch05-python-flow.png)
 
 *Figure 5.1. The Python interpreter reads the source code in a .py file, and the results appear as output in the terminal.*
 
 ### Why Python
 
-There are hundreds of programming languages. Python suits beginners because it reads a lot like simple English, it can be tried out line by line, it is free, and it runs on Windows, macOS, and Linux. Its community is also large, so the answer to almost any problem is easy to find. The downside is that Python programs are usually slower than programs in languages such as C, but for learning this is rarely a problem.
+There are hundreds of programming languages. Python suits beginners because it reads a lot like simple English, it can be tried out line by line, it is free, and it runs on Windows, macOS, and Linux. Its community is also large, so the answer to almost any problem is easy to find.
+
+The downside is that Python programs are usually slower than programs in languages such as C, but for learning this is rarely a problem.
 
 ### Installing Python
 
@@ -113,7 +163,9 @@ Spaces around an operation sign are not required: `2+3` and `2 + 3` are the same
 
 ### Printing with print()
 
-The most important command in this chapter is `print()`. It shows whatever you put inside its parentheses. Here `print` means "show on the screen", and the parentheses mean that we are **calling** a **function** (a named command that does a particular job). What goes inside the parentheses is called an **argument**, much like the arguments of terminal commands in Chapter 2.
+The most important command in this chapter is `print()`. It shows whatever you put inside its parentheses. Here `print` means "show on the screen", and the parentheses mean that we are **calling** a **function** (a named command that does a particular job).
+
+What goes inside the parentheses is called an **argument**, much like the arguments of terminal commands in Chapter 2.
 
 ```python
 >>> print("Hello, world!")
@@ -164,7 +216,9 @@ You can replace the separating space with an argument named `sep` (from *separat
 Rp15000
 ```
 
-Normally, every `print()` ends by moving to a new line. The argument `end` replaces what is printed at the end. With `end=" "`, the output of the next `print()` continues on the same line. Calling `print()` without arguments prints an empty line. The effect of `end` is easiest to see in a program file, which you will learn about in a moment:
+Normally, every `print()` ends by moving to a new line. The argument `end` replaces what is printed at the end.
+
+With `end=" "`, the output of the next `print()` continues on the same line. Calling `print()` without arguments prints an empty line. The effect of `end` is easiest to see in a program file, which you will learn about in a moment:
 
 ```python
 print("One", end=" ")
@@ -282,11 +336,13 @@ Line 1 is correct, so it was carried out and printed. The rest is called a **tra
 
 Line 3 was never carried out, because the program stopped at line 2. Change `prnt` to `print`, save, and run it again.
 
-![The parts of an error message, read from bottom to top: the type of error and its message, the code that is wrong, then the file name and line number.](images/ch05-error-anatomy.png)
+![Figure 5.2](images/ch05-error-anatomy.png)
 
 *Figure 5.2. The parts of an error message, read from bottom to top: the type of error and its message, the code that is wrong, then the file name and line number.*
 
-The look of a traceback can differ a little between versions of Python, for example where the `^` signs are placed. The most important parts are always the same: the type of error, the message, and the line number. In this module, unimportant parts of a traceback are sometimes replaced with a line of `...`.
+The look of a traceback can differ a little between versions of Python, for example where the `^` signs are placed.
+
+The most important parts are always the same: the type of error, the message, and the line number. In this module, unimportant parts of a traceback are sometimes replaced with a line of `...`.
 
 ### The three most common types of errors
 
@@ -511,7 +567,7 @@ Friday: Rina
 
 ## Partially worked examples
 
-Fill in each `___`, run the program, then compare with the Answer key.
+Fill in each `___`, run the program, then open the answer below the example.
 
 ### Example A
 
@@ -528,6 +584,25 @@ The expected output:
 ```text
 22/12/2026 at 07:30
 ```
+
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `"/"`, `" "`, `""`. The first line prints `22/12/2026` and a space, the second line `at 07`, the third line `:30`.
+
+```python
+print("22", "12", "2026", sep="/", end=" ")
+print("at", "07", sep=" ", end="")
+print(":", "30", sep="")
+```
+
+The output:
+
+```text
+22/12/2026 at 07:30
+```
+
+</details>
 
 ### Example B
 
@@ -550,18 +625,48 @@ Fixed fee: 20000
 Bill     : 200000
 ```
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `120`, `1500`, `120 * 1500 + 20000`.
+
+```python
+# Monthly electricity bill
+print("Usage    :", 120, "kWh")
+print("Energy   :", 120 * 1500)
+print("Fixed fee:", 20000)
+print("Bill     :", 120 * 1500 + 20000)
+```
+
+The output:
+
+```text
+Usage    : 120 kWh
+Energy   : 180000
+Fixed fee: 20000
+Bill     : 200000
+```
+
+</details>
+
 ## Common mistakes
 
-- **Writing `print` without parentheses.** The program `print "Hello"` is in the style of Python 2, an old version that is no longer used. Python 3 rejects it with `SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?` The correct form: `print("Hello")`.
+**Writing `print` without parentheses.**
 
-- **Typing Python code at the shell prompt.** If you type `print("Hello")` directly at the `$` prompt, it is bash that reads it, not Python. Bash gets confused and answers as shown below. Enter interactive mode with `python3` first, or write the code in a file.
+The program `print "Hello"` is in the style of Python 2, an old version that is no longer used. Python 3 rejects it with `SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?` The correct form: `print("Hello")`.
+
+**Typing Python code at the shell prompt.**
+
+If you type `print("Hello")` directly at the `$` prompt, it is bash that reads it, not Python. Bash gets confused and answers as shown below. Enter interactive mode with `python3` first, or write the code in a file.
 
 ```text
 $ print("Hello")
 bash: syntax error near unexpected token `"Hello"'
 ```
 
-- **Typing terminal commands in interactive mode.** The opposite also happens often. At the `>>>` prompt, the command `python3 hello.py` is not Python code, so you get an error. Leave with `exit()` first, then run the file from the `$` prompt.
+**Typing terminal commands in interactive mode.**
+
+The opposite also happens often. At the `>>>` prompt, the command `python3 hello.py` is not Python code, so you get an error. Leave with `exit()` first, then run the file from the `$` prompt.
 
 ```python
 >>> python3 hello.py
@@ -570,7 +675,9 @@ Traceback (most recent call last):
 SyntaxError: invalid syntax
 ```
 
-- **Running a file from the wrong folder.** The interpreter looks for `hello.py` in the current folder. If you are in another folder, you see the message `can't open file` with `No such file or directory`. Move there first with `cd`, or check the file name with `ls`.
+**Running a file from the wrong folder.**
+
+The interpreter looks for `hello.py` in the current folder. If you are in another folder, you see the message `can't open file` with `No such file or directory`. Move there first with `cd`, or check the file name with `ls`.
 
 ```console
 $ cd ~
@@ -582,7 +689,9 @@ Hello, world!
 I am learning Python.
 ```
 
-- **Forgetting to save.** You fix the code, but the result is still the old one and there is no error message. The cause: the file has not been saved. Press Ctrl+S first, then run it again.
+**Forgetting to save.**
+
+You fix the code, but the result is still the old one and there is no error message. The cause: the file has not been saved. Press Ctrl+S first, then run it again.
 
 ## Recall check
 
@@ -597,6 +706,8 @@ Write your answers without looking, and only then check them against the section
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Predict the output of the program below before you run it. Write your prediction on paper, then run the program.
@@ -607,6 +718,21 @@ print(5 + 5)
 print("5", "+", "5", "=", 5 + 5)
 ```
 
+<details>
+<summary>Answer 1</summary>
+
+The output:
+
+```text
+5 + 5
+10
+5 + 5 = 10
+```
+
+The first line is a string, printed as it is. The second line is a calculation. The third line mixes four strings and one calculation, separated by spaces.
+
+</details>
+
 **2.** Write a program that prints the three lines below exactly as they are, including the periods, colons, and spaces.
 
 ```text
@@ -615,9 +741,55 @@ Melati St. No. 7
 Open from 07:00 to 21:00
 ```
 
+<details>
+<summary>Answer 2</summary>
+
+One possible answer:
+
+```python
+print("Simple Food Stall")
+print("Melati St. No. 7")
+print("Open from 07:00 to 21:00")
+```
+
+The output:
+
+```text
+Simple Food Stall
+Melati St. No. 7
+Open from 07:00 to 21:00
+```
+
+Periods and colons inside a string have no special meaning to Python.
+
+</details>
+
 **3.** In interactive mode, calculate the cost of a rented room for 6 months if the rent is Rp750,000 per month. Then calculate the average food money per day if the food money for a month of 30 days is Rp900,000. Write down the expressions you typed and their results.
 
+<details>
+<summary>Answer 3</summary>
+
+The expressions and their results:
+
+```python
+>>> 6 * 750000
+4500000
+>>> 900000 / 30
+30000.0
+```
+
+The rent is Rp4,500,000 and the food money is Rp30,000 per day. The result is `30000.0` because `/` always gives a number with a decimal point.
+
+</details>
+
 **4.** Explain in your own words, in two or three sentences, why `print("10 / 4")` and `print(10 / 4)` give different output.
+
+<details>
+<summary>Answer 4</summary>
+
+`print("10 / 4")` prints the text `10 / 4` as it is, because its content is a string. `print(10 / 4)` calculates first, then prints `2.5`. The quotes decide whether something is treated as text or as a calculation.
+
+</details>
 
 ### Medium
 
@@ -630,6 +802,23 @@ print("c")
 print()
 print("x", "y", sep="\n")
 ```
+
+<details>
+<summary>Answer 5</summary>
+
+The output (the third line is empty):
+
+```text
+abc
+a, b and c
+
+x
+y
+```
+
+`sep=""` removes the spaces. The second line ends with `" and "` instead of a new line, so `c` follows on the same line. An empty `print()` prints an empty line, and `sep="\n"` puts each argument on its own line.
+
+</details>
 
 **6.** The program below causes an error. Read the message, then write down what is wrong and how to fix it.
 
@@ -649,109 +838,10 @@ The result of `python3 exercise6.py`:
 SyntaxError: unterminated string literal (detected at line 3)
 ```
 
-**7.** Write a program that prints the start and finish times of a workday as shown below. The condition is that the hours and minutes must be written as separate arguments (for example `"08"` and `"00"`) and joined with `sep`.
+<details>
+<summary>Answer 6</summary>
 
-```text
-Start  08:00
-Finish 17:30
-```
-
-**8.** The program below runs without errors. Without running it, decide which lines are printed and what total appears.
-
-```python
-# Buying vegetables
-print("Spinach", 5000)
-# print("Carrots", 7000)
-print("Tomatoes", 8000)   # print("Chilies", 12000)
-print("Total", 5000 + 8000)   # without the carrots
-```
-
-### Challenging
-
-**9.** A motorcycle taxi in a certain city charges a base fare of Rp4,000 plus Rp2,500 per kilometer. Write a program that prints the fare for trips of 3 km, 8 km, and 12 km, one per line, in the form `3 km: Rp11500`. Use `sep` so that there is no space between `Rp` and the number.
-
-**10.** The program below has three mistakes. It should print the area and perimeter of a garden that measures 12 meters by 8 meters. Find all three by reading the error messages one at a time. Write down the error messages in the order you will meet them, and how to fix each one.
-
-```python
-print("Garden 12 m x 8 m")
- print("Area:", 12 * 8, "square meters")
-Print("Perimeter:", 2 * (12 + 8), "meters")
-print("Done"
-```
-
-**11.** With only **one** call to `print()`, print the list below. Hint: each line is a separate argument, and the separator between arguments can be `"\n"` (a new line).
-
-```text
-Tasks for today:
-1. Do the laundry
-2. Pay the electricity bill
-3. Study Python
-```
-
-**12.** Write a program `grades.py` that prints the exam scores and names of five students, one per line in the form `score name` (for example `78 Andi`). Use these scores: Andi 78, Bayu 92, Citra 85, Dewi 92, Eka 70. Then, in the terminal, save the output to `grades.txt` and show the three students with the highest scores using `sort` and `head` (Chapter 4).
-
-### Mixed review
-
-**13.** (Chapter 3) You are in your home folder. Write commands that create the folder `projects/practice/ch5` all at once in one command, then create an empty file `notes.txt` inside the folder `ch5`, then show the contents of the folder `ch5`.
-
-**14.** (Chapter 4) The file `shopping.txt` contains one item per line: `sugar`, `coffee`, `sugar`, `tea`, `coffee`, `sugar`. Write one command line with a pipe that counts how many times each item appears.
-
-## Answer key
-
-**1.** The output:
-
-```text
-5 + 5
-10
-5 + 5 = 10
-```
-
-The first line is a string, printed as it is. The second line is a calculation. The third line mixes four strings and one calculation, separated by spaces.
-
-**2.** One possible answer:
-
-```python
-print("Simple Food Stall")
-print("Melati St. No. 7")
-print("Open from 07:00 to 21:00")
-```
-
-The output:
-
-```text
-Simple Food Stall
-Melati St. No. 7
-Open from 07:00 to 21:00
-```
-
-Periods and colons inside a string have no special meaning to Python.
-
-**3.** The expressions and their results:
-
-```python
->>> 6 * 750000
-4500000
->>> 900000 / 30
-30000.0
-```
-
-The rent is Rp4,500,000 and the food money is Rp30,000 per day. The result is `30000.0` because `/` always gives a number with a decimal point.
-
-**4.** `print("10 / 4")` prints the text `10 / 4` as it is, because its content is a string. `print(10 / 4)` calculates first, then prints `2.5`. The quotes decide whether something is treated as text or as a calculation.
-
-**5.** The output (the third line is empty):
-
-```text
-abc
-a, b and c
-
-x
-y
-```
-
-`sep=""` removes the spaces. The second line ends with `" and "` instead of a new line, so `c` follows on the same line. An empty `print()` prints an empty line, and `sep="\n"` puts each argument on its own line.
-
-**6.** The closing quote on line 3 is missing, as the message *unterminated string literal* says. The fix:
+The closing quote on line 3 is missing, as the message *unterminated string literal* says. The fix:
 
 ```python
 print("Shopping list:")
@@ -769,7 +859,19 @@ Shopping list:
 - salt
 ```
 
-**7.** One possible answer:
+</details>
+
+**7.** Write a program that prints the start and finish times of a workday as shown below. The condition is that the hours and minutes must be written as separate arguments (for example `"08"` and `"00"`) and joined with `sep`.
+
+```text
+Start  08:00
+Finish 17:30
+```
+
+<details>
+<summary>Answer 7</summary>
+
+One possible answer:
 
 ```python
 print("Start  ", "08", ":", "00", sep="")
@@ -785,7 +887,22 @@ Finish 17:30
 
 Because of `sep=""`, the spaces after `Start` (two) and `Finish` (one) must be written inside the strings, so that the times line up. Another way, `print("Start ", "08:00")`, gives the same result on the screen, but it does not meet the condition of the exercise.
 
-**8.** Three lines are printed:
+</details>
+
+**8.** The program below runs without errors. Without running it, decide which lines are printed and what total appears.
+
+```python
+# Buying vegetables
+print("Spinach", 5000)
+# print("Carrots", 7000)
+print("Tomatoes", 8000)   # print("Chilies", 12000)
+print("Total", 5000 + 8000)   # without the carrots
+```
+
+<details>
+<summary>Answer 8</summary>
+
+Three lines are printed:
 
 ```text
 Spinach 5000
@@ -795,7 +912,18 @@ Total 13000
 
 The carrot line is entirely a comment, and `print("Chilies", 12000)` comes after a `#`, so it is ignored too.
 
-**9.** One possible answer:
+</details>
+
+### Challenging
+
+**9.** A motorcycle taxi in a certain city charges a base fare of Rp4,000 plus Rp2,500 per kilometer.
+
+Write a program that prints the fare for trips of 3 km, 8 km, and 12 km, one per line, in the form `3 km: Rp11500`. Use `sep` so that there is no space between `Rp` and the number.
+
+<details>
+<summary>Answer 9</summary>
+
+One possible answer:
 
 ```python
 # Motorcycle taxi fare: Rp4,000 + Rp2,500 per km
@@ -814,7 +942,23 @@ The output:
 
 Multiplication is done first: 2,500 × 8 = 20,000, plus 4,000 makes 24,000.
 
-**10.** The error messages appear in the following order, one after each fix:
+</details>
+
+**10.** The program below has three mistakes. It should print the area and perimeter of a garden that measures 12 meters by 8 meters.
+
+Find all three by reading the error messages one at a time. Write down the error messages in the order you will meet them, and how to fix each one.
+
+```python
+print("Garden 12 m x 8 m")
+ print("Area:", 12 * 8, "square meters")
+Print("Perimeter:", 2 * (12 + 8), "meters")
+print("Done"
+```
+
+<details>
+<summary>Answer 10</summary>
+
+The error messages appear in the following order, one after each fix:
 
 - `IndentationError: unexpected indent` on line 2. Delete the space in front of `print`.
 - `SyntaxError: '(' was never closed` on line 4. Add `)` at the end. Up to this point there is no output yet.
@@ -840,7 +984,21 @@ Done
 
 Syntax errors are always reported before a `NameError`, because a `NameError` is only discovered while the program is running.
 
-**11.** One possible answer:
+</details>
+
+**11.** With only **one** call to `print()`, print the list below. Hint: each line is a separate argument, and the separator between arguments can be `"\n"` (a new line).
+
+```text
+Tasks for today:
+1. Do the laundry
+2. Pay the electricity bill
+3. Study Python
+```
+
+<details>
+<summary>Answer 11</summary>
+
+One possible answer:
 
 ```python
 print("Tasks for today:", "1. Do the laundry", "2. Pay the electricity bill", "3. Study Python", sep="\n")
@@ -857,7 +1015,16 @@ Tasks for today:
 
 The separator `"\n"` puts each argument on a new line.
 
-**12.** The contents of `grades.py`:
+</details>
+
+**12.** Write a program `grades.py` that prints the exam scores and names of five students, one per line in the form `score name` (for example `78 Andi`).
+
+Use these scores: Andi 78, Bayu 92, Citra 85, Dewi 92, Eka 70. Then, in the terminal, save the output to `grades.txt` and show the three students with the highest scores using `sort` and `head` (Chapter 4).
+
+<details>
+<summary>Answer 12</summary>
+
+The contents of `grades.py`:
 
 ```python
 print(78, "Andi")
@@ -881,7 +1048,16 @@ $ sort -nr grades.txt | head -n 3
 
 Bayu and Dewi both have a score of 92. When the numbers are equal, `sort` compares the rest of the line alphabetically, and `-r` reverses that order as well. That is why Dewi appears before Bayu. Both are still in the top three.
 
-**13.** The commands:
+</details>
+
+### Mixed review
+
+**13.** (Chapter 3) You are in your home folder. Write commands that create the folder `projects/practice/ch5` all at once in one command, then create an empty file `notes.txt` inside the folder `ch5`, then show the contents of the folder `ch5`.
+
+<details>
+<summary>Answer 13</summary>
+
+The commands:
 
 ```console
 $ mkdir -p projects/practice/ch5
@@ -892,7 +1068,14 @@ notes.txt
 
 The option `-p` also creates any parent folders that do not exist yet.
 
-**14.** The command:
+</details>
+
+**14.** (Chapter 4) The file `shopping.txt` contains one item per line: `sugar`, `coffee`, `sugar`, `tea`, `coffee`, `sugar`. Write one command line with a pipe that counts how many times each item appears.
+
+<details>
+<summary>Answer 14</summary>
+
+The command:
 
 ```console
 $ sort shopping.txt | uniq -c
@@ -903,38 +1086,7 @@ $ sort shopping.txt | uniq -c
 
 `uniq -c` only counts identical lines that are next to each other, so the data is sorted with `sort` first.
 
-**Blanks in Example A.** In order: `"/"`, `" "`, `""`. The first line prints `22/12/2026` and a space, the second line `at 07`, the third line `:30`.
-
-```python
-print("22", "12", "2026", sep="/", end=" ")
-print("at", "07", sep=" ", end="")
-print(":", "30", sep="")
-```
-
-The output:
-
-```text
-22/12/2026 at 07:30
-```
-
-**Blanks in Example B.** In order: `120`, `1500`, `120 * 1500 + 20000`.
-
-```python
-# Monthly electricity bill
-print("Usage    :", 120, "kWh")
-print("Energy   :", 120 * 1500)
-print("Fixed fee:", 20000)
-print("Bill     :", 120 * 1500 + 20000)
-```
-
-The output:
-
-```text
-Usage    : 120 kWh
-Energy   : 180000
-Fixed fee: 20000
-Bill     : 200000
-```
+</details>
 
 ## Further reading
 
@@ -944,4 +1096,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 4](04-the-terminal-combining-commands.md) | [All chapters](README.md) | [Chapter 6 →](06-variables-data-types-and-input.md)
+[← Chapter 4](04-the-terminal-combining-commands.md) · [All chapters](README.md) · [Chapter 6 →](06-variables-data-types-and-input.md)

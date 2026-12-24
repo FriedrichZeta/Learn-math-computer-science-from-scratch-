@@ -1,14 +1,59 @@
 # Chapter 10. Functions
 
-After this chapter, you will be able to write your own functions: give a name to a group of steps, pass input to it through parameters, and take its result with `return`. You will understand the important difference between `return` and `print`, and use keyword arguments and default values. You will also learn about variable scope and build programs out of several small functions with the `main()` pattern.
+[← Chapter 9](09-loops.md) · [All chapters](README.md) · [Chapter 11 →](11-lists-and-tuples.md)
 
-**Prerequisites:** Chapters 5 to 9, especially conditionals and loops.
+> [!NOTE]
+> After this chapter, you will be able to write your own functions: give a name to a group of steps, pass input to it through parameters, and take its result with `return`.
+>
+> You will understand the important difference between `return` and `print`, and use keyword arguments and default values. You will also learn about variable scope and build programs out of several small functions with the `main()` pattern.
+>
+> **Prerequisites:** Chapters 5 to 9, especially conditionals and loops.
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Functions you already know](#functions-you-already-know)
+  - [Making your own function with def](#making-your-own-function-with-def)
+  - [Parameters and arguments](#parameters-and-arguments)
+  - [return: giving back a result](#return-giving-back-a-result)
+  - [return is not the same as print](#return-is-not-the-same-as-print)
+  - [Several parameters, keyword arguments, and default values](#several-parameters-keyword-arguments-and-default-values)
+  - [Scope: local and global variables](#scope-local-and-global-variables)
+  - [Docstrings](#docstrings)
+  - [Functions that call other functions](#functions-that-call-other-functions)
+  - [The main pattern and `if __name__ == "__main__":`](#the-main-pattern-and-if-__name__--__main__)
+- [Worked examples](#worked-examples)
+  - [Example 1: Shopping total with a discount](#example-1-shopping-total-with-a-discount)
+  - [Example 2: Converting temperatures both ways](#example-2-converting-temperatures-both-ways)
+  - [Example 3: The number of days in a year](#example-3-the-number-of-days-in-a-year)
+  - [Example 4: A cashier program built from several functions](#example-4-a-cashier-program-built-from-several-functions)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-In Chapter 8, the parking fee program had the same `print` line twice. In Chapter 9, the "ask for input until it is valid" pattern was written out in full every time it was needed. As programs grow, repetition like this becomes a source of trouble. When something has to change, you must change it in many places, and sooner or later you will miss one.
+In Chapter 8, the parking fee program had the same `print` line twice. In Chapter 9, the "ask for input until it is valid" pattern was written out in full every time it was needed.
 
-**Functions** solve that problem. A function is a group of steps with a name, which you can call at any time by that name. A function also gives a name to an idea, for example `is_leap_year(year)`, so the program reads like a sentence. Small functions are also easy to test one at a time.
+As programs grow, repetition like this becomes a source of trouble. When something has to change, you must change it in many places, and sooner or later you will miss one.
+
+**Functions** solve that problem. A function is a group of steps with a name, which you can call at any time by that name.
+
+A function also gives a name to an idea, for example `is_leap_year(year)`, so the program reads like a sentence. Small functions are also easy to test one at a time.
 
 The machine learning libraries you will use later are basically collections of functions written by other people. Once you understand how functions work, you can use, read, and write libraries like that.
 
@@ -31,11 +76,13 @@ You have actually been using many functions already: `print`, `input`, `len`, `i
 6
 ```
 
-`abs` (short for *absolute*) gives the absolute value, and `max` and `min` pick the largest and the smallest value. All functions are used in the same way: the function name, then parentheses containing the **arguments**, which are the values given to the function. Writing `abs(-7)` is known as **calling** the function. The function then gives back a **return value**, for example 7, which you can print, store in a variable, or use in a calculation.
+`abs` (short for *absolute*) gives the absolute value, and `max` and `min` pick the largest and the smallest value. All functions are used in the same way: the function name, then parentheses containing the **arguments**, which are the values given to the function.
+
+Writing `abs(-7)` is known as **calling** the function. The function then gives back a **return value**, for example 7, which you can print, store in a variable, or use in a calculation.
 
 Functions in Python are similar to functions in mathematics (Chapter 10 of the math module). The formula f(x) = 2x + 3 is a rule that takes an input x and produces an output. For x = 4, the result is 11. Figure 10.1 shows this idea as a machine.
 
-![A function as a machine: arguments go in through the parameters, the steps inside are carried out, and return sends the result out.](images/ch10-function-machine.png)
+![Figure 10.1](images/ch10-function-machine.png)
 
 *Figure 10.1. A function as a machine: arguments go in through the parameters, the steps inside are carried out, and return sends the result out.*
 
@@ -63,9 +110,14 @@ Hello!
 Welcome to Mrs. Tini's food stall.
 ```
 
-The part from `def greet():` to the end of the block below it is called the **function definition**. The keyword `def` (short for *define*) is followed by the function name, parentheses, and a colon. The body of the function is indented by 4 spaces, just like the block of an `if` or a `for`. Function names follow the same rules as variable names from Chapter 6: lowercase letters, with words separated by underscores. Choose a name that explains what the function does or produces.
+The part from `def greet():` to the end of the block below it is called the **function definition**. The keyword `def` (short for *define*) is followed by the function name, parentheses, and a colon.
 
-Important: **defining a function does not run it**. When Python reads `def`, it only notes "there is a function called `greet` with this body". The body runs only when the function is called with `greet()`. In the program above, the function is called twice, so the message appears twice.
+The body of the function is indented by 4 spaces, just like the block of an `if` or a `for`.
+
+Function names follow the same rules as variable names from Chapter 6: lowercase letters, with words separated by underscores. Choose a name that explains what the function does or produces.
+
+> [!IMPORTANT]
+> Important: **defining a function does not run it**. When Python reads `def`, it only notes "there is a function called `greet` with this body". The body runs only when the function is called with `greet()`. In the program above, the function is called twice, so the message appears twice.
 
 ### Parameters and arguments
 
@@ -108,7 +160,9 @@ Output:
 25
 ```
 
-`return side * side` means "calculate `side * side`, then hand the result to the place where this function was called". Once `square_area(5)` finishes, it is as if the text `square_area(5)` were replaced by 25. That is why you can store the result in a variable or add it to something, as in the last line (9 + 16 = 25).
+`return side * side` means "calculate `side * side`, then hand the result to the place where this function was called".
+
+Once `square_area(5)` finishes, it is as if the text `square_area(5)` were replaced by 25. That is why you can store the result in a variable or add it to something, as in the last line (9 + 16 = 25).
 
 `return` also **ends the function immediately**. Lines inside the function that come after that `return` no longer run. This is useful for leaving early:
 
@@ -133,7 +187,9 @@ teenager
 adult
 ```
 
-For age 8, `return "child"` ends the function right away, so the next check does not run. That is why the second `if` does not need to be an `elif`. A function can also return `True` or `False`. Functions like that are pleasant to read when their name starts with "is":
+For age 8, `return "child"` ends the function right away, so the next check does not run. That is why the second `if` does not need to be an `elif`.
+
+A function can also return `True` or `False`. Functions like that are pleasant to read when their name starts with "is":
 
 ```python
 >>> def is_even(n):
@@ -170,7 +226,9 @@ a = None
 b = 8
 ```
 
-The number 8 on the first line is printed by the `print` inside `double_print`. But that function has no `return`, so it does not hand anything back. A function without `return` always returns **`None`**, a special value in Python that means "no value". As a result, `a` contains `None`. If you try to calculate with it, for example `a + 1`, Python stops with an error:
+The number 8 on the first line is printed by the `print` inside `double_print`. But that function has no `return`, so it does not hand anything back.
+
+A function without `return` always returns **`None`**, a special value in Python that means "no value". As a result, `a` contains `None`. If you try to calculate with it, for example `a + 1`, Python stops with an error:
 
 ```text
 TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
@@ -208,7 +266,9 @@ Three new things appear here:
 - **Default value**: `discount_percent=0` means that you may leave this parameter out. If you do, its value is 0. In the second call, the default value is replaced by 10.
 - **Keyword arguments**: `total_price(quantity=4, price=2500)` mentions the parameter names, so the order is free. This makes a call clearer when there are many parameters.
 
-You have actually been using keyword arguments since Chapter 5: `sep` and `end` in `print` are parameters with default values. One rule: parameters that have a default value must come **after** the parameters that do not. Writing `def f(a=1, b):` causes `SyntaxError: parameter without a default follows parameter with a default`.
+You have actually been using keyword arguments since Chapter 5: `sep` and `end` in `print` are parameters with default values.
+
+One rule: parameters that have a default value must come **after** the parameters that do not. Writing `def f(a=1, b):` causes `SyntaxError: parameter without a default follows parameter with a default`.
 
 ### Scope: local and global variables
 
@@ -260,9 +320,15 @@ Traceback (most recent call last):
 UnboundLocalError: cannot access local variable 'balance' where it is not associated with a value
 ```
 
-Because there is an assignment `balance = ...` inside the function, `balance` is considered local. Python then tries to read the local `balance` on the right side, although it has not been given a value yet. This traceback also shows how to read an error that passes through a function. The bottom part is where the error happened (line 4, inside `add_to_balance`). The part above it shows where the function was called from (line 6).
+Because there is an assignment `balance = ...` inside the function, `balance` is considered local.
 
-Python has a keyword `global` for changing a global variable from inside a function, but it is best avoided. A function that quietly changes variables outside itself is hard to test and hard to trace when something goes wrong. A better way: pass the value in through a parameter, and take the result out with `return`:
+Python then tries to read the local `balance` on the right side, although it has not been given a value yet. This traceback also shows how to read an error that passes through a function.
+
+The bottom part is where the error happened (line 4, inside `add_to_balance`). The part above it shows where the function was called from (line 6).
+
+Python has a keyword `global` for changing a global variable from inside a function, but it is best avoided.
+
+A function that quietly changes variables outside itself is hard to test and hard to trace when something goes wrong. A better way: pass the value in through a parameter, and take the result out with `return`:
 
 ```python
 def add_to_balance(balance, deposit):
@@ -281,7 +347,7 @@ Output:
 
 Figure 10.2 pictures scope as boxes: a function can see outside its own box, but the main program cannot see inside it.
 
-![Variable scope: local variables live only inside the function's box, while data goes in through parameters and comes out through return.](images/ch10-scope.png)
+![Figure 10.2](images/ch10-scope.png)
 
 *Figure 10.2. Variable scope: local variables live only inside the function's box, while data goes in through parameters and comes out through return.*
 
@@ -362,7 +428,9 @@ Hello, Rina!
 Hello, Dimas!
 ```
 
-The main steps of the program are gathered in a function called `main`. The last two lines mean roughly: "if this file is run directly, call `main()`". `__name__` (two underscores on the left and on the right) is a special variable that Python fills in. Its value is `"__main__"` when the file is run with `python3 file_name.py`.
+The main steps of the program are gathered in a function called `main`. The last two lines mean roughly: "if this file is run directly, call `main()`".
+
+`__name__` (two underscores on the left and on the right) is a special variable that Python fills in. Its value is `"__main__"` when the file is run with `python3 file_name.py`.
 
 In Chapter 14 you will see when its value is different, namely when the file is reused by another program. For now, just get used to this pattern.
 
@@ -402,7 +470,9 @@ Rp0
 
 **Explanation.** The line `format_rupiah(calculate_total(15000, 3, 10))` runs from the inside out. First `calculate_total` produces 40500, and then 40500 becomes the argument of `format_rupiah`. Figure 10.1 shows the journey of the same values.
 
-**Check.** Work out one case by hand: 3 × Rp15,000 = Rp45,000, a 10% discount = Rp4,500, so Rp40,500. It matches. The edge cases are tested too: no discount (using the default value) and a quantity of 0. Because `calculate_total` returns a number, not text, its result can still be used in other calculations, for example added to the total for other items.
+**Check.** Work out one case by hand: 3 × Rp15,000 = Rp45,000, a 10% discount = Rp4,500, so Rp40,500. It matches. The edge cases are tested too: no discount (using the default value) and a quantity of 0.
+
+Because `calculate_total` returns a number, not text, its result can still be used in other calculations, for example added to the total for other items.
 
 ### Example 2: Converting temperatures both ways
 
@@ -434,7 +504,9 @@ Output:
 25.0
 ```
 
-**Explanation.** Notice the parentheses in `(f - 32) * 5 / 9`. Without them, Python would do `32 * 5 / 9` first, and the result would be wrong. The nested call on the last line is a **round-trip test**: 25 degrees Celsius is converted to Fahrenheit (77.0), then back to Celsius.
+**Explanation.** Notice the parentheses in `(f - 32) * 5 / 9`. Without them, Python would do `32 * 5 / 9` first, and the result would be wrong.
+
+The nested call on the last line is a **round-trip test**: 25 degrees Celsius is converted to Fahrenheit (77.0), then back to Celsius.
 
 **Check.** Water boils at 100 °C = 212 °F, and normal body temperature is about 37 °C = 98.6 °F. These two well-known points match. The round-trip test gives 25.0 again, so the two formulas undo each other correctly.
 
@@ -527,13 +599,15 @@ Discount: 5%
 Total: Rp136,800
 ```
 
-**Explanation.** In `ask_number`, `return int(text)` ends both the `while True` loop and the function, so no `break` is needed. The `main` function now reads like a list of steps: ask for the price, ask for the quantity, decide the discount, calculate, display. The details of each step are kept in its own function.
+**Explanation.** In `ask_number`, `return int(text)` ends both the `while True` loop and the function, so no `break` is needed.
+
+The `main` function now reads like a list of steps: ask for the price, ask for the quantity, decide the discount, calculate, display. The details of each step are kept in its own function.
 
 **Check.** 12 × Rp12,000 = Rp144,000, a 5% discount = Rp7,200, total Rp136,800. It matches. Also test a quantity of 9 (0% discount) and 10 (an edge case, 5% discount). Because `ask_number` is a function, the input check is written only once, even though it is used twice.
 
 ## Partially worked examples
 
-Fill in every `___`, then run the program and compare it with the Answer key.
+Fill in every `___`, then run the program and open the answer below the example.
 
 ### Example A
 
@@ -553,6 +627,34 @@ print(round(r, 1), pass_status(r))
 print(pass_status(r, passing_score=65))
 ```
 
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `return`; `=60`; `"Not yet passed"`.
+
+```python
+def average(a, b, c):
+    return (a + b + c) / 3
+
+def pass_status(score, passing_score=60):
+    if score >= passing_score:
+        return "Pass"
+    return "Not yet passed"
+
+r = average(70, 55, 64)
+print(round(r, 1), pass_status(r))
+print(pass_status(r, passing_score=65))
+```
+
+Output:
+
+```text
+63.0 Pass
+Not yet passed
+```
+
+</details>
+
 ### Example B
 
 Complete the function that counts how many times a letter appears in a text, ignoring the difference between uppercase and lowercase. Example: `count_letter("Eleven", "e")` returns 3.
@@ -568,9 +670,35 @@ def count_letter(text, letter):
 print(count_letter("Eleven", "e"))
 ```
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `lower`; `+=`; `return`.
+
+```python
+def count_letter(text, letter):
+    count = 0
+    for char in text.lower():
+        if char == letter.lower():
+            count += 1
+    return count
+
+print(count_letter("Eleven", "e"))
+```
+
+Output:
+
+```text
+3
+```
+
+</details>
+
 ## Common mistakes
 
-- **Forgetting `return`.** The function calculates correctly, but its result is lost:
+**Forgetting `return`.**
+
+The function calculates correctly, but its result is lost:
 
 ```python
 def add_shipping(price):
@@ -592,7 +720,9 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
 
 `add_shipping` has no `return`, so `payment` contains `None`. Correct version: add `return total` at the end of the function. If you write `print(total)` inside the function instead of `return total`, the number does appear on the screen, but the problem is still the same.
 
-- **Calling a function before it is defined.** Python reads a file from top to bottom, so when line 1 runs, `greet` does not exist yet:
+**Calling a function before it is defined.**
+
+Python reads a file from top to bottom, so when line 1 runs, `greet` does not exist yet:
 
 ```python
 greet("Rina")
@@ -613,7 +743,9 @@ NameError: name 'greet' is not defined
 
 Correct version: move the call below the definition, or use the `main()` pattern so that all calls happen on the last line.
 
-- **The wrong number of arguments.** A function with two parameters and no default values must be given two arguments:
+**The wrong number of arguments.**
+
+A function with two parameters and no default values must be given two arguments:
 
 ```python
 def rectangle_area(length, width):
@@ -634,7 +766,9 @@ TypeError: rectangle_area() missing 1 required positional argument: 'width'
 
 The message is very clear if you read it slowly: 1 positional argument that must be there, `width`, is missing. If there are too many arguments, the message says `takes 2 positional arguments but 3 were given`. Correct version: `rectangle_area(5, 3)`.
 
-- **Forgetting the parentheses in a call.** Without parentheses, the function is not called:
+**Forgetting the parentheses in a call.**
+
+Without parentheses, the function is not called:
 
 ```python
 >>> def greet():
@@ -646,9 +780,13 @@ The message is very clear if you read it slowly: 1 positional argument that must
 'Hello!'
 ```
 
-`greet` without parentheses only mentions the function, like talking about a person without calling them over. Python shows the information "this is a function" together with its memory address, which is different on every computer. In a `.py` file, a line with just `greet` does not even display anything. Correct version: always write the parentheses, `greet()`, even when there are no arguments.
+`greet` without parentheses only mentions the function, like talking about a person without calling them over. Python shows the information "this is a function" together with its memory address, which is different on every computer.
 
-- **Using a local variable outside its function.** A variable created inside a function disappears as soon as the function finishes, so using it outside causes a `NameError` (see the section on scope). Correct version: give the value back with `return`, then store it in a variable outside: `area = calculate_area(4, 3)`.
+In a `.py` file, a line with just `greet` does not even display anything. Correct version: always write the parentheses, `greet()`, even when there are no arguments.
+
+**Using a local variable outside its function.**
+
+A variable created inside a function disappears as soon as the function finishes, so using it outside causes a `NameError` (see the section on scope). Correct version: give the value back with `return`, then store it in a variable outside: `area = calculate_area(4, 3)`.
 
 ## Recall check
 
@@ -663,6 +801,8 @@ Write your answers without looking, and only then check them against the text ab
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** Predict the output of the following program before you run it.
@@ -675,103 +815,10 @@ result = square(3)
 print(result)
 ```
 
-**2.** Write a function `rectangle_area(length, width)` that returns the area of a rectangle, and a function `rectangle_perimeter(length, width)` that returns its perimeter. Example: for length 5 and width 3, the area is 15 and the perimeter is 16.
+<details>
+<summary>Answer 1</summary>
 
-**3.** Predict the output of the following program.
-
-```python
-def order(item, quantity=1, spicy=False):
-    text = f"{quantity} {item}"
-    if spicy:
-        text = text + ", spicy"
-    return text
-
-print(order("meatball soup"))
-print(order("chicken noodles", 2))
-print(order("fried rice", spicy=True))
-print(order(quantity=3, item="iced tea"))
-```
-
-**4.** The following function should return the price after an 11% tax, but the `print` on the last line causes a `TypeError`. Find the mistake and fix the function.
-
-```python
-def add_tax(price):
-    total = price + price * 11 // 100
-    print(total)
-
-final_price = add_tax(20000)
-print(final_price * 2)
-```
-
-### Medium
-
-**5.** Remember the letter grade rules from Chapter 8: 85 and above A, 70 to 84 B, 55 to 69 C, 40 to 54 D, below 40 E. Write a function `letter_grade(score)` that **returns** the letter, with no `input` and no `print` inside it. Example: `letter_grade(84)` returns `"B"`.
-
-**6.** Write a function `shipping_cost(weight, express=False)`. The base cost is Rp9,000 for a weight of up to 1 kg, plus Rp3,000 for every kg after that (the weight is in whole kg, at least 1). If `express` is `True`, the cost goes up by Rp15,000. Example: `shipping_cost(3)` returns 15000, and `shipping_cost(3, express=True)` returns 30000.
-
-**7.** Predict the output of the following program. Pay attention to which variables are local and which are global.
-
-```python
-x = 10
-
-def change(x):
-    x = x + 5
-    return x
-
-y = change(x)
-print(x, y)
-print(change(y), x)
-```
-
-**8.** Write a function `mask_number(number)` that takes a phone number as a string. The function returns a new string: the first 4 characters and the last 4 characters stay the same, while all characters in between are replaced by `*`. Example: `mask_number("081234567890")` returns `"0812****7890"`, and `mask_number("0812345678901")` returns `"0812*****8901"`.
-
-### Challenging
-
-**9.** Write a function `digit_sum(n)` that returns the sum of all digits of a non-negative integer `n`, **without** turning it into a string. Hint: `n % 10` gives the last digit, and `n // 10` removes the last digit. Example: `digit_sum(2026)` returns 10, and `digit_sum(0)` returns 0.
-
-**10.** Write a report card program built from functions. The function `ask_score(prompt)` asks for a score until the user types an integer from 0 to 100. The function `letter_grade(score)` comes from problem 5. The function `main()` asks for the scores of three subjects, then prints the average (one decimal place) and its letter grade. Sample input: 80, 120 (rejected), 75, 91. The expected output ends with "Average: 82.0" and "Letter grade: B".
-
-**11.** The following program should keep track of the shopping total of several items and print 12000, but it stops with an `UnboundLocalError`. Explain the cause, then rewrite it without a global variable that is changed inside a function.
-
-```python
-total = 0
-
-def add_purchase(price):
-    total = total + price
-
-add_purchase(5000)
-add_purchase(7000)
-print(total)
-```
-
-**12.** Write a function `is_prime(n)` that returns `True` if `n` is a prime number (see Chapter 9, problem 12) and `False` if it is not. Then write a function `next_prime(n)` that **uses** `is_prime` to return the smallest prime number greater than `n`. Example: `next_prime(10)` returns 11, `next_prime(13)` returns 17, and `next_prime(1)` returns 2.
-
-### Mixed review
-
-**13.** (Chapter 9) Predict the output of the following program.
-
-```python
-for i in range(1, 4):
-    for j in range(i, 4):
-        if j == 2:
-            continue
-        print(i, j)
-```
-
-**14.** (Chapter 3) You are in your home folder, which is still empty, and you run the following commands one by one. Predict the output of the two `ls` commands at the end.
-
-```bash
-mkdir -p projects/data
-touch projects/notes.txt
-cp projects/notes.txt projects/data/copy.txt
-mv projects/notes.txt projects/plan.txt
-ls projects
-ls projects/data
-```
-
-## Answer key
-
-**1.** Output:
+Output:
 
 ```text
 9
@@ -780,7 +827,14 @@ None
 
 The number 9 is printed by the `print` inside the function. The function has no `return`, so `result` contains `None`.
 
-**2.** One possible answer:
+</details>
+
+**2.** Write a function `rectangle_area(length, width)` that returns the area of a rectangle, and a function `rectangle_perimeter(length, width)` that returns its perimeter. Example: for length 5 and width 3, the area is 15 and the perimeter is 16.
+
+<details>
+<summary>Answer 2</summary>
+
+One possible answer:
 
 ```python
 def rectangle_area(length, width):
@@ -802,7 +856,27 @@ Output:
 
 The perimeter can also be written as `2 * length + 2 * width`. Both functions use `return`, not `print`, so their results can be used again.
 
-**3.** Output:
+</details>
+
+**3.** Predict the output of the following program.
+
+```python
+def order(item, quantity=1, spicy=False):
+    text = f"{quantity} {item}"
+    if spicy:
+        text = text + ", spicy"
+    return text
+
+print(order("meatball soup"))
+print(order("chicken noodles", 2))
+print(order("fried rice", spicy=True))
+print(order(quantity=3, item="iced tea"))
+```
+
+<details>
+<summary>Answer 3</summary>
+
+Output:
 
 ```text
 1 meatball soup
@@ -813,7 +887,23 @@ The perimeter can also be written as `2 * length + 2 * width`. Both functions us
 
 Parameters that are not filled in use their default values (`quantity=1`, `spicy=False`). In the last call, the keyword arguments make the order free.
 
-**4.** The function prints `total` but does not return it, so `final_price` contains `None`. Replace `print(total)` with `return total`:
+</details>
+
+**4.** The following function should return the price after an 11% tax, but the `print` on the last line causes a `TypeError`. Find the mistake and fix the function.
+
+```python
+def add_tax(price):
+    total = price + price * 11 // 100
+    print(total)
+
+final_price = add_tax(20000)
+print(final_price * 2)
+```
+
+<details>
+<summary>Answer 4</summary>
+
+The function prints `total` but does not return it, so `final_price` contains `None`. Replace `print(total)` with `return total`:
 
 ```python
 def add_tax(price):
@@ -832,7 +922,16 @@ Output:
 
 The price after tax is 20,000 + 2,200 = 22,200, and multiplied by 2 it becomes 44,400.
 
-**5.** One possible answer:
+</details>
+
+### Medium
+
+**5.** Remember the letter grade rules from Chapter 8: 85 and above A, 70 to 84 B, 55 to 69 C, 40 to 54 D, below 40 E. Write a function `letter_grade(score)` that **returns** the letter, with no `input` and no `print` inside it. Example: `letter_grade(84)` returns `"B"`.
+
+<details>
+<summary>Answer 5</summary>
+
+One possible answer:
 
 ```python
 def letter_grade(score):
@@ -850,7 +949,16 @@ def letter_grade(score):
 
 Because `return` ends the function immediately, `elif` is not needed. An `if`, `elif`, `else` chain that fills a variable, followed by a single `return` at the end, is also correct.
 
-**6.** One possible answer:
+</details>
+
+**6.** Write a function `shipping_cost(weight, express=False)`. The base cost is Rp9,000 for a weight of up to 1 kg, plus Rp3,000 for every kg after that (the weight is in whole kg, at least 1).
+
+If `express` is `True`, the cost goes up by Rp15,000. Example: `shipping_cost(3)` returns 15000, and `shipping_cost(3, express=True)` returns 30000.
+
+<details>
+<summary>Answer 6</summary>
+
+One possible answer:
 
 ```python
 def shipping_cost(weight, express=False):
@@ -863,7 +971,26 @@ def shipping_cost(weight, express=False):
 
 For 3 kg: 9,000 + 2 × 3,000 = 15,000, plus 15,000 for express. `if express:` does the same here as `if express == True:`, but it is shorter.
 
-**7.** Output:
+</details>
+
+**7.** Predict the output of the following program. Pay attention to which variables are local and which are global.
+
+```python
+x = 10
+
+def change(x):
+    x = x + 5
+    return x
+
+y = change(x)
+print(x, y)
+print(change(y), x)
+```
+
+<details>
+<summary>Answer 7</summary>
+
+Output:
 
 ```text
 10 15
@@ -872,7 +999,14 @@ For 3 kg: 9,000 + 2 × 3,000 = 15,000, plus 15,000 for express. `if express:` do
 
 The parameter `x` inside `change` is a local variable that just happens to have the same name as the global `x`. Assigning a new value to it does not change the global `x`, which stays 10. The second call is `change(15)`, which returns 20.
 
-**8.** One possible answer:
+</details>
+
+**8.** Write a function `mask_number(number)` that takes a phone number as a string. The function returns a new string: the first 4 characters and the last 4 characters stay the same, while all characters in between are replaced by `*`. Example: `mask_number("081234567890")` returns `"0812****7890"`, and `mask_number("0812345678901")` returns `"0812*****8901"`.
+
+<details>
+<summary>Answer 8</summary>
+
+One possible answer:
 
 ```python
 def mask_number(number):
@@ -891,7 +1025,16 @@ Output:
 
 The number of stars is the length of the phone number minus the 8 characters that stay. The slices `number[:4]` and `number[-4:]` come from Chapter 7, and `"*" * middle` repeats the star (Chapter 6).
 
-**9.** One possible answer:
+</details>
+
+### Challenging
+
+**9.** Write a function `digit_sum(n)` that returns the sum of all digits of a non-negative integer `n`, **without** turning it into a string. Hint: `n % 10` gives the last digit, and `n // 10` removes the last digit. Example: `digit_sum(2026)` returns 10, and `digit_sum(0)` returns 0.
+
+<details>
+<summary>Answer 9</summary>
+
+One possible answer:
 
 ```python
 def digit_sum(n):
@@ -913,7 +1056,16 @@ Output:
 
 The trace table for 2026: the digits taken are 6, 2, 0, 2, and `n` becomes 202, 20, 2, 0. For `n = 0`, the loop never runs and the function returns 0. Changing `n` inside the function is safe, because `n` is a local variable.
 
-**10.** One possible answer:
+</details>
+
+**10.** Write a report card program built from functions. The function `ask_score(prompt)` asks for a score until the user types an integer from 0 to 100. The function `letter_grade(score)` comes from problem 5.
+
+The function `main()` asks for the scores of three subjects, then prints the average (one decimal place) and its letter grade. Sample input: 80, 120 (rejected), 75, 91. The expected output ends with "Average: 82.0" and "Letter grade: B".
+
+<details>
+<summary>Answer 10</summary>
+
+One possible answer:
 
 ```python
 def ask_score(prompt):
@@ -961,7 +1113,27 @@ Letter grade: B
 
 `isdigit()` already rejects negative numbers, so there is no need to check the lower limit of 0. `letter_grade` also works for an average of type `float` such as 82.0. The function from problem 5 is reused without any change: that is what functions are for.
 
-**11.** Because there is an assignment `total = ...` inside the function, Python treats `total` as a local variable. The right side, `total + price`, tries to read the local `total`, which has no value yet. The correct version passes the total in through a parameter and takes the result out with `return`:
+</details>
+
+**11.** The following program should keep track of the shopping total of several items and print 12000, but it stops with an `UnboundLocalError`. Explain the cause, then rewrite it without a global variable that is changed inside a function.
+
+```python
+total = 0
+
+def add_purchase(price):
+    total = total + price
+
+add_purchase(5000)
+add_purchase(7000)
+print(total)
+```
+
+<details>
+<summary>Answer 11</summary>
+
+Because there is an assignment `total = ...` inside the function, Python treats `total` as a local variable.
+
+The right side, `total + price`, tries to read the local `total`, which has no value yet. The correct version passes the total in through a parameter and takes the result out with `return`:
 
 ```python
 def add_purchase(total, price):
@@ -981,7 +1153,16 @@ Output:
 
 Writing `global total` inside the function also removes the error, but it is best avoided, because the function would then quietly change things outside itself.
 
-**12.** One possible answer:
+</details>
+
+**12.** Write a function `is_prime(n)` that returns `True` if `n` is a prime number (see Chapter 9, problem 12) and `False` if it is not. Then write a function `next_prime(n)` that **uses** `is_prime` to return the smallest prime number greater than `n`.
+
+Example: `next_prime(10)` returns 11, `next_prime(13)` returns 17, and `next_prime(1)` returns 2.
+
+<details>
+<summary>Answer 12</summary>
+
+One possible answer:
 
 ```python
 def is_prime(n):
@@ -1011,7 +1192,24 @@ Output:
 
 Inside a function, `return False` replaces both the flag and the `break` from Chapter 9: as soon as one divisor is found, the function is finished. `next_prime` tries candidates one by one and does not need to know how to check for a prime.
 
-**13.** Output:
+</details>
+
+### Mixed review
+
+**13.** (Chapter 9) Predict the output of the following program.
+
+```python
+for i in range(1, 4):
+    for j in range(i, 4):
+        if j == 2:
+            continue
+        print(i, j)
+```
+
+<details>
+<summary>Answer 13</summary>
+
+Output:
 
 ```text
 1 1
@@ -1020,9 +1218,27 @@ Inside a function, `return False` replaces both the flag and the `break` from Ch
 3 3
 ```
 
-The inner loop starts at `i`, so it gets shorter and shorter. For `i = 1`, `j` runs through 1, 2, 3; for `i = 2`, `j` runs through 2, 3; for `i = 3`, only 3. Every time `j` is 2, `continue` skips the `print`, so the pairs (1, 2) and (2, 2) are not printed.
+The inner loop starts at `i`, so it gets shorter and shorter. For `i = 1`, `j` runs through 1, 2, 3; for `i = 2`, `j` runs through 2, 3; for `i = 3`, only 3.
 
-**14.** Output of the two `ls` commands:
+Every time `j` is 2, `continue` skips the `print`, so the pairs (1, 2) and (2, 2) are not printed.
+
+</details>
+
+**14.** (Chapter 3) You are in your home folder, which is still empty, and you run the following commands one by one. Predict the output of the two `ls` commands at the end.
+
+```bash
+mkdir -p projects/data
+touch projects/notes.txt
+cp projects/notes.txt projects/data/copy.txt
+mv projects/notes.txt projects/plan.txt
+ls projects
+ls projects/data
+```
+
+<details>
+<summary>Answer 14</summary>
+
+Output of the two `ls` commands:
 
 ```console
 $ mkdir -p projects/data
@@ -1037,47 +1253,7 @@ copy.txt
 
 `cp` makes a copy in `data/`, while `mv` renames the original file, so `notes.txt` no longer exists. The copy is still called `copy.txt`.
 
-**Blanks in Example A.** In order: `return`; `=60`; `"Not yet passed"`.
-
-```python
-def average(a, b, c):
-    return (a + b + c) / 3
-
-def pass_status(score, passing_score=60):
-    if score >= passing_score:
-        return "Pass"
-    return "Not yet passed"
-
-r = average(70, 55, 64)
-print(round(r, 1), pass_status(r))
-print(pass_status(r, passing_score=65))
-```
-
-Output:
-
-```text
-63.0 Pass
-Not yet passed
-```
-
-**Blanks in Example B.** In order: `lower`; `+=`; `return`.
-
-```python
-def count_letter(text, letter):
-    count = 0
-    for char in text.lower():
-        if char == letter.lower():
-            count += 1
-    return count
-
-print(count_letter("Eleven", "e"))
-```
-
-Output:
-
-```text
-3
-```
+</details>
 
 ## Further reading
 
@@ -1088,4 +1264,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 9](09-loops.md) | [All chapters](README.md) | [Chapter 11 →](11-lists-and-tuples.md)
+[← Chapter 9](09-loops.md) · [All chapters](README.md) · [Chapter 11 →](11-lists-and-tuples.md)

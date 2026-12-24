@@ -1,12 +1,53 @@
 # Chapter 16. Branches, merging, and GitHub
 
-After this chapter, you will be able to try new ideas on a separate branch without breaking the main version, then bring them back with a merge, including resolving conflicts. You will also be able to send and fetch history to and from another repository (a remote) with push, pull, and clone, and you will know the steps for connecting your project to GitHub.
+[← Chapter 15](15-git-basics-saving-the-history-of-your-work.md) · [All chapters](README.md) · [Chapter 17 →](17-final-projects-and-mixed-review.md)
 
-**Prerequisites:** Chapter 15 (Git basics). Some examples and exercises also use `echo` (Chapter 3), `grep` (Chapter 4), and reading files (Chapter 14).
+> [!NOTE]
+> After this chapter, you will be able to try new ideas on a separate branch without breaking the main version, then bring them back with a merge, including resolving conflicts.
+>
+> You will also be able to send and fetch history to and from another repository (a remote) with push, pull, and clone, and you will know the steps for connecting your project to GitHub.
+>
+> **Prerequisites:** Chapter 15 (Git basics). Some examples and exercises also use `echo` (Chapter 3), `grep` (Chapter 4), and reading files (Chapter 14).
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Setting up a practice project](#setting-up-a-practice-project)
+  - [Branches: separate lines of work](#branches-separate-lines-of-work)
+  - [Creating and switching branches: `git switch`](#creating-and-switching-branches-git-switch)
+  - [Merging: `git merge` and fast-forward](#merging-git-merge-and-fast-forward)
+  - [Merge commits: two lines that both moved](#merge-commits-two-lines-that-both-moved)
+  - [Merge conflicts](#merge-conflicts)
+  - [Remotes: a repository somewhere else](#remotes-a-repository-somewhere-else)
+  - [GitHub](#github)
+- [Worked examples](#worked-examples)
+  - [Example 1: Trying an idea, then throwing it away](#example-1-trying-an-idea-then-throwing-it-away)
+  - [Example 2: Resolving a conflict by keeping both sides](#example-2-resolving-a-conflict-by-keeping-both-sides)
+  - [Example 3: Push rejected because the remote has moved ahead](#example-3-push-rejected-because-the-remote-has-moved-ahead)
+  - [Example 4: Sending a feature branch to the remote](#example-4-sending-a-feature-branch-to-the-remote)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-In Chapter 15, your history was one straight line. In real work, you often try things that may not work out, while the version that already runs must stay safe. Branches give you room for that. On a team, each person works on their own branch, and then the results are merged.
+In Chapter 15, your history was one straight line. In real work, you often try things that may not work out, while the version that already runs must stay safe.
+
+Branches give you room for that. On a team, each person works on their own branch, and then the results are merged.
 
 Remotes and GitHub give you a backup outside your laptop and a way to work with others. Most open source projects, including the machine learning libraries you will use, are developed on GitHub. A few small projects on GitHub also make a simple portfolio.
 
@@ -153,7 +194,9 @@ Deleted branch feature-late-fee (was 85cfd82).
 
 ### Merge commits: two lines that both moved
 
-A fast-forward is possible only when one of the lines has stood still. Now for the more common situation. On the branch `new-readme`, you create a **README.md** file, which is a file that explains the project. The ending `.md` stands for **Markdown**, a simple text format; a line that starts with `#` becomes a heading.
+A fast-forward is possible only when one of the lines has stood still.
+
+Now for the more common situation. On the branch `new-readme`, you create a **README.md** file, which is a file that explains the project. The ending `.md` stands for **Markdown**, a simple text format; a line that starts with `#` becomes a heading.
 
 ```console
 $ git switch -c new-readme
@@ -219,11 +262,13 @@ $ git branch -d new-readme
 Deleted branch new-readme (was bb540f3).
 ```
 
-This time Git made a **merge commit**, which is a commit with **two parents** that joins the two lines. `Merge made by the 'ort' strategy` only gives the name of Git's automatic merge method (*ort*). Reading from the bottom, `|/` is where the history splits, and `|\` is where the two lines come together in the merge commit.
+This time Git made a **merge commit**, which is a commit with **two parents** that joins the two lines. `Merge made by the 'ort' strategy` only gives the name of Git's automatic merge method (*ort*).
+
+Reading from the bottom, `|/` is where the history splits, and `|\` is where the two lines come together in the merge commit.
 
 A merge commit needs a message, so we gave it `-m`. Without `-m`, Git opens an editor with the default message `Merge branch 'new-readme'`; save and close the editor (in Vim: `Esc`, `:wq`, Enter).
 
-![Left: fast-forward, the main label simply moves forward. Right: a merge commit with two parents joins two lines.](images/ch16-branch-merge.png)
+![Figure 16.1](images/ch16-branch-merge.png)
 
 *Figure 16.1. Left: fast-forward, the main label simply moves forward. Right: a merge commit with two parents joins two lines.*
 
@@ -301,7 +346,9 @@ Unmerged paths:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
-`Auto-merging` means that Git tried to merge automatically. `CONFLICT (content)` means that there is a conflict in the contents of `bill.py`, and the last line tells you what to do: fix the conflicts, then commit. `git status` lists the file as `both modified` (changed on both sides) and mentions `git merge --abort`, which cancels the merge.
+`Auto-merging` means that Git tried to merge automatically. `CONFLICT (content)` means that there is a conflict in the contents of `bill.py`, and the last line tells you what to do: fix the conflicts, then commit.
+
+`git status` lists the file as `both modified` (changed on both sides) and mentions `git merge --abort`, which cancels the merge.
 
 Look at the contents of the file:
 
@@ -399,7 +446,9 @@ The three main commands:
 - **`git pull`**: fetches new commits from the remote and merges them into your branch.
 - **`git clone`**: makes a complete copy of a remote, including its whole history, in a new folder.
 
-A remote does not have to be on the internet; another folder on the same computer works too, so you can practice offline. Create a practice "server" with `git init --bare`. A **bare** repository holds only what is normally inside `.git`, with no working folder, because its only job is to receive the commits people send.
+A remote does not have to be on the internet; another folder on the same computer works too, so you can practice offline. Create a practice "server" with `git init --bare`.
+
+A **bare** repository holds only what is normally inside `.git`, with no working folder, because its only job is to receive the commits people send.
 
 ```console
 $ cd ~
@@ -412,7 +461,9 @@ origin  /home/alex/server/rent-bill.git (fetch)
 origin  /home/alex/server/rent-bill.git (push)
 ```
 
-`git remote add origin ...` registers a remote under the name **origin**, the usual name for the main remote, together with its address. The `.git` ending on the folder name is only a convention for bare repositories. `git remote -v` lists the remotes: the same address is used both for getting commits (*fetch*) and for sending them (*push*).
+`git remote add origin ...` registers a remote under the name **origin**, the usual name for the main remote, together with its address.
+
+The `.git` ending on the folder name is only a convention for bare repositories. `git remote -v` lists the remotes: the same address is used both for getting commits (*fetch*) and for sending them (*push*).
 
 Send the `main` branch to origin:
 
@@ -428,9 +479,13 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 ```
 
-`* [new branch] main -> main` means that your local `main` was sent and became a new branch `main` on the remote. The `-u` option (from *upstream*) connects your local `main` with `origin/main`, the copy of the remote's `main`, so that from now on `git push` or `git pull` is enough. `git status` now compares with the remote: *up to date* means that nothing is behind. In your terminal, push may print extra progress lines such as `Enumerating objects`.
+`* [new branch] main -> main` means that your local `main` was sent and became a new branch `main` on the remote.
 
-![Two local copies exchange commits through one remote: push sends, pull fetches, clone makes a new copy.](images/ch16-remote.png)
+The `-u` option (from *upstream*) connects your local `main` with `origin/main`, the copy of the remote's `main`, so that from now on `git push` or `git pull` is enough.
+
+`git status` now compares with the remote: *up to date* means that nothing is behind. In your terminal, push may print extra progress lines such as `Enumerating objects`.
+
+![Figure 16.2](images/ch16-remote.png)
 
 *Figure 16.2. Two local copies exchange commits through one remote: push sends, pull fetches, clone makes a new copy.*
 
@@ -489,7 +544,9 @@ How to use: python3 bill.py
 
 ### GitHub
 
-**GitHub** is an internet service that stores Git repositories as remotes and adds features for working together. Git is the program; GitHub is one of the places to keep a remote. The steps in this section need an internet connection and an account, and the look of the site may change a little over time.
+**GitHub** is an internet service that stores Git repositories as remotes and adds features for working together. Git is the program; GitHub is one of the places to keep a remote.
+
+The steps in this section need an internet connection and an account, and the look of the site may change a little over time.
 
 **Creating an account and an empty repository.**
 
@@ -523,7 +580,9 @@ $ cat ~/.ssh/id_ed25519.pub
 $ ssh -T git@github.com
 ```
 
-`ssh-keygen` creates two files in `~/.ssh` (press Enter to accept the default location). `id_ed25519.pub` is the **public key**, which you may share: paste its contents into GitHub through **Settings**, **SSH and GPG keys**, **New SSH key**. `id_ed25519` without `.pub` is the **private key**, which you must never share. `ssh -T git@github.com` tests the connection; on the first connection, answer `yes` when it asks whether you want to continue. An SSH remote address looks like `git@github.com:your-name/rent-bill.git`.
+`ssh-keygen` creates two files in `~/.ssh` (press Enter to accept the default location). `id_ed25519.pub` is the **public key**, which you may share: paste its contents into GitHub through **Settings**, **SSH and GPG keys**, **New SSH key**.
+
+`id_ed25519` without `.pub` is the **private key**, which you must never share. `ssh -T git@github.com` tests the connection; on the first connection, answer `yes` when it asks whether you want to continue. An SSH remote address looks like `git@github.com:your-name/rent-bill.git`.
 
 **Never upload secrets.** Passwords, tokens, and private keys must not go into a repository, especially a public one, because there are programs that constantly scan GitHub looking for them.
 
@@ -533,7 +592,9 @@ $ ssh -T git@github.com
 2. Change files, run them, then `git add` and `git commit`, as often as you need.
 3. `git push` when you are done.
 
-**Pull requests.** On a team, changes usually do not go straight into `main`. You push a feature branch to GitHub (Example 4), then open a **pull request** (PR): a request to merge that branch. Your teammates read it and comment on it, then someone clicks the merge button on the site. After that, run `git switch main` and `git pull` on your computer.
+**Pull requests.** On a team, changes usually do not go straight into `main`. You push a feature branch to GitHub (Example 4), then open a **pull request** (PR): a request to merge that branch.
+
+Your teammates read it and comment on it, then someone clicks the merge button on the site. After that, run `git switch main` and `git pull` on your computer.
 
 A summary of the commands in this chapter:
 
@@ -730,7 +791,9 @@ hint: invocation.
 fatal: Need to specify how to reconcile divergent branches.
 ```
 
-The commit from the second copy has been fetched, but both sides have new commits, so the history has split (*divergent branches*). Git asks you to choose how to bring them together, and the hint gives three choices. The simplest choice for beginners is a merge, which is `pull.rebase false`. Set it once, globally:
+The commit from the second copy has been fetched, but both sides have new commits, so the history has split (*divergent branches*).
+
+Git asks you to choose how to bring them together, and the hint gives three choices. The simplest choice for beginners is a merge, which is `pull.rebase false`. Set it once, globally:
 
 ```console
 $ git config --global pull.rebase false
@@ -808,7 +871,7 @@ To /home/alex/server/rent-bill.git
 
 ## Partially worked examples
 
-Fill in each `___`, then compare with the Answer key.
+Fill in each `___`, then open the answer below the example.
 
 ### Example A
 
@@ -823,6 +886,32 @@ $ git switch ___
 $ git ___ feature-menu
 $ git branch ___ feature-menu
 ```
+
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `-c`; `main`; `merge`; `-d`. The full session:
+
+```console
+$ git switch -c feature-menu
+Switched to a new branch 'feature-menu'
+$ echo "Iced orange juice: 5000" >> menu.txt
+$ git add menu.txt
+$ git commit -m "Add iced orange juice"
+[feature-menu 95eaa47] Add iced orange juice
+ 1 file changed, 1 insertion(+)
+$ git switch main
+Switched to branch 'main'
+$ git merge feature-menu
+Updating 0e41309..95eaa47
+Fast-forward
+ menu.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git branch -d feature-menu
+Deleted branch feature-menu (was 95eaa47).
+```
+
+</details>
 
 ### Example B
 
@@ -844,6 +933,34 @@ The residents agree that Monday is Rani's turn. Delete lines number \_\_\_, \_\_
 $ git ___ schedule.txt
 $ git ___ -m "Merge swap-chores"
 ```
+
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: 2; 3; 4; 6 (the marker `<<<<<<< HEAD`, the line `Monday: Dika`, the marker `=======`, and the marker `>>>>>>> swap-chores`); `add`; `commit`. The full session:
+
+```console
+$ cat schedule.txt
+House chore schedule
+<<<<<<< HEAD
+Monday: Dika
+=======
+Monday: Rani
+>>>>>>> swap-chores
+Tuesday: Wulan
+$ echo "House chore schedule" > schedule.txt
+$ echo "Monday: Rani" >> schedule.txt
+$ echo "Tuesday: Wulan" >> schedule.txt
+$ git add schedule.txt
+$ git commit -m "Merge swap-chores"
+[main 75f0416] Merge swap-chores
+$ cat schedule.txt
+House chore schedule
+Monday: Rani
+Tuesday: Wulan
+```
+
+</details>
 
 ## Common mistakes
 
@@ -870,7 +987,9 @@ fatal: invalid reference: change-titel
 
 *Invalid reference* means that there is no branch with that name. Check the spelling with `git branch`, or type part of the name and press Tab (Chapter 2).
 
-**Leaving a conflict marker behind.** You forget to delete one `=======` line, then commit. A Python program fails right away with a `SyntaxError`, but a README gives no error at all. Before `git add`, search for leftover markers with `grep` (Chapter 4), for example `grep -n "=======" README.md`; no output means that the file is clean.
+**Leaving a conflict marker behind.** You forget to delete one `=======` line, then commit. A Python program fails right away with a `SyntaxError`, but a README gives no error at all.
+
+Before `git add`, search for leftover markers with `grep` (Chapter 4), for example `grep -n "=======" README.md`; no output means that the file is clean.
 
 **Pushing a new branch without `-u`.**
 
@@ -890,7 +1009,9 @@ upstream, see 'push.autoSetupRemote' in 'git help config'.
 
 The branch `feature-wifi` has no matching branch (*upstream*) on the remote yet, so Git does not know where to send it. The fix is in the message: `git push --set-upstream origin feature-wifi`, which is the same as `git push -u origin feature-wifi`.
 
-**Uploading secrets to GitHub.** You save a token in `notes.txt`, then push to a public repository. Deleting the file and pushing again is not enough, because the token is still in the history. The right way: revoke the token immediately in your GitHub settings, create a new one, and from the start list secret files in `.gitignore` (Chapter 15).
+**Uploading secrets to GitHub.** You save a token in `notes.txt`, then push to a public repository. Deleting the file and pushing again is not enough, because the token is still in the history.
+
+The right way: revoke the token immediately in your GitHub settings, create a new one, and from the start list secret files in `.gitignore` (Chapter 15).
 
 ## Recall check
 
@@ -905,15 +1026,87 @@ Write your answers without looking, then check them against the sections above.
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 ### Easy
 
 **1.** In a repository that has only the branch `main`, you run `git switch -c feature-a`, then `git switch -c feature-b`, then `git switch feature-a`. Predict the output of `git branch`.
 
+<details>
+<summary>Answer 1</summary>
+
+The output:
+
+```console
+$ git switch -c feature-a
+Switched to a new branch 'feature-a'
+$ git switch -c feature-b
+Switched to a new branch 'feature-b'
+$ git switch feature-a
+Switched to branch 'feature-a'
+$ git branch
+* feature-a
+  feature-b
+  main
+```
+
+Branches are listed in alphabetical order, and `*` marks the current branch.
+
+</details>
+
 **2.** Write the commands to create a branch `feature-wifi` and switch to it at the same time, then go back to `main`, then delete `feature-wifi`.
+
+<details>
+<summary>Answer 2</summary>
+
+The commands:
+
+```console
+$ git switch -c feature-wifi
+Switched to a new branch 'feature-wifi'
+$ git switch main
+Switched to branch 'main'
+$ git branch -d feature-wifi
+Deleted branch feature-wifi (was e01087b).
+```
+
+`-d` works because `feature-wifi` has no commits that are missing from `main`. You cannot delete the branch you are currently on, so switch to `main` first.
+
+</details>
 
 **3.** Explain in your own words the difference between a fast-forward merge and a merge commit. When does each one happen?
 
-**4.** Match each term with its meaning: (a) remote, (b) origin, (c) push, (d) pull, (e) clone. Meanings: (1) sending commits to a remote; (2) the usual name for the main remote; (3) copying a whole remote repository into a new folder; (4) a copy of the repository somewhere else; (5) fetching commits from a remote and merging them.
+<details>
+<summary>Answer 3</summary>
+
+Sample answer: a fast-forward happens when the branch you merge into has had no new commits since the other branch was created; Git only moves the label forward, without a new commit.
+
+A merge commit happens when both branches have new commits; Git makes a new commit with two parents that joins them.
+
+</details>
+
+**4.** Match each term with its meaning:
+
+(a) remote,
+
+(b) origin,
+
+(c) push,
+
+(d) pull,
+
+(e) clone. Meanings: (1) sending commits to a remote; (2) the usual name for the main remote; (3) copying a whole remote repository into a new folder; (4) a copy of the repository somewhere else; (5) fetching commits from a remote and merging them.
+
+<details>
+<summary>Answer 4</summary>
+
+(a) 4,  
+(b) 2,  
+(c) 1,  
+(d) 5,  
+(e) 3.
+
+</details>
 
 ### Medium
 
@@ -931,94 +1124,10 @@ $ git commit -m "Add opening hours"
 $ git merge add-coffee -m "Merge add-coffee"
 ```
 
-**6.** A merge gives the following conflict in `prices.txt`. Both new prices are correct (tea and coffee). Write the final contents of the file, then the commands that finish the merge.
+<details>
+<summary>Answer 5</summary>
 
-```text
-Price list
-<<<<<<< HEAD
-Tea: 4000
-=======
-Coffee: 5000
->>>>>>> add-coffee
-```
-
-**7.** Someone runs `git branch -d try-color` and gets the message `error: the branch 'try-color' is not fully merged.` What does it mean? Name two things they can do, depending on whether the work on that branch is still needed.
-
-**8.** Rina has a local repository `college-notes` (branch `main`, no remote yet) and has created an empty repository on GitHub with the address `https://github.com/rina-learns/college-notes.git`. Write the commands to connect and send it. What should Rina type when Git asks for `Password`?
-
-### Challenging
-
-**9.** Simulate working from a laptop and an office computer without the internet. Starting from your home folder: create a bare remote `server/recipe.git`, clone it as `laptop` and `office`, create `recipe.txt` and commit it in `laptop`, then push, then fetch it in `office` and show the contents of the file. Write all the commands.
-
-**10.** After a conflict was resolved, the following program fails to run. Find the mistake, explain it using the error message, and write the correct version if the agreed rate is 2500.
-
-```text
-$ cat shipping.py
-rate = 2500
-=======
-distance = 4
-print(f"Shipping: Rp{rate * distance}")
-$ python3 shipping.py
-  File "/home/alex/shipping.py", line 2
-    =======
-    ^^
-SyntaxError: invalid syntax
-```
-
-**11.** Write a program `check_conflicts.py` that asks for a file name, then prints the number and contents of every line that starts with `<<<<<<<`, `=======`, or `>>>>>>>`. If there are none, print `No conflict markers.` Example: for a `README.md` with the contents from Example 2 before the conflict was resolved, the output is:
-
-```text
-File name: README.md
-Line 4: <<<<<<< HEAD
-Line 6: =======
-Line 8: >>>>>>> payment-rules
-```
-
-**12.** Andi (computer `a`) and Sari (computer `b`) use the same remote. Each of them makes a different commit. Andi pushes first. When Sari runs `git pull`, the message `fatal: Need to specify how to reconcile divergent branches.` appears. Explain why, then write the commands Sari must run until the commit has been sent.
-
-### Mixed review
-
-**13.** (Chapter 15) You changed `menu.py` and `prices.py`, then ran `git add .`. It turns out that the change in `prices.py` is wrong and must be thrown away completely, while `menu.py` is ready to commit. Write the commands, including the commit of `menu.py`.
-
-**14.** (Chapter 13) Write a function `average(scores)` that returns the average of a list of numbers and rejects an empty list with `raise ValueError("The score list is empty")`. Example: `average([80, 90, 70])` gives `80.0`.
-
-## Answer key
-
-**1.** The output:
-
-```console
-$ git switch -c feature-a
-Switched to a new branch 'feature-a'
-$ git switch -c feature-b
-Switched to a new branch 'feature-b'
-$ git switch feature-a
-Switched to branch 'feature-a'
-$ git branch
-* feature-a
-  feature-b
-  main
-```
-
-Branches are listed in alphabetical order, and `*` marks the current branch.
-
-**2.** The commands:
-
-```console
-$ git switch -c feature-wifi
-Switched to a new branch 'feature-wifi'
-$ git switch main
-Switched to branch 'main'
-$ git branch -d feature-wifi
-Deleted branch feature-wifi (was e01087b).
-```
-
-`-d` works because `feature-wifi` has no commits that are missing from `main`. You cannot delete the branch you are currently on, so switch to `main` first.
-
-**3.** Sample answer: a fast-forward happens when the branch you merge into has had no new commits since the other branch was created; Git only moves the label forward, without a new commit. A merge commit happens when both branches have new commits; Git makes a new commit with two parents that joins them.
-
-**4.** (a) 4, (b) 2, (c) 1, (d) 5, (e) 3.
-
-**5.** A merge commit, because `main` and `add-coffee` both have new commits. There are four commits: the first one, one on each of the two branches, and the merge commit.
+A merge commit, because `main` and `add-coffee` both have new commits. There are four commits: the first one, one on each of the two branches, and the merge commit.
 
 ```console
 $ git merge add-coffee -m "Merge add-coffee"
@@ -1034,7 +1143,23 @@ $ git log --oneline --graph --all
 * e01087b Add menu
 ```
 
-**6.** The final contents of `prices.txt`:
+</details>
+
+**6.** A merge gives the following conflict in `prices.txt`. Both new prices are correct (tea and coffee). Write the final contents of the file, then the commands that finish the merge.
+
+```text
+Price list
+<<<<<<< HEAD
+Tea: 4000
+=======
+Coffee: 5000
+>>>>>>> add-coffee
+```
+
+<details>
+<summary>Answer 6</summary>
+
+The final contents of `prices.txt`:
 
 ```text
 Price list
@@ -1075,9 +1200,23 @@ Tea: 4000
 Coffee: 5000
 ```
 
-**7.** The branch `try-color` contains commits that have not been merged, so deleting it throws that work away. If the work is still needed, merge it first (`git switch main`, `git merge try-color`), then run `git branch -d try-color`. If not, force the deletion with `git branch -D try-color`.
+</details>
 
-**8.** The commands (run in the folder `college-notes`):
+**7.** Someone runs `git branch -d try-color` and gets the message `error: the branch 'try-color' is not fully merged.` What does it mean? Name two things they can do, depending on whether the work on that branch is still needed.
+
+<details>
+<summary>Answer 7</summary>
+
+The branch `try-color` contains commits that have not been merged, so deleting it throws that work away. If the work is still needed, merge it first (`git switch main`, `git merge try-color`), then run `git branch -d try-color`. If not, force the deletion with `git branch -D try-color`.
+
+</details>
+
+**8.** Rina has a local repository `college-notes` (branch `main`, no remote yet) and has created an empty repository on GitHub with the address `https://github.com/rina-learns/college-notes.git`. Write the commands to connect and send it. What should Rina type when Git asks for `Password`?
+
+<details>
+<summary>Answer 8</summary>
+
+The commands (run in the folder `college-notes`):
 
 ```console
 $ git remote add origin https://github.com/rina-learns/college-notes.git
@@ -1086,7 +1225,18 @@ $ git push -u origin main
 
 When asked for `Username`, type `rina-learns`. When asked for `Password`, paste a personal access token, not the GitHub account password. With SSH, the address is `git@github.com:rina-learns/college-notes.git` and Git does not ask for a password.
 
-**9.** One possible answer:
+</details>
+
+### Challenging
+
+**9.** Simulate working from a laptop and an office computer without the internet.
+
+Starting from your home folder: create a bare remote `server/recipe.git`, clone it as `laptop` and `office`, create `recipe.txt` and commit it in `laptop`, then push, then fetch it in `office` and show the contents of the file. Write all the commands.
+
+<details>
+<summary>Answer 9</summary>
+
+One possible answer:
 
 ```console
 $ git init --bare server/recipe.git
@@ -1119,7 +1269,27 @@ Fried rice: rice, eggs, soy sauce
 
 The warning `You appear to have cloned an empty repository` means that the remote is still empty; that is normal. A clone is already connected to origin, so `git push` is enough.
 
-**10.** Line 2 contains a leftover `=======` marker, and the error message points to exactly that line (`line 2`). Most likely the `<<<<<<<` and `>>>>>>>` lines and the other version were deleted, but `=======` was forgotten. The correct version:
+</details>
+
+**10.** After a conflict was resolved, the following program fails to run. Find the mistake, explain it using the error message, and write the correct version if the agreed rate is 2500.
+
+```text
+$ cat shipping.py
+rate = 2500
+=======
+distance = 4
+print(f"Shipping: Rp{rate * distance}")
+$ python3 shipping.py
+  File "/home/alex/shipping.py", line 2
+    =======
+    ^^
+SyntaxError: invalid syntax
+```
+
+<details>
+<summary>Answer 10</summary>
+
+Line 2 contains a leftover `=======` marker, and the error message points to exactly that line (`line 2`). Most likely the `<<<<<<<` and `>>>>>>>` lines and the other version were deleted, but `=======` was forgotten. The correct version:
 
 ```python
 rate = 2500
@@ -1133,7 +1303,23 @@ The output:
 Shipping: Rp10000
 ```
 
-**11.** One possible answer:
+</details>
+
+**11.** Write a program `check_conflicts.py` that asks for a file name, then prints the number and contents of every line that starts with `<<<<<<<`, `=======`, or `>>>>>>>`.
+
+If there are none, print `No conflict markers.` Example: for a `README.md` with the contents from Example 2 before the conflict was resolved, the output is:
+
+```text
+File name: README.md
+Line 4: <<<<<<< HEAD
+Line 6: =======
+Line 8: >>>>>>> payment-rules
+```
+
+<details>
+<summary>Answer 11</summary>
+
+One possible answer:
 
 ```python
 file_name = input("File name: ")
@@ -1162,7 +1348,16 @@ Line 8: >>>>>>> payment-rules
 
 Every marker is exactly 7 characters long, so it is enough to check the slice `line[:7]` (Chapter 7) with `in` (Chapter 11). `found_marker` is the flag pattern from Chapter 9. Also test it with a clean file, which should print `No conflict markers.` Another way, with `enumerate`, is also correct.
 
-**12.** Sari's history and the remote's have split: each has a commit that the other does not have, so Git needs to know how to bring them together. Sari's commands:
+</details>
+
+**12.** Andi (computer `a`) and Sari (computer `b`) use the same remote. Each of them makes a different commit. Andi pushes first.
+
+When Sari runs `git pull`, the message `fatal: Need to specify how to reconcile divergent branches.` appears. Explain why, then write the commands Sari must run until the commit has been sent.
+
+<details>
+<summary>Answer 12</summary>
+
+Sari's history and the remote's have split: each has a commit that the other does not have, so Git needs to know how to bring them together. Sari's commands:
 
 ```console
 $ git config --global pull.rebase false
@@ -1180,7 +1375,16 @@ To /home/alex/server.git
 
 Once `pull.rebase false` is set, `git pull` joins the histories with a merge commit, and then the push is accepted. You need that setting only once per computer.
 
-**13.** The commands:
+</details>
+
+### Mixed review
+
+**13.** (Chapter 15) You changed `menu.py` and `prices.py`, then ran `git add .`. It turns out that the change in `prices.py` is wrong and must be thrown away completely, while `menu.py` is ready to commit. Write the commands, including the commit of `menu.py`.
+
+<details>
+<summary>Answer 13</summary>
+
+The commands:
 
 ```console
 $ git restore --staged prices.py
@@ -1195,7 +1399,14 @@ nothing to commit, working tree clean
 
 The order matters: `--staged` takes `prices.py` out of the staging area, then `git restore` throws the change away. Without the first step, `git restore prices.py` goes back to what is in the staging area, which is still wrong.
 
-**14.** The function:
+</details>
+
+**14.** (Chapter 13) Write a function `average(scores)` that returns the average of a list of numbers and rejects an empty list with `raise ValueError("The score list is empty")`. Example: `average([80, 90, 70])` gives `80.0`.
+
+<details>
+<summary>Answer 14</summary>
+
+The function:
 
 ```python
 def average(scores):
@@ -1215,49 +1426,7 @@ The output:
 
 Check for an empty list before dividing, because dividing by a `len` of zero causes a `ZeroDivisionError`. `if not scores:` is also correct.
 
-**Blanks in Example A.** In order: `-c`; `main`; `merge`; `-d`. The full session:
-
-```console
-$ git switch -c feature-menu
-Switched to a new branch 'feature-menu'
-$ echo "Iced orange juice: 5000" >> menu.txt
-$ git add menu.txt
-$ git commit -m "Add iced orange juice"
-[feature-menu 95eaa47] Add iced orange juice
- 1 file changed, 1 insertion(+)
-$ git switch main
-Switched to branch 'main'
-$ git merge feature-menu
-Updating 0e41309..95eaa47
-Fast-forward
- menu.txt | 1 +
- 1 file changed, 1 insertion(+)
-$ git branch -d feature-menu
-Deleted branch feature-menu (was 95eaa47).
-```
-
-**Blanks in Example B.** In order: 2; 3; 4; 6 (the marker `<<<<<<< HEAD`, the line `Monday: Dika`, the marker `=======`, and the marker `>>>>>>> swap-chores`); `add`; `commit`. The full session:
-
-```console
-$ cat schedule.txt
-House chore schedule
-<<<<<<< HEAD
-Monday: Dika
-=======
-Monday: Rani
->>>>>>> swap-chores
-Tuesday: Wulan
-$ echo "House chore schedule" > schedule.txt
-$ echo "Monday: Rani" >> schedule.txt
-$ echo "Tuesday: Wulan" >> schedule.txt
-$ git add schedule.txt
-$ git commit -m "Merge swap-chores"
-[main 75f0416] Merge swap-chores
-$ cat schedule.txt
-House chore schedule
-Monday: Rani
-Tuesday: Wulan
-```
+</details>
 
 ## Further reading
 
@@ -1269,4 +1438,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 15](15-git-basics-saving-the-history-of-your-work.md) | [All chapters](README.md) | [Chapter 17 →](17-final-projects-and-mixed-review.md)
+[← Chapter 15](15-git-basics-saving-the-history-of-your-work.md) · [All chapters](README.md) · [Chapter 17 →](17-final-projects-and-mixed-review.md)

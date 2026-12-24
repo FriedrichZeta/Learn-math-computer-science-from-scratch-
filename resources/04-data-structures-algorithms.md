@@ -1,5 +1,9 @@
 # 04. Data structures and algorithms
 
+[← All lists](README.md) · [Home](../README.md)
+
+**Jump to:** [Suggested order](#suggested-order) · [Beginner](#beginner) · [Intermediate](#intermediate) · [Advanced](#advanced)
+
 The programming core of Stage 2 in the learning roadmap, and also your preparation for job interviews and programming contests.
 
 ## Suggested order

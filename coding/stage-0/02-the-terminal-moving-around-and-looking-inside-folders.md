@@ -1,20 +1,74 @@
 # Chapter 2. The terminal: moving around and looking inside folders
 
-After this chapter, you will be able to open the terminal on your computer and type your first commands. You will be able to find out which folder you are in, see what a folder contains and how big its files are, and move to another folder with relative or absolute paths. You will also learn to read error messages and to ask for help from the terminal itself.
+[← Chapter 1](01-how-computers-files-and-folders-work.md) · [All chapters](README.md) · [Chapter 3 →](03-the-terminal-managing-files-and-folders.md)
 
-**Prerequisites:** Chapter 1, especially folders, the home folder, and absolute and relative paths.
+> [!NOTE]
+> After this chapter, you will be able to open the terminal on your computer and type your first commands.
+>
+> You will be able to find out which folder you are in, see what a folder contains and how big its files are, and move to another folder with relative or absolute paths.
+>
+> You will also learn to read error messages and to ask for help from the terminal itself.
+>
+> **Prerequisites:** Chapter 1, especially folders, the home folder, and absolute and relative paths.
+
+**Jump to:** [Concepts](#core-concepts) · [Examples](#worked-examples) · [Common mistakes](#common-mistakes) · [Recall check](#recall-check) · [Exercises](#exercises) · [Further reading](#further-reading)
+
+<details>
+<summary>Everything in this chapter</summary>
+
+- [Why this matters](#why-this-matters)
+- [Core concepts](#core-concepts)
+  - [Terminal, shell, and prompt](#terminal-shell-and-prompt)
+  - [Opening the terminal](#opening-the-terminal)
+  - [How to read the terminal blocks in this module](#how-to-read-the-terminal-blocks-in-this-module)
+  - [Your first commands](#your-first-commands)
+  - [The shape of a command](#the-shape-of-a-command)
+  - [Setting up practice folders](#setting-up-practice-folders)
+  - [Looking inside a folder with `ls`](#looking-inside-a-folder-with-ls)
+  - [The long listing: `ls -l`](#the-long-listing-ls--l)
+  - [Moving to another folder with `cd`](#moving-to-another-folder-with-cd)
+  - [Relative and absolute paths in practice](#relative-and-absolute-paths-in-practice)
+  - [Names that contain spaces](#names-that-contain-spaces)
+  - [Reading error messages](#reading-error-messages)
+  - [Typing faster and more safely](#typing-faster-and-more-safely)
+  - [Asking for help](#asking-for-help)
+  - [Command summary](#command-summary)
+- [Worked examples](#worked-examples)
+  - [Example 1: Finding your way to a file](#example-1-finding-your-way-to-a-file)
+  - [Example 2: Looking for hidden files](#example-2-looking-for-hidden-files)
+  - [Example 3: Going to a distant folder and back](#example-3-going-to-a-distant-folder-and-back)
+  - [Example 4: Finding a file without changing folders](#example-4-finding-a-file-without-changing-folders)
+- [Partially worked examples](#partially-worked-examples)
+  - [Example A](#example-a)
+  - [Example B](#example-b)
+- [Common mistakes](#common-mistakes)
+- [Recall check](#recall-check)
+- [Exercises](#exercises)
+  - [Easy](#easy)
+  - [Medium](#medium)
+  - [Challenging](#challenging)
+  - [Mixed review](#mixed-review)
+- [Further reading](#further-reading)
+
+</details>
 
 ## Why this matters
 
-Almost all programming tools are run from the terminal: Python, Git, testing tools, and machine learning tools. The terminal is also the only way to work on a **server**, a computer in a data center that has no screen or mouse. If you later train a machine learning model on a rented computer, you will control it through the terminal.
+Almost all programming tools are run from the terminal: Python, Git, testing tools, and machine learning tools. The terminal is also the only way to work on a **server**, a computer in a data center that has no screen or mouse.
 
-The terminal is also fast and repeatable. The same command gives the same result, can be copied into your notes, and can be run automatically. Apart from one command that creates practice folders, this chapter only uses commands that look and move around, without changing or deleting anything. So you can experiment without worry.
+If you later train a machine learning model on a rented computer, you will control it through the terminal.
+
+The terminal is also fast and repeatable. The same command gives the same result, can be copied into your notes, and can be run automatically.
+
+Apart from one command that creates practice folders, this chapter only uses commands that look and move around, without changing or deleting anything. So you can experiment without worry.
 
 ## Core concepts
 
 ### Terminal, shell, and prompt
 
-The **terminal** is a window where you type commands and read the answers as text. Inside the terminal runs a program called the **shell**, which reads your command, runs it, and then shows the result. The shell used in this module is called **bash**. On a Mac, the default shell is **zsh**, but the basic commands are the same.
+The **terminal** is a window where you type commands and read the answers as text. Inside the terminal runs a program called the **shell**, which reads your command, runs it, and then shows the result.
+
+The shell used in this module is called **bash**. On a Mac, the default shell is **zsh**, but the basic commands are the same.
 
 When the shell is ready for a command, it shows a **prompt**, a short piece of text at the start of the line. On Linux, the prompt usually looks like this:
 
@@ -24,7 +78,7 @@ alex@laptop:~$
 
 It means: user `alex`, on the computer named `laptop`, is currently in the folder `~`. The `~` sign (tilde) is short for the home folder. The `$` sign shows that the shell is ready. You type your command after it, then press Enter.
 
-![The parts of the prompt and of a command: command name, option, and argument.](images/ch02-command-anatomy.png)
+![Figure 2.1](images/ch02-command-anatomy.png)
 
 *Figure 2.1. The parts of the prompt and of a command: command name, option, and argument.*
 
@@ -40,7 +94,9 @@ The prompt in Git Bash takes up two lines, roughly `alex@LAPTOP MINGW64 ~`, then
 
 Terminal sessions in this module are written like the example below. A line that starts with `$ ` is a command that you type. The `$` sign and the space after it are the prompt, so **do not type them**. Lines without `$` are output, which is the computer's answer.
 
-Three dots `...` in the output stand for a part that is different on every computer (such as the date and time), or a part that was cut on purpose. One more thing: in this module the home folder is `/home/alex`. On your computer the path is different, for example `/Users/name` on a Mac or `/c/Users/Name` in Git Bash, and the user name is your own.
+Three dots `...` in the output stand for a part that is different on every computer (such as the date and time), or a part that was cut on purpose.
+
+One more thing: in this module the home folder is `/home/alex`. On your computer the path is different, for example `/Users/name` on a Mac or `/c/Users/Name` in Git Bash, and the user name is your own.
 
 ### Your first commands
 
@@ -164,9 +220,13 @@ The `...` part is the date and time of the last change, for example `Dec 22 21:3
 | time | `Dec 22 21:36` | last changed |
 | name | `notes` | name of the file or folder |
 
-**Permissions** decide who may read (`r`), write (`w`), and execute, that is, run (`x`). For now it is enough to know that this column exists. The size of `list.txt` is 0 bytes because the file is still empty. The number 4096 for a folder is the size of the folder's own record of its contents, not the total size of what is in it. On Mac and Windows this number may be different. The `total` line is an estimate of the space used, and you can ignore it.
+**Permissions** decide who may read (`r`), write (`w`), and execute, that is, run (`x`). For now it is enough to know that this column exists. The size of `list.txt` is 0 bytes because the file is still empty.
 
-![The meaning of each column in one line of ls -l output.](images/ch02-ls-l.png)
+The number 4096 for a folder is the size of the folder's own record of its contents, not the total size of what is in it.
+
+On Mac and Windows this number may be different. The `total` line is an estimate of the space used, and you can ignore it.
+
+![Figure 2.2](images/ch02-ls-l.png)
 
 *Figure 2.2. The meaning of each column in one line of ls -l output.*
 
@@ -247,7 +307,7 @@ hello.py
 
 From `vacation`, `../..` is `learning`, so `../../notes` points to `learning/notes`. The commands `ls` and `cd` accept the same paths: `ls` only looks, while `cd` moves there. An absolute path such as `/home/alex/learning/projects` works from any folder.
 
-![Moving from the vacation folder to notes with cd ../../notes, then going home with cd ~.](images/ch02-cd-steps.png)
+![Figure 2.3](images/ch02-cd-steps.png)
 
 *Figure 2.3. Moving from the vacation folder to notes with cd ../../notes, then going home with cd ~.*
 
@@ -272,7 +332,9 @@ paper.txt
 
 On Linux and in Git Bash, `ls` shows a name with spaces between single quotes, so you know that it is one name. The quotes are not part of the name. On a Mac, the quotes are not shown.
 
-Without quotes, the shell cuts `cd college work` into two arguments, `college` and `work`. The `cd` command accepts only one folder, so it complains: *too many arguments*. There are two ways to fix this: wrap the name in quotes, or write `\` right before the space. This is why Chapter 1 recommended names without spaces.
+Without quotes, the shell cuts `cd college work` into two arguments, `college` and `work`. The `cd` command accepts only one folder, so it complains: *too many arguments*.
+
+There are two ways to fix this: wrap the name in quotes, or write `\` right before the space. This is why Chapter 1 recommended names without spaces.
 
 ### Reading error messages
 
@@ -298,7 +360,11 @@ Try 'ls --help' for more information.
 - `command not found`: there is no command with that name. It is usually a typo, here `pdw` instead of `pwd`.
 - `invalid option`: the option is not recognized. The message suggests `ls --help`.
 
-On Linux and in Git Bash, error messages from `cd` and from unknown commands start with `bash:`, for example `bash: cd: photoss: No such file or directory`. On a Mac, zsh writes them a little differently, for example `cd: no such file or directory: photoss`. That is why the start of those lines is written as `...` here. You read them the same way: look for the command name, the name that caused the problem, and the kind of problem.
+On Linux and in Git Bash, error messages from `cd` and from unknown commands start with `bash:`, for example `bash: cd: photoss: No such file or directory`.
+
+On a Mac, zsh writes them a little differently, for example `cd: no such file or directory: photoss`. That is why the start of those lines is written as `...` here.
+
+You read them the same way: look for the command name, the name that caused the problem, and the kind of problem.
 
 ### Typing faster and more safely
 
@@ -318,7 +384,9 @@ List information about the FILEs (the current directory by default).
 ...
 ```
 
-The first line means: write `ls`, then options, then files. In this line, the `...` really is part of the original text, and it means that there may be more than one. Square brackets mean that the part may be left out. Below it is a list of all the options, for example `-a, --all` with the explanation *do not ignore entries starting with .* (that is, also show names that start with a dot).
+The first line means: write `ls`, then options, then files. In this line, the `...` really is part of the original text, and it means that there may be more than one. Square brackets mean that the part may be left out.
+
+Below it is a list of all the options, for example `-a, --all` with the explanation *do not ignore entries starting with .* (that is, also show names that start with a dot).
 
 On Linux and Mac there is also a complete manual: `man ls` (from *manual*). Scroll with the arrow keys, and leave by pressing `q`. Git Bash has no `man`, so use `--help`. On a Mac it is the other way around: some commands do not know `--help`, so use `man`.
 
@@ -358,7 +426,9 @@ $ pwd
 /home/alex/learning/projects
 ```
 
-Its size is 0 bytes, because the file is empty. Its absolute path is the output of `pwd` plus the file name: `/home/alex/learning/projects/hello.py`. Using `~/learning/projects` makes `cd` work from any folder. How to check: the `-` at the start of the line proves that `hello.py` is a file, not a folder.
+Its size is 0 bytes, because the file is empty. Its absolute path is the output of `pwd` plus the file name: `/home/alex/learning/projects/hello.py`.
+
+Using `~/learning/projects` makes `cd` work from any folder. How to check: the `-` at the start of the line proves that `hello.py` is a file, not a folder.
 
 ### Example 2: Looking for hidden files
 
@@ -419,7 +489,7 @@ If the argument is a file, `ls` simply prints that name back. So the last comman
 
 ## Partially worked examples
 
-Fill in each `___`, run the commands in your terminal, then compare with the Answer key.
+Fill in each `___`, run the commands in your terminal, then open the answer below the example.
 
 ### Example A
 
@@ -436,6 +506,25 @@ $ cd ___
 $ pwd
 /home/alex/learning
 ```
+
+<details>
+<summary>Answer: the blanks in Example A</summary>
+
+In order: `learning/photos/vacation` (or `~/learning/photos/vacation`); `../..`. The complete code:
+
+```console
+$ cd
+$ cd learning/photos/vacation
+$ pwd
+/home/alex/learning/photos/vacation
+$ ls
+bali.jpg
+$ cd ../..
+$ pwd
+/home/alex/learning
+```
+
+</details>
 
 ### Example B
 
@@ -454,14 +543,51 @@ $ pwd
 /home/alex/learning/documents/college work
 ```
 
+<details>
+<summary>Answer: the blanks in Example B</summary>
+
+In order: `-a`; `-l`; `"documents/college work"` (or `documents/college\ work`). The complete code:
+
+```console
+$ cd ~/learning
+$ ls -a
+.  ..  .secret.txt  documents  list.txt  notes  photos  projects
+$ ls -l notes
+total 0
+-rw-r--r-- 1 alex alex 0 ... schedule.txt
+-rw-r--r-- 1 alex alex 0 ... shopping.txt
+$ cd "documents/college work"
+$ pwd
+/home/alex/learning/documents/college work
+```
+
+</details>
+
 ## Common mistakes
 
-- **Typing the `$` sign too.** The shell treats `$` as a command name, and in Git Bash or on Linux you get `bash: $: command not found`. The right way: type only the part after `$ `, for example `pwd`.
-- **Forgetting the space after `cd`.** The shell reads `cd..` as one word, the name of a command that does not exist: `bash: cd..: command not found`. The right way: `cd ..`.
-- **Mixing up uppercase and lowercase.** Linux tells `Photos` and `photos` apart, so `ls Photos` fails with `ls: cannot access 'Photos': No such file or directory`. The right way: `ls photos`. Press Tab to complete names, so the spelling is always right.
-- **Forgetting the minus sign of an option.** In `ls l`, the letter `l` is treated as an argument, the name of a folder, so you get `ls: cannot access 'l': No such file or directory`. The right way: `ls -l`.
-- **A space in a name without quotes.** `cd documents/college work` gives `too many arguments`. The right way: `cd "documents/college work"` or `cd documents/college\ work`.
-- **Pasting a Windows-style path into Git Bash.** Without quotes, bash throws away the backslashes, so `cd C:\Users\Alex` looks for a folder called `C:UsersAlex`. The right way: `cd /c/Users/Alex`, with forward slashes and a lowercase drive letter.
+**Typing the `$` sign too.**
+
+The shell treats `$` as a command name, and in Git Bash or on Linux you get `bash: $: command not found`. The right way: type only the part after `$ `, for example `pwd`.
+
+**Forgetting the space after `cd`.**
+
+The shell reads `cd..` as one word, the name of a command that does not exist: `bash: cd..: command not found`. The right way: `cd ..`.
+
+**Mixing up uppercase and lowercase.**
+
+Linux tells `Photos` and `photos` apart, so `ls Photos` fails with `ls: cannot access 'Photos': No such file or directory`. The right way: `ls photos`. Press Tab to complete names, so the spelling is always right.
+
+**Forgetting the minus sign of an option.**
+
+In `ls l`, the letter `l` is treated as an argument, the name of a folder, so you get `ls: cannot access 'l': No such file or directory`. The right way: `ls -l`.
+
+**A space in a name without quotes.**
+
+`cd documents/college work` gives `too many arguments`. The right way: `cd "documents/college work"` or `cd documents/college\ work`.
+
+**Pasting a Windows-style path into Git Bash.**
+
+Without quotes, bash throws away the backslashes, so `cd C:\Users\Alex` looks for a folder called `C:UsersAlex`. The right way: `cd /c/Users/Alex`, with forward slashes and a lowercase drive letter.
 
 Here are some of the mistakes above, tried out for real. As before, the start of bash error lines is written as `...`.
 
@@ -490,78 +616,35 @@ Write your answers without looking, and only then check them against the chapter
 
 ## Exercises
 
+Try each problem on paper first. Then tap **Answer** under it to check your work.
+
 All the exercises use the `learning` folder from this chapter. Run your answers in the terminal to check them.
 
 ### Easy
 
-**1.** Write the command to: (a) show the current folder, (b) show the user name, (c) show the contents of the current folder including hidden files, (d) go home to the home folder.
+**1.** Write the command to:
+
+(a) show the current folder,  
+(b) show the user name,  
+(c) show the contents of the current folder including hidden files,  
+(d) go home to the home folder.
+
+<details>
+<summary>Answer 1</summary>
+
+(a) `pwd`.  
+(b) `whoami`.  
+(c) `ls -a`.  
+(d) `cd` or `cd ~`.
+
+</details>
 
 **2.** Your current folder is `/home/alex/learning`. Predict what appears on the screen if you type `cd photos`, then `ls`, then `pwd`.
 
-**3.** Break down the command `ls -la documents notes`: what is the command name, what are the options (and what does each letter mean), and what are the arguments?
+<details>
+<summary>Answer 2</summary>
 
-**4.** Write what `pwd`, `ls`, `cd`, `whoami`, and `echo` stand for or mean.
-
-### Medium
-
-**5.** Your current folder is `/home/alex/learning/photos/vacation`. Write the `cd` command to move to `/home/alex/learning/notes` in three ways: (a) with a relative path, (b) with an absolute path, (c) with a path that starts with `~`.
-
-**6.** In Alex's `shop` folder, `ls -l` shows the following output. Answer: (a) which one is a folder? (b) which file is the largest? (c) which file has gone the longest without being changed?
-
-```text
-total 28
--rw-r--r-- 1 alex alex  2350 Dec 21 09:20 cashier.py
--rw-r--r-- 1 alex alex   812 Dec 20 17:02 menu.txt
-drwxr-xr-x 2 alex alex  4096 Dec 21 09:15 reports
--rw-r--r-- 1 alex alex 15872 Dec 19 08:40 stock.csv
-```
-
-**7.** From the `learning` folder, someone types `cd documents/college work` and gets the message `too many arguments`. Write two correct commands.
-
-**8.** Predict everything that appears on the screen after this series of commands. Be careful: besides `pwd`, one other command prints something.
-
-```text
-$ cd ~/learning
-$ cd photos/vacation
-$ cd ../../notes
-$ cd -
-$ cd ..
-$ pwd
-```
-
-### Challenging
-
-**9.** You are in the home folder. Without using `cd`, find where `paper.txt` is with a few `ls` commands. Write the commands and the absolute path of the file.
-
-**10.** A friend types the following commands and gets error messages. Their current folder is `/home/alex/learning/projects`. Explain what each message means, then write the correct commands.
-
-```text
-$ cd..
-bash: cd..: command not found
-$ ls -l-a
-ls: invalid option -- '-'
-Try 'ls --help' for more information.
-$ LS photos
-bash: LS: command not found
-$ ls Photos
-ls: cannot access 'Photos': No such file or directory
-```
-
-**11.** Use `ls --help` (on a Mac: `man ls`) to find the option that (a) shows one name per line, and (b) reverses the order of the names. Try both on the `photos` folder from inside `learning`.
-
-**12.** An assignment says: "From the home folder, go into the college work folder with one command. Look at its contents including the sizes. Then go home to the home folder with the shortest possible command, and prove that you are home." Write the series of commands.
-
-### Mixed review
-
-**13.** (Chapter 1) A Windows reader creates the `learning` folder at `C:\Users\Alex\learning`. Write the absolute path of `paper.txt` the way Git Bash writes it. Why does that path have to be wrapped in quotes when you type it in the terminal?
-
-**14.** (Chapter 1) In the output in exercise 6, convert the sizes of `cashier.py` and `stock.csv` to KB, then add the two together in KB. Use 1 KB = 1,000 bytes.
-
-## Answer key
-
-**1.** (a) `pwd`. (b) `whoami`. (c) `ls -a`. (d) `cd` or `cd ~`.
-
-**2.** Only `ls` and `pwd` print something:
+Only `ls` and `pwd` print something:
 
 ```console
 $ cd ~/learning
@@ -574,11 +657,40 @@ $ pwd
 
 `cd` prints nothing when it succeeds.
 
-**3.** The command name is `ls`. The option is `-la`, a combination of `-l` (long listing) and `-a` (include hidden files). There are two arguments: `documents` and `notes`. The result is a long listing of both folders, each with its own heading.
+</details>
 
-**4.** `pwd`: *print working directory*, prints the current folder. `ls`: *list*, lists the contents. `cd`: *change directory*, changes the current folder. `whoami`: *who am I*, prints your user name. `echo`: like an echo, it repeats the text back.
+**3.** Break down the command `ls -la documents notes`: what is the command name, what are the options (and what does each letter mean), and what are the arguments?
 
-**5.** (a) `cd ../../notes`. (b) `cd /home/alex/learning/notes`. (c) `cd ~/learning/notes`. All three lead to the same folder:
+<details>
+<summary>Answer 3</summary>
+
+The command name is `ls`. The option is `-la`, a combination of `-l` (long listing) and `-a` (include hidden files). There are two arguments: `documents` and `notes`. The result is a long listing of both folders, each with its own heading.
+
+</details>
+
+**4.** Write what `pwd`, `ls`, `cd`, `whoami`, and `echo` stand for or mean.
+
+<details>
+<summary>Answer 4</summary>
+
+`pwd`: *print working directory*, prints the current folder. `ls`: *list*, lists the contents. `cd`: *change directory*, changes the current folder. `whoami`: *who am I*, prints your user name. `echo`: like an echo, it repeats the text back.
+
+</details>
+
+### Medium
+
+**5.** Your current folder is `/home/alex/learning/photos/vacation`. Write the `cd` command to move to `/home/alex/learning/notes` in three ways:
+
+(a) with a relative path,  
+(b) with an absolute path,  
+(c) with a path that starts with `~`.
+
+<details>
+<summary>Answer 5</summary>
+
+(a) `cd ../../notes`.  
+(b) `cd /home/alex/learning/notes`.  
+(c) `cd ~/learning/notes`. All three lead to the same folder:
 
 ```console
 $ cd ~/learning/photos/vacation
@@ -595,9 +707,39 @@ $ pwd
 /home/alex/learning/notes
 ```
 
-**6.** (a) Only `reports`, because its line starts with `d`. (b) `stock.csv`, 15,872 bytes. (c) `stock.csv`, last changed on December 19 at 08:40. The size 4096 of `reports` is the size of the folder's own record, not of its contents, so it is not compared.
+</details>
 
-**7.** Wrap it in quotes, or write `\` before the space:
+**6.** In Alex's `shop` folder, `ls -l` shows the following output. Answer:
+
+(a) which one is a folder?  
+(b) which file is the largest?  
+(c) which file has gone the longest without being changed?
+
+```text
+total 28
+-rw-r--r-- 1 alex alex  2350 Dec 21 09:20 cashier.py
+-rw-r--r-- 1 alex alex   812 Dec 20 17:02 menu.txt
+drwxr-xr-x 2 alex alex  4096 Dec 21 09:15 reports
+-rw-r--r-- 1 alex alex 15872 Dec 19 08:40 stock.csv
+```
+
+<details>
+<summary>Answer 6</summary>
+
+(a) Only `reports`, because its line starts with `d`.
+
+(b) `stock.csv`, 15,872 bytes.
+
+(c) `stock.csv`, last changed on December 19 at 08:40. The size 4096 of `reports` is the size of the folder's own record, not of its contents, so it is not compared.
+
+</details>
+
+**7.** From the `learning` folder, someone types `cd documents/college work` and gets the message `too many arguments`. Write two correct commands.
+
+<details>
+<summary>Answer 7</summary>
+
+Wrap it in quotes, or write `\` before the space:
 
 ```console
 $ cd ~/learning
@@ -610,7 +752,23 @@ $ pwd
 /home/alex/learning/documents/college work
 ```
 
-**8.** Only two lines appear: the path from `cd -` and the path from `pwd`.
+</details>
+
+**8.** Predict everything that appears on the screen after this series of commands. Be careful: besides `pwd`, one other command prints something.
+
+```text
+$ cd ~/learning
+$ cd photos/vacation
+$ cd ../../notes
+$ cd -
+$ cd ..
+$ pwd
+```
+
+<details>
+<summary>Answer 8</summary>
+
+Only two lines appear: the path from `cd -` and the path from `pwd`.
 
 ```console
 $ cd ~/learning
@@ -625,7 +783,16 @@ $ pwd
 
 `cd -` goes back to `vacation` and prints its path. Then `cd ..` goes up to `photos`.
 
-**9.** One possible search order:
+</details>
+
+### Challenging
+
+**9.** You are in the home folder. Without using `cd`, find where `paper.txt` is with a few `ls` commands. Write the commands and the absolute path of the file.
+
+<details>
+<summary>Answer 9</summary>
+
+One possible search order:
 
 ```console
 $ cd
@@ -639,7 +806,28 @@ paper.txt
 
 The absolute path is `/home/alex/learning/documents/college work/paper.txt`. Other orders are also correct, for example peeking into `notes` and `photos` first.
 
-**10.** `cd..`: without a space, the shell looks for a command called `cd..`, which does not exist. `ls -l-a`: the second minus sign is treated as an option letter, and `-` is not a valid option. `LS`: command names are case-sensitive. `Photos`: there is no folder with that name, only `photos`. The correct commands:
+</details>
+
+**10.** A friend types the following commands and gets error messages. Their current folder is `/home/alex/learning/projects`. Explain what each message means, then write the correct commands.
+
+```text
+$ cd..
+bash: cd..: command not found
+$ ls -l-a
+ls: invalid option -- '-'
+Try 'ls --help' for more information.
+$ LS photos
+bash: LS: command not found
+$ ls Photos
+ls: cannot access 'Photos': No such file or directory
+```
+
+<details>
+<summary>Answer 10</summary>
+
+`cd..`: without a space, the shell looks for a command called `cd..`, which does not exist. `ls -l-a`: the second minus sign is treated as an option letter, and `-` is not a valid option.
+
+`LS`: command names are case-sensitive. `Photos`: there is no folder with that name, only `photos`. The correct commands:
 
 ```console
 $ cd ~/learning/projects
@@ -660,7 +848,15 @@ beach.jpg  cat.jpg  vacation
 
 The first command only sets up your friend's current folder. `ls -la` is just as correct as `ls -l -a`. Both `LS photos` and `ls Photos` are corrected to `ls photos`.
 
-**11.** (a) `-1` (the digit one). (b) `-r` (*reverse*).
+</details>
+
+**11.** Use `ls --help` (on a Mac: `man ls`) to find the option that (a) shows one name per line, and (b) reverses the order of the names. Try both on the `photos` folder from inside `learning`.
+
+<details>
+<summary>Answer 11</summary>
+
+(a) `-1` (the digit one).  
+(b) `-r` (*reverse*).
 
 ```console
 $ cd ~/learning
@@ -674,7 +870,14 @@ vacation  cat.jpg  beach.jpg
 
 In `ls --help`, they are listed as `-1  list one file per line` and `-r, --reverse  reverse order while sorting`.
 
-**12.** One possible answer:
+</details>
+
+**12.** An assignment says: "From the home folder, go into the college work folder with one command. Look at its contents including the sizes. Then go home to the home folder with the shortest possible command, and prove that you are home." Write the series of commands.
+
+<details>
+<summary>Answer 12</summary>
+
+One possible answer:
 
 ```console
 $ cd
@@ -689,38 +892,27 @@ $ pwd
 
 `cd` without an argument is the shortest way to go home. `cd ~` is also correct. The first command makes sure that you start from the home folder.
 
-**13.** `/c/Users/Alex/learning/documents/college work/paper.txt`. The path contains a space in `college work`. Without quotes, the shell cuts it into two arguments.
+</details>
 
-**14.** `cashier.py` is 2.35 KB and `stock.csv` is 15.872 KB. The total is 2.35 + 15.872 = 18.222 KB, or about 18.2 KB. Dividing by 1,000 is the same as moving the decimal point three places to the left.
+### Mixed review
 
-**Blanks in Example A.** In order: `learning/photos/vacation` (or `~/learning/photos/vacation`); `../..`. The complete code:
+**13.** (Chapter 1) A Windows reader creates the `learning` folder at `C:\Users\Alex\learning`. Write the absolute path of `paper.txt` the way Git Bash writes it. Why does that path have to be wrapped in quotes when you type it in the terminal?
 
-```console
-$ cd
-$ cd learning/photos/vacation
-$ pwd
-/home/alex/learning/photos/vacation
-$ ls
-bali.jpg
-$ cd ../..
-$ pwd
-/home/alex/learning
-```
+<details>
+<summary>Answer 13</summary>
 
-**Blanks in Example B.** In order: `-a`; `-l`; `"documents/college work"` (or `documents/college\ work`). The complete code:
+`/c/Users/Alex/learning/documents/college work/paper.txt`. The path contains a space in `college work`. Without quotes, the shell cuts it into two arguments.
 
-```console
-$ cd ~/learning
-$ ls -a
-.  ..  .secret.txt  documents  list.txt  notes  photos  projects
-$ ls -l notes
-total 0
--rw-r--r-- 1 alex alex 0 ... schedule.txt
--rw-r--r-- 1 alex alex 0 ... shopping.txt
-$ cd "documents/college work"
-$ pwd
-/home/alex/learning/documents/college work
-```
+</details>
+
+**14.** (Chapter 1) In the output in exercise 6, convert the sizes of `cashier.py` and `stock.csv` to KB, then add the two together in KB. Use 1 KB = 1,000 bytes.
+
+<details>
+<summary>Answer 14</summary>
+
+`cashier.py` is 2.35 KB and `stock.csv` is 15.872 KB. The total is 2.35 + 15.872 = 18.222 KB, or about 18.2 KB. Dividing by 1,000 is the same as moving the decimal point three places to the left.
+
+</details>
 
 ## Further reading
 
@@ -730,4 +922,4 @@ These readings are free. Use them after you finish this chapter.
 
 ---
 
-[← Chapter 1](01-how-computers-files-and-folders-work.md) | [All chapters](README.md) | [Chapter 3 →](03-the-terminal-managing-files-and-folders.md)
+[← Chapter 1](01-how-computers-files-and-folders-work.md) · [All chapters](README.md) · [Chapter 3 →](03-the-terminal-managing-files-and-folders.md)
