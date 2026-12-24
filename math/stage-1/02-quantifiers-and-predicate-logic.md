@@ -228,14 +228,17 @@ Find the truth value of (a) ∀x ∈ ℝ, x² ≥ x, (b) ∃x ∈ ℝ, x² < x, 
 
 The converse, ∀x ∈ ℝ, (x² > 4 ⇒ x > 2), is F, with counterexample x = -3.
 
-**Self-explanation.** (1) In (d), why do we need to know that x is positive before multiplying? (2) Why does x = -3 disprove the converse in (d), but not (d) itself?
+**Self-explanation.**
+
+(1) In (d), why do we need to know that x is positive before multiplying?  
+(2) Why does x = -3 disprove the converse in (d), but not (d) itself?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) Multiplying both sides of an inequality by a negative number reverses its sign (Stage 0), so we need to know that x > 0 for the sign to stay the same. (2) For x = -3, the hypothesis x² > 4 of the converse is true and the conclusion x > 2 is false.
+(1) Multiplying both sides of an inequality by a negative number reverses its sign (Stage 0), so we need to know that x > 0 for the sign to stay the same.
 
-For (d) itself, the hypothesis x > 2 is already false, so the implication is vacuously true.
+(2) For x = -3, the hypothesis x² > 4 of the converse is true and the conclusion x > 2 is false. For (d) itself, the hypothesis x > 2 is already false, so the implication is vacuously true.
 
 </details>
 
@@ -271,14 +274,20 @@ Let y be an arbitrary integer, and choose x = 1 - y, which is also an integer. T
 
 Because its negation is true, the statement ∃y ∀x, x + y = 0 is false. ■
 
-**Self-explanation.** (1) Why may y depend on x in the first part, but not in the second statement? (2) Why do we need to check that -x and 1 - y are integers? (3) Why is proving the negation enough to show that the second statement is false?
+**Self-explanation.**
+
+(1) Why may y depend on x in the first part, but not in the second statement?  
+(2) Why do we need to check that -x and 1 - y are integers?  
+(3) Why is proving the negation enough to show that the second statement is false?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) In ∀x ∃y, x is chosen first, so y may be adjusted to x.
+(1) In ∀x ∃y, x is chosen first, so y may be adjusted to x. In ∃y ∀x, one y must be fixed first and must work for all x.
 
-In ∃y ∀x, one y must be fixed first and must work for all x. (2) The quantifiers talk about the universe ℤ, so the values we choose must be members of ℤ. (3) A statement is false exactly when its negation is true.
+(2) The quantifiers talk about the universe ℤ, so the values we choose must be members of ℤ.
+
+(3) A statement is false exactly when its negation is true.
 
 </details>
 
@@ -298,12 +307,22 @@ For the universe ℤ, choose a = 2 as a counterexample.
 
 If 2x + 1 = 2, then x = 1/2, which is not an integer. So there is no integer x with 2x + 1 = 2, and the statement ∀a ∈ ℤ ∃x ∈ ℤ, 2x + 1 = a is false.
 
-**Self-explanation.** (1) Why does the uniqueness proof start with two solutions u and v, and not with the formula x = (a - 1)/2? (2) Which step in the existence proof fails if the universe is ℤ? (3) Why is the single value a = 2 enough to disprove the statement in the universe ℤ?
+**Self-explanation.**
+
+(1) Why does the uniqueness proof start with two solutions u and v, and not with the formula x = (a - 1)/2?
+
+(2) Which step in the existence proof fails if the universe is ℤ?
+
+(3) Why is the single value a = 2 enough to disprove the statement in the universe ℤ?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) The formula shows only that one solution exists. Uniqueness means there is no other solution, so we must start from any two solutions and show that they are equal. (2) The step that chooses x = (a - 1)/2, because for a = 2 it gives 1/2, which is not an integer. (3) A ∀a statement is false if there is one a that has no matching x.
+(1) The formula shows only that one solution exists. Uniqueness means there is no other solution, so we must start from any two solutions and show that they are equal.
+
+(2) The step that chooses x = (a - 1)/2, because for a = 2 it gives 1/2, which is not an integer.
+
+(3) A ∀a statement is false if there is one a that has no matching x.
 
 </details>
 

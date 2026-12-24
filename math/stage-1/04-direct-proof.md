@@ -214,12 +214,20 @@ Check with numbers first: 3 | 6 and 6 | 24, and indeed 3 | 24.
 
 Since ℤ is closed under multiplication, de is an integer. So c = a × (de) with de ∈ ℤ and a ≠ 0, and therefore a | c. ■
 
-**Self-explanation.** (1) Why does the proof use two letters, d and e, instead of one? (2) Why does it need to say that de is an integer? (3) How do we know that the condition a ≠ 0 in the definition of a | c is met?
+**Self-explanation.**
+
+(1) Why does the proof use two letters, d and e, instead of one?  
+(2) Why does it need to say that de is an integer?  
+(3) How do we know that the condition a ≠ 0 in the definition of a | c is met?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) Because the factor in b = ad and the factor in c = be may be different; using one letter would quietly assume that they are equal. (2) Because the definition of a | c asks for c = a × (an integer), so we must make sure that de is an element of ℤ. (3) From the hypothesis of the proposition, which states a ≠ 0.
+(1) Because the factor in b = ad and the factor in c = be may be different; using one letter would quietly assume that they are equal.
+
+(2) Because the definition of a | c asks for c = a × (an integer), so we must make sure that de is an element of ℤ.
+
+(3) From the hypothesis of the proposition, which states a ≠ 0.
 
 </details>
 
@@ -235,14 +243,22 @@ Since ℤ is closed under multiplication and addition, dx + ey is an integer. So
 
 > **Corollary.** With a, b, and c as above, if a | b and a | c, then a | (b + c) and a | (b - c). Take x = y = 1 for the first, and x = 1, y = -1 for the second.
 
-**Self-explanation.** (1) Why is dx + ey an integer? (2) Why does the proof not choose particular values of x and y, even though the statement says "for all integers x and y"? (3) Why is the result about b - c called a corollary and not a new theorem?
+**Self-explanation.**
+
+(1) Why is dx + ey an integer?
+
+(2) Why does the proof not choose particular values of x and y, even though the statement says "for all integers x and y"?
+
+(3) Why is the result about b - c called a corollary and not a new theorem?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) Because d, e, x, and y are integers, and ℤ is closed under multiplication and addition. (2) Because x and y are arbitrary; whatever we derive without choosing their values holds for all x and y.
+(1) Because d, e, x, and y are integers, and ℤ is closed under multiplication and addition.
 
-Choosing particular values would prove only one case. (3) Because the result comes directly from the proposition by choosing x = 1 and y = -1, with no new argument.
+(2) Because x and y are arbitrary; whatever we derive without choosing their values holds for all x and y. Choosing particular values would prove only one case.
+
+(3) Because the result comes directly from the proposition by choosing x = 1 and y = -1, with no new argument.
 
 </details>
 
@@ -256,14 +272,22 @@ Let x ∈ A be arbitrary. Then x is an integer and 6 | x, so x = 6c for some int
 
 The two sets are not equal. The number 2 is an element of B but not of A, because 2 = 6c forces c = 1/3. So A ⊊ B, and the reverse direction, B ⊆ A, is false.
 
-**Self-explanation.** (1) Why does the proof begin with "let x ∈ A be arbitrary" and not with an example such as x = 12? (2) Why do we write 6c as 2(3c)?
+**Self-explanation.**
 
-What form are we looking for? (3) Why is one number, namely 2, enough to show that B ⊈ A?
+(1) Why does the proof begin with "let x ∈ A be arbitrary" and not with an example such as x = 12?
+
+(2) Why do we write 6c as 2(3c)? What form are we looking for?
+
+(3) Why is one number, namely 2, enough to show that B ⊈ A?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) Because A ⊆ B means that every element of A is in B; the example x = 12 checks only one element, while an arbitrary x stands for all of them. (2) Because the definition of 2 | x asks for the form x = 2 × (an integer), so we factor out a 2. (3) Because B ⊆ A is a ∀ statement, and one counterexample is enough to disprove a ∀ statement (Chapter 2).
+(1) Because A ⊆ B means that every element of A is in B; the example x = 12 checks only one element, while an arbitrary x stands for all of them.
+
+(2) Because the definition of 2 | x asks for the form x = 2 × (an integer), so we factor out a 2.
+
+(3) Because B ⊆ A is a ∀ statement, and one counterexample is enough to disprove a ∀ statement (Chapter 2).
 
 </details>
 
@@ -287,12 +311,20 @@ Since both directions are proved, A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C). ■
 
 Splitting a proof into several possibilities like this is covered in more detail in Chapter 5, under the name proof by cases.
 
-**Self-explanation.** (1) Why is the proof split into two parts? (2) Why may we conclude x ∈ B ∪ C from x ∈ B? (3) Why must both possibilities, x ∈ B and x ∈ C, be checked, and not just one of them?
+**Self-explanation.**
+
+(1) Why is the proof split into two parts?  
+(2) Why may we conclude x ∈ B ∪ C from x ∈ B?  
+(3) Why must both possibilities, x ∈ B and x ∈ C, be checked, and not just one of them?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) Because A = B means A ⊆ B and B ⊆ A, and each direction needs its own proof. (2) Because, by the definition of union, x ∈ B ∪ C only requires x ∈ B or x ∈ C, and x ∈ B already satisfies it. (3) Because all we know is "x ∈ B or x ∈ C", without knowing which one; the argument must work in every possible case.
+(1) Because A = B means A ⊆ B and B ⊆ A, and each direction needs its own proof.
+
+(2) Because, by the definition of union, x ∈ B ∪ C only requires x ∈ B or x ∈ C, and x ∈ B already satisfies it.
+
+(3) Because all we know is "x ∈ B or x ∈ C", without knowing which one; the argument must work in every possible case.
 
 </details>
 

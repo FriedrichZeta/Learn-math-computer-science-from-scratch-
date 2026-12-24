@@ -322,14 +322,17 @@ The columns of the two sides agree in all eight rows, namely T, F, T, F, T, F, T
 
 In everyday language, "if I am hungry or thirsty, I go to the cafeteria" means the same as "if I am hungry I go to the cafeteria, and if I am thirsty I go to the cafeteria". This equivalence is the logical basis of proof by cases in Chapter 5.
 
-**Self-explanation.** (1) Why does this table need exactly 8 rows? (2) Why is having equal columns in every row enough to conclude equivalence, without thinking about what P, Q, and R mean?
+**Self-explanation.**
+
+(1) Why does this table need exactly 8 rows?  
+(2) Why is having equal columns in every row enough to conclude equivalence, without thinking about what P, Q, and R mean?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) Each variable has 2 possible values, so three variables give 2 × 2 × 2 = 8 combinations.
+(1) Each variable has 2 possible values, so three variables give 2 × 2 × 2 = 8 combinations. The two sides could differ in exactly the row you missed.
 
-The two sides could differ in exactly the row you missed. (2) The value of a compound statement depends only on the T or F values of its letters, not on their meaning, and the table already contains every possible combination of those values.
+(2) The value of a compound statement depends only on the T or F values of its letters, not on their meaning, and the table already contains every possible combination of those values.
 
 </details>
 
@@ -356,12 +359,20 @@ Here P is replaced by ¬P and R is replaced by ¬Q. In the last line, Q ∨ ¬Q 
 
 Because each step is equivalent to the step before it, the left side is equivalent to ¬P. ■
 
-**Self-explanation.** (1) Why may we use the distributive law with P replaced by ¬P? (2) In the second line, only the small part ¬¬Q is replaced by Q. Why does the value of the whole statement not change? (3) Why can Q disappear completely from the final result?
+**Self-explanation.**
+
+(1) Why may we use the distributive law with P replaced by ¬P?
+
+(2) In the second line, only the small part ¬¬Q is replaced by Q. Why does the value of the whole statement not change?
+
+(3) Why can Q disappear completely from the final result?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) The distributive law holds for every combination of T and F values, and ¬P is also only ever T or F. (2) In every row, ¬¬Q and Q have the same value, and the operators only look at the values of their parts. (3) Q ∨ ¬Q is T in every row, so ¬P ∧ (Q ∨ ¬Q) always has the same value as ¬P.
+(1) The distributive law holds for every combination of T and F values, and ¬P is also only ever T or F.  
+(2) In every row, ¬¬Q and Q have the same value, and the operators only look at the values of their parts.  
+(3) Q ∨ ¬Q is T in every row, so ¬P ∧ (Q ∨ ¬Q) always has the same value as ¬P.
 
 </details>
 
@@ -386,16 +397,22 @@ For the second argument, the fourth row makes D ⇒ ¬A and ¬A both true, but t
 
 In real life, the site may fail to open because your network is disconnected, even though the server is up. That is the fourth row.
 
-**Self-explanation.** (1) Why may we ignore rows that make one of the premises F? (2) Why is one row enough to declare the second argument not valid, while for the first argument all rows must be checked? (3) Since the first argument is valid, is it certain that the server is not down in reality?
+**Self-explanation.**
+
+(1) Why may we ignore rows that make one of the premises F?
+
+(2) Why is one row enough to declare the second argument not valid, while for the first argument all rows must be checked?
+
+(3) Since the first argument is valid, is it certain that the server is not down in reality?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) A valid argument only promises something when all the premises are true. (2) Valid means the conclusion is true in every row where the premises are true, so all of those rows must be checked.
+(1) A valid argument only promises something when all the premises are true.
 
-To show that an argument is not valid, one row with true premises and a false conclusion is enough. (3) Not necessarily.
+(2) Valid means the conclusion is true in every row where the premises are true, so all of those rows must be checked. To show that an argument is not valid, one row with true premises and a false conclusion is enough.
 
-If the first premise is false in reality, for example because the site stays up on a backup server while the main server is down, the conclusion can be false.
+(3) Not necessarily. If the first premise is false in reality, for example because the site stays up on a backup server while the main server is down, the conclusion can be false.
 
 </details>
 

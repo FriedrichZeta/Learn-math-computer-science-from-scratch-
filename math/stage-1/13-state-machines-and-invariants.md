@@ -411,7 +411,10 @@ Use the left DFA in Figure 13.3 (ending in 0).
 <details>
 <summary>Answer: the blanks in Example B</summary>
 
-(1) B, A, B, A. (2) A → A → B → A → B; accepted. (3) A → B → A → B → A; rejected. (4) rejected; is not.
+(1) B, A, B, A.  
+(2) A → A → B → A → B; accepted.  
+(3) A → B → A → B → A; rejected.  
+(4) rejected; is not.
 
 </details>
 

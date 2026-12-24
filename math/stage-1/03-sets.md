@@ -350,12 +350,22 @@ The third line is valid because P ∧ (Q ∧ R) and (P ∧ Q) ∧ (P ∧ R) are 
 
 Because x was arbitrary, the two sets have exactly the same members, so A - (B ∪ C) = (A - B) ∩ (A - C). ■
 
-**Self-explanation.** (1) Why is showing "x ∈ left side ⇔ x ∈ right side for every x" enough to conclude that the two sets are equal? (2) Why may ¬(x ∈ B ∨ x ∈ C) be replaced by x ∉ B ∧ x ∉ C? (3) In the third line, x ∈ A appears twice. Why is that allowed?
+**Self-explanation.**
+
+(1) Why is showing "x ∈ left side ⇔ x ∈ right side for every x" enough to conclude that the two sets are equal?
+
+(2) Why may ¬(x ∈ B ∨ x ∈ C) be replaced by x ∉ B ∧ x ∉ C?
+
+(3) In the third line, x ∈ A appears twice. Why is that allowed?
 
 <details>
 <summary>Answer: the self-explanation question</summary>
 
-(1) Because that is the definition of equality of sets: A = B means ∀x (x ∈ A ⇔ x ∈ B), and every line of the chain holds in both directions. (2) Because of De Morgan's law for logic, ¬(P ∨ Q) ≡ ¬P ∧ ¬Q, where P means x ∈ B and Q means x ∈ C. (3) Because P ≡ P ∧ P, so writing the condition x ∈ A twice does not change the truth value; the commutative and associative properties of ∧ then let us rearrange the parts.
+(1) Because that is the definition of equality of sets: A = B means ∀x (x ∈ A ⇔ x ∈ B), and every line of the chain holds in both directions.
+
+(2) Because of De Morgan's law for logic, ¬(P ∨ Q) ≡ ¬P ∧ ¬Q, where P means x ∈ B and Q means x ∈ C.
+
+(3) Because P ≡ P ∧ P, so writing the condition x ∈ A twice does not change the truth value; the commutative and associative properties of ∧ then let us rearrange the parts.
 
 </details>
 

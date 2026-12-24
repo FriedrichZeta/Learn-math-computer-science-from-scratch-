@@ -496,7 +496,11 @@ Then (2t - 5) + t = 31, 3t = 36, t = 12. Check: five years ago they were 14 and 
 <details>
 <summary>Answer 12</summary>
 
-x = 2, y = 3, z = 5. (1) + (3) gives 2x + 3y = 13. (2) + (3) gives 3x + y = 9, so y = 9 - 3x. Then 2x + 27 - 9x = 13 gives x = 2, y = 3, and z = 10 - 2 - 3 = 5.
+x = 2, y = 3, z = 5.
+
+(1) + (3) gives 2x + 3y = 13.
+
+(2) + (3) gives 3x + y = 9, so y = 9 - 3x. Then 2x + 27 - 9x = 13 gives x = 2, y = 3, and z = 10 - 2 - 3 = 5.
 
 </details>
 
