@@ -26,7 +26,7 @@
 - [Worked examples](#worked-examples)
   - [Example 1: Function values and domain](#example-1-function-values-and-domain)
   - [Example 2: The equation of a line through two points](#example-2-the-equation-of-a-line-through-two-points)
-  - [Example 3: The parabola f(x) = x² - 5x + 6](#example-3-the-parabola-fx--x²---5x--6)
+  - [Example 3: The parabola f(x) = x² - 5x + 6](#example-3-the-parabola-fx--x---5x--6)
   - [Example 4: Composition and inverse](#example-4-composition-and-inverse)
 - [Partially worked examples](#partially-worked-examples)
   - [Example A: A line through two points](#example-a-a-line-through-two-points)

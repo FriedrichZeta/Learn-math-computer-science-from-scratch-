@@ -27,7 +27,7 @@
   - [Applications](#applications)
 - [Worked examples](#worked-examples)
   - [Example 1: The inverse of 7 modulo 26](#example-1-the-inverse-of-7-modulo-26)
-  - [Example 2: The last digit of 7²⁰²⁶](#example-2-the-last-digit-of-7²⁰²⁶)
+  - [Example 2: The last digit of 7²⁰²⁶](#example-2-the-last-digit-of-7)
   - [Example 3: Proving the divisibility tests for 9 and 3](#example-3-proving-the-divisibility-tests-for-9-and-3)
   - [Example 4: Sums of two squares](#example-4-sums-of-two-squares)
 - [Partially worked examples](#partially-worked-examples)
