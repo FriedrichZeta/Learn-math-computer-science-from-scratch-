@@ -157,10 +157,10 @@ Geometric sequences are close relatives of the exponential functions in Chapter 
 What is 3 + 6 + 12 + 24 + 48? Adding directly gives 93. For many terms, we need a formula. Here is the trick: multiply the series by the common ratio, then subtract.
 
 ```math
-\begin{aligned}
-S &= 3 + 6 + 12 + 24 + 48 \\
-2S &= \phantom{3 + {}} 6 + 12 + 24 + 48 + 96
-\end{aligned}
+\begin{array}{rcrcrcrcrcrcr}
+S &=& 3 &+& 6 &+& 12 &+& 24 &+& 48 & & \\
+2S &=& & & 6 &+& 12 &+& 24 &+& 48 &+& 96
+\end{array}
 ```
 
 Subtract the first line from the second. The terms in the middle cancel, which leaves 2S - S = 96 - 3. So S = 93.
